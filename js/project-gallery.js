@@ -6,6 +6,9 @@
     const copy = document.getElementById('sample-copy');
     const status = document.getElementById('sample-status');
     let opener = null;
+    let tap = null;
+    const tapToClose = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
+    const interactiveSelector = 'a, button, input, select, textarea, [contenteditable], [role="button"]';
 
     // The document's language controller handles static controls; template
     // contents are not in the DOM until cloned, so localize those on open.
@@ -27,21 +30,93 @@
             copy.hidden = !content.querySelector('pre code');
             status.textContent = '';
             dialog.showModal();
+            document.documentElement.classList.add('sample-dialog-open');
             document.body.classList.add('sample-dialog-open');
+            title.focus({ preventScroll: true });
         });
     });
 
     close.addEventListener('click', () => dialog.close());
 
+    function isBackdrop(event) {
+        if (event.target !== dialog) return false;
+        const rect = dialog.getBoundingClientRect();
+        return event.clientX < rect.left || event.clientX >= rect.right
+            || event.clientY < rect.top || event.clientY >= rect.bottom;
+    }
+
+    function isInteractive(target) {
+        return target instanceof Element && Boolean(target.closest(interactiveSelector));
+    }
+
+    function movedTooFar(event) {
+        return Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 10;
+    }
+
+    // A dismissal is a completed short tap, not a scroll, drag, long press,
+    // pinch gesture, text selection or activation of an interactive element.
+    // The desktop keeps its ordinary backdrop-only dismissal.
+    dialog.addEventListener('pointerdown', event => {
+        if (!event.isPrimary) {
+            if (tap) tap.cancelled = true;
+            return;
+        }
+        tap = {
+            id: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            time: event.timeStamp,
+            backdrop: isBackdrop(event),
+            interactive: isInteractive(event.target),
+            cancelled: event.button !== 0,
+            completed: false,
+        };
+    });
+
+    dialog.addEventListener('pointermove', event => {
+        if (tap && event.pointerId === tap.id && movedTooFar(event)) {
+            tap.cancelled = true;
+        }
+    });
+
+    dialog.addEventListener('pointercancel', () => {
+        tap = null;
+    });
+
+    dialog.addEventListener('scroll', () => {
+        if (tap && !tap.completed) tap.cancelled = true;
+    }, true);
+
+    dialog.addEventListener('pointerup', event => {
+        if (!tap || event.pointerId !== tap.id) return;
+        tap.cancelled ||= movedTooFar(event) || event.timeStamp - tap.time > 500;
+        tap.completed = true;
+    });
+
     dialog.addEventListener('click', event => {
-        if (event.target === dialog) dialog.close();
+        const gesture = tap;
+        tap = null;
+        if (!gesture?.completed || gesture.cancelled || gesture.interactive
+            || event.detail === 0 || isInteractive(event.target)) return;
+
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed && dialog.contains(selection.anchorNode)) return;
+
+        const backdrop = isBackdrop(event);
+        if (gesture.backdrop && backdrop) {
+            dialog.close();
+        } else if (tapToClose.matches && !gesture.backdrop && !backdrop) {
+            dialog.close();
+        }
     });
 
     dialog.addEventListener('close', () => {
+        document.documentElement.classList.remove('sample-dialog-open');
         document.body.classList.remove('sample-dialog-open');
+        tap = null;
         content.replaceChildren();
         status.textContent = '';
-        opener?.focus();
+        opener?.focus({ preventScroll: true });
         opener = null;
     });
 

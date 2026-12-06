@@ -209,7 +209,9 @@ a:focus-visible,
 }
 
 .theme-switch button[aria-pressed="true"] {
-    border: 2px solid currentColor;
+    /* Keep the swatch itself the same size when the selection changes. */
+    border-color: currentColor;
+    box-shadow: inset 0 0 0 1px currentColor;
 }
 
 .theme-switch button:focus-visible {
@@ -250,4 +252,46 @@ a:focus-visible,
 /* Only monochrome marks need inversion on dark themes. */
 .icon-list img.monochrome-icon {
     filter: var(--theme-monochrome-icon-filter);
+}
+
+/* The mobile controls share one row: language on the left, colors on the
+   right. 44px hit areas are independent of the visible swatch diameter. */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    .site-preferences {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .theme-switch {
+        grid-template-columns: repeat(5, 44px);
+        gap: 2px;
+        flex-shrink: 0;
+    }
+
+    .theme-switch button {
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+    }
+}
+
+/* Preserve one row down to 320px without horizontal overflow. */
+@media (max-width: 359px) {
+    .theme-switch {
+        grid-template-columns: repeat(5, 38px);
+    }
+
+    .theme-switch button {
+        width: 38px;
+        height: 44px;
+        padding: 5px;
+    }
+
+    .theme-swatch {
+        width: 26px;
+        height: 26px;
+    }
 }

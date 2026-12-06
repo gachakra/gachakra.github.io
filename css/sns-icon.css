@@ -26,9 +26,24 @@
     }
 }
 
-/* Media query for screens with a maximum width of 768px (typical smartphone width) */
 @media (max-width: 768px) {
+    .icon-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(44px, 56px));
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .icon-list a {
+        display: grid;
+        place-items: center;
+        min-height: 48px;
+        margin: 0;
+    }
+
     .icon-list img {
-        max-width: 60%; /* Adjust the image width for better fit on smaller screens */
+        width: 40px;
+        max-width: 100%;
+        height: auto;
     }
 }

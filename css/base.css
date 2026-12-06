@@ -78,3 +78,22 @@ footer {
     line-height: 1;
     text-decoration: none;
 }
+
+/* Suppress double-tap zoom on interactive targets, but preserve pinch zoom
+   and ordinary scrolling. Do not restrict the viewport's zoom range. */
+button,
+a,
+.zoomable,
+.enlarged-img {
+    touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+
+    .inner-container {
+        padding: 12px 4px;
+    }
+}
