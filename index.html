@@ -1,27 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>のとんざ商會</title>
-    <link rel="stylesheet" href="css/base.css">
+    <link href="css/base.css" rel="stylesheet" type="text/css"/>
+    <link href="css/business-card.css" rel="stylesheet" type="text/css"/>
+    <link href="css/mm-columns.css" rel="stylesheet" type="text/css"/>
+    <link href="css/enlarge-image.css" rel="stylesheet" type="text/css"/>
+    <link href="css/software-projects.css" rel="stylesheet" type="text/css"/>
+    <link href="css/sns-icon.css" rel="stylesheet" type="text/css"/>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="container">
+
     <header>
+        <h1>Notonza <span>商會</span>
+        </h1>
     </header>
-    <section>
-        <div class="centered-image">
-                <img src="image/2147f5eb606cba20f0da8292934098dfc68ea68e.png"
-                     alt="QR Code"
-                     class="qr-code-img"
-                >
-            </div>
+
+    <section class="business-card inner-container">
+        <div class="description">
+            <h2>About Me</h2>
+            <p>I'm a freelance web/software developer, born and raised in Japan as a third-generation Korean, who doesn't speak Korean.</p>
+            <p>I have a particular interest in software architecture and design. Alongside my professional work, I explore application architecture, AI-assisted software development, and other things that interest me.</p>
+        </div>
+        <div class="images">
+            <img src="image/business-card-front.png" class="zoomable" alt="名刺表">
+            <img src="image/business-card-back.png" class="zoomable" alt="名刺裏">
+        </div>
     </section>
+
+    <section class="software-projects inner-container">
+        <h2>Software Projects</h2>
+
+        <h3>Nuxt / Next.js — CQ-Separated UseCases to UI-Oriented State Architecture</h3>
+        <p>Living reference implementations exploring how to connect imperative application operations to declarative UI, and how to organize application responsibilities for clarity and maintainability. Both versions use the same travel planning application as a subject of research, while taking the characteristics of each framework into account.</p>
+        <pre class="project-code"><code>Imperative CQ UseCases
+          ↓
+Reactive Execution State
+          ↓
+Declarative UI</code></pre>
+        <p>AI-assisted development and collaboration between humans and AI agents are also part of this research.</p>
+        <ul>
+            <li><a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture">Nuxt 4 / Vue 3 version on GitHub</a></li>
+            <li><a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture">Next.js / React version on GitHub</a></li>
+        </ul>
+
+        <h3>PHP EnumEx</h3>
+        <p><strong>Same enum, different behavior.</strong> Native enum extensions, collections, composites, reusable traits, and class-based enums for PHP 8.4 and later.</p>
+        <pre class="project-code"><code>use Notonza\PhpEnumEx\Extension\Case\EnumCase;
+
+$case = EnumCase::of(OrderStatus::Paid);
+$case-&gt;is(OrderStatus::Paid); // true</code></pre>
+        <p><a href="https://github.com/gachakra/php-enumex">GitHub</a> / <a href="https://packagist.org/packages/notonza/php-enumex">Packagist</a></p>
+
+        <h3>PHP UriEx</h3>
+        <p><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later. Under active development.</p>
+        <p><a href="https://github.com/gachakra/php-uriex">GitHub</a></p>
+    </section>
+
+    <section class="some-doodle-works inner-container">
+        <div class="description">
+            <h2>Some Doodle Works</h2>
+        </div>
+
+        <div class="mm-columns inner-full-width-container">
+            <div class="mm-columns__item">
+                <img class="mm-columns__img zoomable" src="image/HITUJI.png"/>
+            </div>
+            <div class="mm-columns__item">
+                <img class="mm-columns__img zoomable" src="image/SARU.png"/>
+            </div>
+            <div class="mm-columns__item">
+                <img class="mm-columns__img zoomable" src="image/USAGI.png"/>
+            </div>
+            <div class="mm-columns__item">
+                <img class="mm-columns__img zoomable" src="image/TATSU.png"/>
+            </div>
+        </div>
+    </section>
+
+    <section class="inner-container">
+        <h2>About This Website</h2>
+        <p>Originally created as a digital business card, this little website is built with plain HTML, CSS and JavaScript and hosted on GitHub Pages.</p>
+        <p><a href="https://github.com/gachakra/gachakra.github.io">Source code</a> / <a href="qr.html">QR code</a></p>
+    </section>
+
+    <!-- SNS Icon Section -->
+    <section class="sns-icons">
+        <div class="icon-list">
+            <a href="https://github.com/gachakra/" target="_blank" rel="noopener noreferrer"><img src="image/github-mark.png" alt="GitHub"></a>
+            <a href="https://instagram.com/gachakra.kangin/" target="_blank" rel="noopener noreferrer"><img src="image/Instagram_Glyph_Gradient.png" alt="Instagram"></a>
+            <a href="https://facebook.com/gachakra.kangin/" target="_blank" rel="noopener noreferrer"><img src="image/Facebook_Logo_Primary.png" alt="Facebook"></a>
+        </div>
+    </section>
+
     <footer>
-        <p>&copy; 2023 のとんざ商會. All rights reserved.</p>
+        <p>&copy; 2023–2026 のとんざ商會. All rights reserved.</p>
     </footer>
 </div>
+
+<script src="js/enlarge-image.js"></script>
 </body>
 </html>
