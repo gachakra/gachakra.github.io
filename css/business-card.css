@@ -12,13 +12,13 @@
     }
 
     .business-card img {
-        max-width: min(80%, 240px); /* Keep stacked cards compact in narrow windows. */
+        max-width: min(80%, 300px); /* Keep stacked cards compact in narrow windows. */
         margin-bottom: 20px; /* Add space between images on smaller screens */
     }
 }
 
-/* Preserve the existing card sizing on phone-sized touch-first screens. */
-@media (max-width: 480px) and (hover: none) and (pointer: coarse) {
+/* Preserve the existing card sizing on touch-first screens. */
+@media (max-width: 768px) and (hover: none) and (pointer: coarse) {
     .business-card img {
         max-width: 80%;
     }
