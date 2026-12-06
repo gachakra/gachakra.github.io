@@ -157,6 +157,18 @@
                 <h4>PHP EnumEx</h4>
                 <p lang="ja" data-language="ja"><strong>Same enum, different behavior.</strong> PHP 8.4 以降を対象とした、ネイティブ Enum の拡張、コレクション、コンポジット、再利用可能な Trait、クラスベース Enum のためのライブラリです。</p>
                 <p lang="en" data-language="en" hidden><strong>Same enum, different behavior.</strong> Native enum extensions, collections, composites, reusable traits, and class-based enums for PHP 8.4 and later.</p>
+                <p lang="ja" data-language="ja">ネイティブ Enum の定義を変更することなく扱える、3つの相補的な Abstraction を提供しています。</p>
+                <p lang="en" data-language="en" hidden>Three complementary abstractions work with native enums without changing their definitions.</p>
+                <ul lang="ja" data-language="ja">
+                    <li><strong>Case</strong> — 1つの Enum Case をラップし、その同一性を保ちながら、コンテキストに応じた振る舞いや状態を追加する。</li>
+                    <li><strong>Collection</strong> — 1つの Enum に定義された全 Case を扱い、共通の Wrapper Factory による振る舞いの拡張も可能にする。</li>
+                    <li><strong>Composite</strong> — 異なる Enum 型も含めた複数の Case を、順序や重複の扱いを明示して1つの構造化された値に組み立てる。</li>
+                </ul>
+                <ul lang="en" data-language="en" hidden>
+                    <li><strong>Case</strong> — Wraps a single enum case, preserving its identity while adding context-specific behavior or state.</li>
+                    <li><strong>Collection</strong> — Works with all declared cases of one enum, optionally extending their behavior through a shared wrapper factory.</li>
+                    <li><strong>Composite</strong> — Combines multiple cases, potentially from different enum types, into one structured value with explicit order and duplicate policies.</li>
+                </ul>
                 <p><a href="https://github.com/gachakra/php-enumex">GitHub</a> / <a href="https://packagist.org/packages/notonza/php-enumex">Packagist</a></p>
             </div>
             <div class="sample-gallery" aria-label="EnumEx samples">
