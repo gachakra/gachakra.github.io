@@ -1,24 +1,14 @@
-/* Japanese-color-inspired themes. All surfaces and syntax colors inherit
-   from the document root; illustrations and business cards keep their colors. */
+/* Page and sample palettes are independent: the gallery deliberately
+   contrasts with the page, rather than matching its background.
+   Illustrations and business cards keep their original colors. */
 :root,
 :root[data-theme="gofun"] {
     color-scheme: light;
     --theme-page-background: #fffffc;
     --theme-page-text: #39352d;
-    --theme-sample-background: #f1f0eb;
-    --theme-code-background: #eae8e0;
-    --theme-sample-text: #39352d;
-    --theme-sample-muted: #5e594f;
     --theme-link: #3e624a;
     --theme-accent: #486b53;
     --theme-border: #b5ad9e;
-    --theme-syntax-keyword: #793967;
-    --theme-syntax-string: #824b22;
-    --theme-syntax-type: #365f54;
-    --theme-syntax-function: #755012;
-    --theme-syntax-variable: #315b76;
-    --theme-syntax-number: #46602b;
-    --theme-syntax-comment: #526045;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -26,20 +16,9 @@
     color-scheme: light;
     --theme-page-background: #ffffff;
     --theme-page-text: #282c31;
-    --theme-sample-background: #f0f1f2;
-    --theme-code-background: #e7e9eb;
-    --theme-sample-text: #30343c;
-    --theme-sample-muted: #4b5057;
     --theme-link: #355d7a;
     --theme-accent: #355d7a;
     --theme-border: #a5a9ae;
-    --theme-syntax-keyword: #633578;
-    --theme-syntax-string: #78441f;
-    --theme-syntax-type: #305c50;
-    --theme-syntax-function: #65440f;
-    --theme-syntax-variable: #305675;
-    --theme-syntax-number: #3f5428;
-    --theme-syntax-comment: #47543e;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -47,20 +26,9 @@
     color-scheme: light;
     --theme-page-background: #fbfaf5;
     --theme-page-text: #39352d;
-    --theme-sample-background: #eeeae0;
-    --theme-code-background: #e8e3d7;
-    --theme-sample-text: #39352d;
-    --theme-sample-muted: #5e594f;
     --theme-link: #3e624a;
     --theme-accent: #486b53;
     --theme-border: #b5ad9e;
-    --theme-syntax-keyword: #793967;
-    --theme-syntax-string: #824b22;
-    --theme-syntax-type: #365f54;
-    --theme-syntax-function: #755012;
-    --theme-syntax-variable: #315b76;
-    --theme-syntax-number: #46602b;
-    --theme-syntax-comment: #526045;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -68,20 +36,9 @@
     color-scheme: light;
     --theme-page-background: #f8fbf8;
     --theme-page-text: #2d4940;
-    --theme-sample-background: #e7efe9;
-    --theme-code-background: #dce8df;
-    --theme-sample-text: #253e36;
-    --theme-sample-muted: #34483f;
     --theme-link: #204b42;
     --theme-accent: #204b42;
     --theme-border: #77998c;
-    --theme-syntax-keyword: #61365f;
-    --theme-syntax-string: #67411f;
-    --theme-syntax-type: #235349;
-    --theme-syntax-function: #5b481a;
-    --theme-syntax-variable: #294d6f;
-    --theme-syntax-number: #405227;
-    --theme-syntax-comment: #354a36;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -89,20 +46,9 @@
     color-scheme: light;
     --theme-page-background: #f3f3f2;
     --theme-page-text: #282c31;
-    --theme-sample-background: #e5e6e7;
-    --theme-code-background: #dfe0e2;
-    --theme-sample-text: #30343c;
-    --theme-sample-muted: #4b5057;
     --theme-link: #355d7a;
     --theme-accent: #355d7a;
     --theme-border: #a5a9ae;
-    --theme-syntax-keyword: #633578;
-    --theme-syntax-string: #78441f;
-    --theme-syntax-type: #305c50;
-    --theme-syntax-function: #65440f;
-    --theme-syntax-variable: #305675;
-    --theme-syntax-number: #3f5428;
-    --theme-syntax-comment: #47543e;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -110,20 +56,9 @@
     color-scheme: light;
     --theme-page-background: #f8f8f7;
     --theme-page-text: #282c31;
-    --theme-sample-background: #ebebea;
-    --theme-code-background: #e3e4e4;
-    --theme-sample-text: #30343c;
-    --theme-sample-muted: #4b5057;
     --theme-link: #355d7a;
     --theme-accent: #355d7a;
     --theme-border: #a5a9ae;
-    --theme-syntax-keyword: #633578;
-    --theme-syntax-string: #78441f;
-    --theme-syntax-type: #305c50;
-    --theme-syntax-function: #65440f;
-    --theme-syntax-variable: #305675;
-    --theme-syntax-number: #3f5428;
-    --theme-syntax-comment: #47543e;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -131,20 +66,9 @@
     color-scheme: light;
     --theme-page-background: #e5e7e8;
     --theme-page-text: #282c31;
-    --theme-sample-background: #d6dbe0;
-    --theme-code-background: #cbd3d9;
-    --theme-sample-text: #30343c;
-    --theme-sample-muted: #4b5057;
     --theme-link: #355d7a;
     --theme-accent: #355d7a;
     --theme-border: #a5a9ae;
-    --theme-syntax-keyword: #633578;
-    --theme-syntax-string: #78441f;
-    --theme-syntax-type: #305c50;
-    --theme-syntax-function: #65440f;
-    --theme-syntax-variable: #305675;
-    --theme-syntax-number: #3f5428;
-    --theme-syntax-comment: #47543e;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -152,20 +76,9 @@
     color-scheme: light;
     --theme-page-background: #fbe9ec;
     --theme-page-text: #523d3b;
-    --theme-sample-background: #efd9df;
-    --theme-code-background: #e8cdd6;
-    --theme-sample-text: #432f32;
-    --theme-sample-muted: #5b4246;
     --theme-link: #68405b;
     --theme-accent: #68405b;
     --theme-border: #a98585;
-    --theme-syntax-keyword: #67305f;
-    --theme-syntax-string: #70401f;
-    --theme-syntax-type: #254d41;
-    --theme-syntax-function: #68461b;
-    --theme-syntax-variable: #354d71;
-    --theme-syntax-number: #40532b;
-    --theme-syntax-comment: #414938;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -173,20 +86,9 @@
     color-scheme: light;
     --theme-page-background: #e8d3d1;
     --theme-page-text: #523d3b;
-    --theme-sample-background: #dcc1bf;
-    --theme-code-background: #d6b9b8;
-    --theme-sample-text: #432f32;
-    --theme-sample-muted: #5b4246;
     --theme-link: #68405b;
     --theme-accent: #68405b;
     --theme-border: #a98585;
-    --theme-syntax-keyword: #67305f;
-    --theme-syntax-string: #70401f;
-    --theme-syntax-type: #254d41;
-    --theme-syntax-function: #68461b;
-    --theme-syntax-variable: #354d71;
-    --theme-syntax-number: #40532b;
-    --theme-syntax-comment: #414938;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -194,20 +96,9 @@
     color-scheme: light;
     --theme-page-background: #d6e9ca;
     --theme-page-text: #354630;
-    --theme-sample-background: #c3d9b9;
-    --theme-code-background: #b9d0ae;
-    --theme-sample-text: #354630;
-    --theme-sample-muted: #43543d;
     --theme-link: #3d5c34;
     --theme-accent: #3d5c34;
     --theme-border: #839b75;
-    --theme-syntax-keyword: #61365f;
-    --theme-syntax-string: #67411f;
-    --theme-syntax-type: #235349;
-    --theme-syntax-function: #5b481a;
-    --theme-syntax-variable: #294d6f;
-    --theme-syntax-number: #405227;
-    --theme-syntax-comment: #354a36;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -215,20 +106,9 @@
     color-scheme: light;
     --theme-page-background: #bed8ce;
     --theme-page-text: #2d4940;
-    --theme-sample-background: #a9c9bd;
-    --theme-code-background: #a3c3b7;
-    --theme-sample-text: #253e36;
-    --theme-sample-muted: #34483f;
     --theme-link: #204b42;
     --theme-accent: #204b42;
     --theme-border: #77998c;
-    --theme-syntax-keyword: #61365f;
-    --theme-syntax-string: #67411f;
-    --theme-syntax-type: #235349;
-    --theme-syntax-function: #5b481a;
-    --theme-syntax-variable: #294d6f;
-    --theme-syntax-number: #405227;
-    --theme-syntax-comment: #354a36;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -236,20 +116,9 @@
     color-scheme: light;
     --theme-page-background: #afc9bf;
     --theme-page-text: #2d4940;
-    --theme-sample-background: #9cb9ae;
-    --theme-code-background: #93afa5;
-    --theme-sample-text: #253e36;
-    --theme-sample-muted: #2d3e37;
     --theme-link: #1c413a;
     --theme-accent: #1c413a;
     --theme-border: #77998c;
-    --theme-syntax-keyword: #552f53;
-    --theme-syntax-string: #543519;
-    --theme-syntax-type: #1c443b;
-    --theme-syntax-function: #4a3a14;
-    --theme-syntax-variable: #203e5b;
-    --theme-syntax-number: #34431f;
-    --theme-syntax-comment: #2e402f;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -257,20 +126,9 @@
     color-scheme: light;
     --theme-page-background: #c2d2cc;
     --theme-page-text: #2d4940;
-    --theme-sample-background: #afbfb8;
-    --theme-code-background: #a6b8b0;
-    --theme-sample-text: #253e36;
-    --theme-sample-muted: #34483f;
     --theme-link: #204b42;
     --theme-accent: #204b42;
     --theme-border: #77998c;
-    --theme-syntax-keyword: #61365f;
-    --theme-syntax-string: #603d1d;
-    --theme-syntax-type: #204e44;
-    --theme-syntax-function: #554318;
-    --theme-syntax-variable: #264868;
-    --theme-syntax-number: #384821;
-    --theme-syntax-comment: #354a36;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -278,20 +136,9 @@
     color-scheme: light;
     --theme-page-background: #acbfb7;
     --theme-page-text: #2d4940;
-    --theme-sample-background: #96aba2;
-    --theme-code-background: #8da39a;
-    --theme-sample-text: #223a32;
-    --theme-sample-muted: #27362f;
     --theme-link: #183932;
     --theme-accent: #183932;
     --theme-border: #77998c;
-    --theme-syntax-keyword: #4a2949;
-    --theme-syntax-string: #492e15;
-    --theme-syntax-type: #183b33;
-    --theme-syntax-function: #403210;
-    --theme-syntax-variable: #1c364f;
-    --theme-syntax-number: #2d3a1b;
-    --theme-syntax-comment: #283829;
     --theme-monochrome-icon-filter: none;
 }
 
@@ -299,20 +146,9 @@
     color-scheme: dark;
     --theme-page-background: #25343d;
     --theme-page-text: #e4e9eb;
-    --theme-sample-background: #19272e;
-    --theme-code-background: #142128;
-    --theme-sample-text: #e0e8e9;
-    --theme-sample-muted: #b0c3c9;
     --theme-link: #92c7c3;
     --theme-accent: #92c7c3;
     --theme-border: #526c76;
-    --theme-syntax-keyword: #d0b4e8;
-    --theme-syntax-string: #edbc95;
-    --theme-syntax-type: #92c7c3;
-    --theme-syntax-function: #e5d4a5;
-    --theme-syntax-variable: #a5cde7;
-    --theme-syntax-number: #bdce98;
-    --theme-syntax-comment: #a8c1ac;
     --theme-monochrome-icon-filter: invert(1);
 }
 
@@ -320,21 +156,128 @@
     color-scheme: dark;
     --theme-page-background: #292929;
     --theme-page-text: #e5e3de;
-    --theme-sample-background: #1c1c1c;
-    --theme-code-background: #171717;
-    --theme-sample-text: #e4e0d9;
-    --theme-sample-muted: #bdbab3;
     --theme-link: #a6c8b5;
     --theme-accent: #a6c8b5;
     --theme-border: #626262;
-    --theme-syntax-keyword: #c8afd9;
-    --theme-syntax-string: #e6b99c;
-    --theme-syntax-type: #a6c8b5;
-    --theme-syntax-function: #dfcb96;
-    --theme-syntax-variable: #a9c9e2;
-    --theme-syntax-number: #b9cb9d;
-    --theme-syntax-comment: #aabca3;
     --theme-monochrome-icon-filter: invert(1);
+}
+
+/* Gallery palettes shared by related page themes. */
+/* Original dark gallery on near-white pages. */
+:root,
+:root[data-theme="gofun"],
+:root[data-theme="white"],
+:root[data-theme="kinari"],
+:root[data-theme="hakuji"],
+:root[data-theme="shironeri"],
+:root[data-theme="pale-shironeri"],
+:root[data-theme="usugumonezu"] {
+    --theme-sample-background: #20242c;
+    --theme-code-background: #181c23;
+    --theme-sample-text: #f1f3f5;
+    --theme-sample-muted: #b9c1cd;
+    --theme-sample-link: #9cdcfe;
+    --theme-sample-accent: #80cbc4;
+    --theme-sample-border: #363c47;
+    --theme-syntax-type: #80cbc4;
+    --theme-syntax-function: #e9d49a;
+    --theme-syntax-variable: #9cdcfe;
+    --theme-syntax-string: #f1b79c;
+    --theme-syntax-keyword: #d5b4f3;
+    --theme-syntax-number: #b5cea8;
+    --theme-syntax-comment: #a3b798;
+    --theme-code-text: #e3e7ed;
+    --theme-diagram-other: #b39ddb;
+    --theme-sample-color-scheme: dark;
+}
+
+/* Blue-toned gallery against pink pages. */
+:root[data-theme="sakura"],
+:root[data-theme="haizakura"] {
+    --theme-sample-background: #25343d;
+    --theme-code-background: #19272e;
+    --theme-sample-text: #e0e8e9;
+    --theme-sample-muted: #b0c3c9;
+    --theme-syntax-type: #92c7c3;
+    --theme-syntax-function: #e5d4a5;
+    --theme-syntax-variable: #a5cde7;
+    --theme-syntax-string: #edbc95;
+    --theme-syntax-keyword: #d0b4e8;
+    --theme-syntax-number: #bdce98;
+    --theme-syntax-comment: #a8c1ac;
+    --theme-sample-link: #92c7c3;
+    --theme-sample-accent: #92c7c3;
+    --theme-sample-border: #526c76;
+    --theme-code-text: var(--theme-sample-text);
+    --theme-diagram-other: var(--theme-syntax-keyword);
+    --theme-sample-color-scheme: dark;
+}
+
+/* Sakura-toned gallery against green and celadon pages. */
+:root[data-theme="byakuroku"],
+:root[data-theme="seiji"],
+:root[data-theme="seiji-a"],
+:root[data-theme="seiji-b"],
+:root[data-theme="seiji-c"] {
+    --theme-sample-background: #efd9df;
+    --theme-code-background: #e8cdd6;
+    --theme-sample-text: #432f32;
+    --theme-sample-muted: #5b4246;
+    --theme-syntax-type: #254d41;
+    --theme-syntax-function: #68461b;
+    --theme-syntax-variable: #354d71;
+    --theme-syntax-string: #70401f;
+    --theme-syntax-keyword: #67305f;
+    --theme-syntax-number: #40532b;
+    --theme-syntax-comment: #414938;
+    --theme-sample-link: #68405b;
+    --theme-sample-accent: #68405b;
+    --theme-sample-border: #a98585;
+    --theme-code-text: var(--theme-sample-text);
+    --theme-diagram-other: var(--theme-syntax-keyword);
+    --theme-sample-color-scheme: light;
+}
+
+/* Cool white gallery against dark blue. */
+:root[data-theme="aitetsu"] {
+    --theme-sample-background: #f3f3f2;
+    --theme-code-background: #e5e6e7;
+    --theme-sample-text: #30343c;
+    --theme-sample-muted: #4b5057;
+    --theme-syntax-type: #305c50;
+    --theme-syntax-function: #65440f;
+    --theme-syntax-variable: #305675;
+    --theme-syntax-string: #78441f;
+    --theme-syntax-keyword: #633578;
+    --theme-syntax-number: #3f5428;
+    --theme-syntax-comment: #47543e;
+    --theme-sample-link: #355d7a;
+    --theme-sample-accent: #355d7a;
+    --theme-sample-border: #a5a9ae;
+    --theme-code-text: var(--theme-sample-text);
+    --theme-diagram-other: var(--theme-syntax-keyword);
+    --theme-sample-color-scheme: light;
+}
+
+/* Warm beige gallery against charcoal. */
+:root[data-theme="sumi"] {
+    --theme-sample-background: #eeeae0;
+    --theme-code-background: #e8e3d7;
+    --theme-sample-text: #39352d;
+    --theme-sample-muted: #5e594f;
+    --theme-syntax-type: #365f54;
+    --theme-syntax-function: #755012;
+    --theme-syntax-variable: #315b76;
+    --theme-syntax-string: #824b22;
+    --theme-syntax-keyword: #793967;
+    --theme-syntax-number: #46602b;
+    --theme-syntax-comment: #526045;
+    --theme-sample-link: #3e624a;
+    --theme-sample-accent: #486b53;
+    --theme-sample-border: #b5ad9e;
+    --theme-code-text: var(--theme-sample-text);
+    --theme-diagram-other: var(--theme-syntax-keyword);
+    --theme-sample-color-scheme: light;
 }
 
 html {

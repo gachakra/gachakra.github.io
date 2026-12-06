@@ -48,6 +48,7 @@
 }
 
 .sample-card {
+    color-scheme: var(--theme-sample-color-scheme);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -57,7 +58,7 @@
     min-height: 0;
     aspect-ratio: 1;
     padding: 13px;
-    border: 1px solid var(--theme-border);
+    border: 1px solid var(--theme-sample-border);
     border-radius: 6px;
     background: var(--theme-sample-background);
     color: var(--theme-sample-text);
@@ -74,12 +75,12 @@
 }
 
 .sample-card:hover {
-    border-color: var(--theme-accent);
+    border-color: var(--theme-sample-accent);
 }
 
 .sample-card:focus-visible,
 .sample-dialog button:focus-visible {
-    outline: 3px solid var(--theme-accent);
+    outline: 3px solid var(--theme-sample-accent);
     outline-offset: 3px;
 }
 
@@ -112,7 +113,7 @@
 .sample-code,
 .project-code {
     display: block;
-    color: var(--theme-sample-text);
+    color: var(--theme-code-text, var(--theme-sample-text));
     font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
     white-space: pre;
     tab-size: 4;
@@ -138,7 +139,7 @@
     display: block;
     box-sizing: border-box;
     width: min(100%, 300px);
-    border: 1px solid var(--theme-accent);
+    border: 1px solid var(--theme-sample-accent);
     border-radius: 4px;
     padding: 5px 6px;
     color: var(--theme-sample-text);
@@ -146,7 +147,7 @@
 }
 
 .concept-arrow {
-    color: var(--theme-accent);
+    color: var(--theme-sample-accent);
     line-height: 1;
 }
 
@@ -175,7 +176,7 @@
     align-items: center;
     gap: 5px;
     padding: 5px;
-    border: 1px dashed var(--theme-accent);
+    border: 1px dashed var(--theme-sample-accent);
     border-radius: 6px;
 }
 
@@ -188,11 +189,11 @@
     height: 14px;
     max-width: 25%;
     border-radius: 50%;
-    background: var(--theme-accent);
+    background: var(--theme-sample-accent);
 }
 
 .enum-shape .enum-other {
-    background: var(--theme-syntax-keyword);
+    background: var(--theme-diagram-other, var(--theme-syntax-keyword));
 }
 
 .uri-example {
@@ -222,12 +223,13 @@
 
 /* Native dialog keeps the gallery separate from the existing image viewer. */
 .sample-dialog {
+    color-scheme: var(--theme-sample-color-scheme);
     box-sizing: border-box;
     width: min(900px, calc(100% - 32px));
     max-height: calc(100% - 32px);
     max-height: calc(100dvh - 32px);
     padding: 0;
-    border: 1px solid var(--theme-border);
+    border: 1px solid var(--theme-sample-border);
     border-radius: 8px;
     background: var(--theme-sample-background);
     color: var(--theme-sample-text);
@@ -253,7 +255,7 @@ body.sample-dialog-open {
     z-index: 1;
     padding: 14px 18px;
     background: var(--theme-sample-background);
-    border-bottom: 1px solid var(--theme-border);
+    border-bottom: 1px solid var(--theme-sample-border);
 }
 
 .sample-dialog-header h2 {
@@ -329,7 +331,7 @@ body.sample-dialog-open {
 }
 
 .sample-source a {
-    color: var(--theme-link);
+    color: var(--theme-sample-link);
 }
 
 .sample-status {
