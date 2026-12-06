@@ -25,7 +25,8 @@
 }
 
 /* The reading follows the width of Notonza, not the entire heading.
-   Equal spacing includes both outer edges as well as the three inner gaps. */
+   Inset the reading symmetrically so the outer spaces are slightly wider
+   than the equal gaps between its four characters. */
 .site-title-name {
     display: inline-block;
 }
@@ -33,7 +34,8 @@
 .site-title-reading {
     display: flex;
     justify-content: space-evenly;
-    font-size: 0.32em;
+    margin-inline: 10%;
+    font-size: 0.28em;
     font-weight: 400;
     line-height: 1.2;
 }
