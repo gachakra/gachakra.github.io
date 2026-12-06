@@ -85,123 +85,51 @@
         </dl>
     </section>
 
-    <section class="software-projects inner-container" aria-labelledby="architecture-research">
-        <h2 id="architecture-research">Architecture Research</h2>
-        <article class="software-project">
-            <div class="project-description">
-                <h3>Nuxt / Next.js — CQ-Separated UseCases to UI-Oriented State Architecture</h3>
-                <p lang="ja" data-language="ja">命令的な Application Operation を宣言的な UI に接続し、理解しやすく保守しやすい責務の構造を探求する Architecture Reference Implementation です。同じ旅行計画アプリを題材に、それぞれの Framework の特性を踏まえて設計・実装を進めています。</p>
-                <p lang="en" data-language="en" hidden>Living reference implementations exploring how to connect imperative application operations to declarative UI, and how to organize application responsibilities for clarity and maintainability. Both versions use the same travel planning application as a subject of research, while taking the characteristics of each framework into account.</p>
-                <p lang="ja" data-language="ja">AI を活用した開発や、人間と AI Agent の協業による開発プロセスも研究対象としています。</p>
-                <p lang="en" data-language="en" hidden>AI-assisted development and collaboration between humans and AI agents are also part of this research.</p>
-                <ul>
-                    <li><a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture">Nuxt 4 / Vue 3 version on GitHub</a></li>
-                    <li><a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture">Next.js / React version on GitHub</a></li>
-                </ul>
-            </div>
-            <div class="sample-gallery" aria-label="Architecture samples">
-                <button type="button" class="sample-card sample-card--wide" data-sample="sample-architecture" data-sample-title="Architecture Concept" aria-haspopup="dialog">
-    <span class="sample-kicker">Concept diagram</span>
-    <span class="sample-title">Architecture Concept</span>
-    <span class="sample-preview" aria-hidden="true"><span class="concept-flow"><span class="concept-node">Imperative CQ UseCases</span><span class="concept-arrow">↓</span><span class="concept-node">Reactive Execution State</span><span class="concept-arrow">↓</span><span class="concept-node">Declarative UI</span></span></span>
-    <span class="sample-open" aria-hidden="true">↗</span>
-</button>
-                <button type="button" class="sample-card" data-sample="sample-nuxt" data-sample-title="Query / Command Execution" aria-haspopup="dialog">
-    <span class="sample-kicker">TypeScript · Nuxt</span>
-    <span class="sample-title">Query / Command Execution</span>
-    <span class="sample-preview sample-preview--code" aria-hidden="true"><code class="sample-code"><span class="syntax-keyword">const</span> planFindQuery = <span class="syntax-function">createQueryExecution</span>(
-  <span class="syntax-string">`travel-plan:detail:${planId}`</span>,
+    <section class="software-projects inner-container">
+        <h2>Software Projects</h2>
+
+        <h3>Nuxt / Next.js — CQ-Separated UseCases to UI-Oriented State Architecture</h3>
+        <p lang="ja" data-language="ja">命令的な Application Operation を宣言的な UI に接続し、理解しやすく保守しやすい責務の構造を探求する Architecture Reference Implementation です。同じ旅行計画アプリを題材に、それぞれの Framework の特性を踏まえて設計・実装を進めています。</p>
+        <p lang="en" data-language="en" hidden>Living reference implementations exploring how to connect imperative application operations to declarative UI, and how to organize application responsibilities for clarity and maintainability. Both versions use the same travel planning application as a subject of research, while taking the characteristics of each framework into account.</p>
+        <pre class="project-code"><code>Imperative CQ UseCases
+          ↓
+Reactive Execution State
+          ↓
+Declarative UI</code></pre>
+        <p lang="ja" data-language="ja">例えば Nuxt 版では、Query と Command を UI 向けの Execution State に接続します。</p>
+        <p lang="en" data-language="en" hidden>For example, in the Nuxt version, a Query and a Command are connected to UI-oriented execution state:</p>
+        <pre class="project-code"><code>const planFindUseCase = useTravelPlanFindUseCase()
+const planUpdateUseCase = useTravelPlanUpdateUseCase()
+
+const planFindQuery = createQueryExecution(
+  `travel-plan:detail:${planId}`,
   planFindUseCase,
   () =&gt; ({ id: planId }),
-  { initial: <span class="syntax-string">'server'</span> },
+  { initial: 'server' },
 )
+const planUpdateCommand = createCommandExecution(planUpdateUseCase)
 
-<span class="syntax-keyword">const</span> planUpdateCommand =
-  <span class="syntax-function">createCommandExecution</span>(planUpdateUseCase)</code></span>
-    <span class="sample-open" aria-hidden="true">↗</span>
-</button>
-                <button type="button" class="sample-card" data-sample="sample-next" data-sample-title="Query Execution" aria-haspopup="dialog">
-    <span class="sample-kicker">TypeScript · Next.js</span>
-    <span class="sample-title">Query Execution</span>
-    <span class="sample-preview sample-preview--code" aria-hidden="true"><code class="sample-code"><span class="syntax-keyword">const</span> useCase = <span class="syntax-function">useTravelPlanListUseCase</span>()
-<span class="syntax-keyword">const</span> {
-  data,
-  isPending: loading,
-  isSuccess,
-  isError:   failed,
-  failureId,
-  refresh:   refreshPlans,
-} = <span class="syntax-function">useQueryExecution</span>(useCase)</code></span>
-    <span class="sample-open" aria-hidden="true">↗</span>
-</button>
-            </div>
-        </article>
-    </section>
+const plan = computed(() =&gt; planFindQuery.data.value)</code></pre>
+        <p lang="ja" data-language="ja">AI を活用した開発や、人間と AI Agent の協業による開発プロセスも研究対象としています。</p>
+        <p lang="en" data-language="en" hidden>AI-assisted development and collaboration between humans and AI agents are also part of this research.</p>
+        <ul>
+            <li><a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture">Nuxt 4 / Vue 3 version on GitHub</a></li>
+            <li><a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture">Next.js / React version on GitHub</a></li>
+        </ul>
 
-    <section class="software-projects inner-container" aria-labelledby="open-source-libraries">
-        <h2 id="open-source-libraries">Open Source Libraries</h2>
-        <article class="software-project">
-            <div class="project-description">
-                <h3>PHP EnumEx</h3>
-                <p lang="ja" data-language="ja"><strong>Same enum, different behavior.</strong> PHP 8.4 以降を対象とした、ネイティブ Enum の拡張、コレクション、コンポジット、再利用可能な Trait、クラスベース Enum のためのライブラリです。</p>
-                <p lang="en" data-language="en" hidden><strong>Same enum, different behavior.</strong> Native enum extensions, collections, composites, reusable traits, and class-based enums for PHP 8.4 and later.</p>
-                <p><a href="https://github.com/gachakra/php-enumex">GitHub</a> / <a href="https://packagist.org/packages/notonza/php-enumex">Packagist</a></p>
-            </div>
-            <div class="sample-gallery" aria-label="EnumEx samples">
-                <button type="button" class="sample-card" data-sample="sample-byte-unit" data-sample-title="ByteUnit" aria-haspopup="dialog">
-    <span class="sample-kicker">PHP · Playing with Bits</span>
-    <span class="sample-title">ByteUnit</span>
-    <span class="sample-preview sample-preview--code" aria-hidden="true"><code class="sample-code"><span class="syntax-keyword">enum</span> <span class="syntax-type">ByteUnit</span>: <span class="syntax-keyword">int</span> {
-    <span class="syntax-keyword">case</span> <span class="syntax-type">BYTE</span>     = <span class="syntax-number">1</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">KIBIBYTE</span> = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">10</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">MEBIBYTE</span> = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">20</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">GIBIBYTE</span> = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">30</span>;
-}
+        <h3>PHP EnumEx</h3>
+        <p lang="ja" data-language="ja"><strong>Same enum, different behavior.</strong> PHP 8.4 以降を対象とした、ネイティブ Enum の拡張、コレクション、コンポジット、再利用可能な Trait、クラスベース Enum のためのライブラリです。</p>
+        <p lang="en" data-language="en" hidden><strong>Same enum, different behavior.</strong> Native enum extensions, collections, composites, reusable traits, and class-based enums for PHP 8.4 and later.</p>
+        <pre class="project-code"><code>use Notonza\PhpEnumEx\Extension\Case\EnumCase;
 
-<span class="syntax-comment">// Same case, different behavior</span>
-<span class="syntax-comment">// '1,048,576' / '0x100000'</span></code></span>
-    <span class="sample-open" aria-hidden="true">↗</span>
-</button>
-                <button type="button" class="sample-card" data-sample="sample-file-permission" data-sample-title="FilePermission" aria-haspopup="dialog">
-    <span class="sample-kicker">PHP · Playing with Bits</span>
-    <span class="sample-title">FilePermission</span>
-    <span class="sample-preview sample-preview--code" aria-hidden="true"><code class="sample-code"><span class="syntax-keyword">enum</span> <span class="syntax-type">FilePermission</span>: <span class="syntax-keyword">int</span> {
-    <span class="syntax-keyword">case</span> <span class="syntax-type">READ</span>    = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">0</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">WRITE</span>   = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">1</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">EXECUTE</span> = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">2</span>;
-}
+$case = EnumCase::of(OrderStatus::Paid);
+$case-&gt;is(OrderStatus::Paid); // true</code></pre>
+        <p><a href="https://github.com/gachakra/php-enumex">GitHub</a> / <a href="https://packagist.org/packages/notonza/php-enumex">Packagist</a></p>
 
-<span class="syntax-comment">// Context-specific selection</span>
-<span class="syntax-comment">// ['READ', 'WRITE']</span>
-<span class="syntax-comment">// ['EXECUTE']</span></code></span>
-    <span class="sample-open" aria-hidden="true">↗</span>
-</button>
-                <button type="button" class="sample-card sample-card--wide" data-sample="sample-enum-abstractions" data-sample-title="Core Abstractions" aria-haspopup="dialog">
-    <span class="sample-kicker">Concept diagram</span>
-    <span class="sample-title">Core Abstractions</span>
-    <span class="sample-preview" aria-hidden="true"><span class="enum-abstractions"><span><span class="enum-shape enum-shape--case"><i></i></span><span>Case</span></span><span><span class="enum-shape"><i></i><i></i><i></i></span><span>Collection</span></span><span><span class="enum-shape"><i></i><i class="enum-other"></i><i></i></span><span>Composite</span></span></span></span>
-    <span class="sample-open" aria-hidden="true">↗</span>
-</button>
-            </div>
-        </article>
-        <article class="software-project">
-            <div class="project-description">
-                <h3>PHP UriEx</h3>
-                <p lang="ja" data-language="ja"><strong>One URI, multiple compositions.</strong> PHP 8.5 以降を対象とした、イミュータブルな URI オブジェクト、コンポーネント単位の操作、構造的な URI の組み立てを扱うライブラリです。開発中。</p>
-                <p lang="en" data-language="en" hidden><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later. Under active development.</p>
-                <p lang="ja" data-language="ja">未リリース。</p>
-<p lang="en" data-language="en" hidden>Not yet released.</p>
-                <p><a href="https://github.com/gachakra/php-uriex">GitHub</a></p>
-            </div>
-            <div class="sample-gallery" aria-label="UriEx samples">
-                <button type="button" class="sample-card sample-card--wide" data-sample="sample-uri-components" data-sample-title="URI Composition" aria-haspopup="dialog">
-    <span class="sample-kicker">Concept diagram · Unreleased</span>
-    <span class="sample-title">URI Composition</span>
-    <span class="sample-preview" aria-hidden="true"><span class="uri-example"><span class="uri-scheme">https://</span><span class="uri-host">example.com</span><span class="uri-path">/plans</span><span class="uri-query">?sort=date</span><span class="uri-fragment">#details</span></span><span class="uri-legend"><span class="uri-scheme">Scheme</span><span class="uri-host">Host</span><span class="uri-path">Path</span><span class="uri-query">Query</span><span class="uri-fragment">Fragment</span></span></span>
-    <span class="sample-open" aria-hidden="true">↗</span>
-</button>
-            </div>
-        </article>
+        <h3>PHP UriEx</h3>
+        <p lang="ja" data-language="ja"><strong>One URI, multiple compositions.</strong> PHP 8.5 以降を対象とした、イミュータブルな URI オブジェクト、コンポーネント単位の操作、構造的な URI の組み立てを扱うライブラリです。開発中。</p>
+        <p lang="en" data-language="en" hidden><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later. Under active development.</p>
+        <p><a href="https://github.com/gachakra/php-uriex">GitHub</a></p>
     </section>
 
     <section class="some-doodle-works inner-container">
@@ -248,170 +176,5 @@
 
 <script src="js/enlarge-image.js"></script>
 <script src="js/language.js"></script>
-<dialog class="sample-dialog" id="sample-dialog" aria-labelledby="sample-dialog-title">
-    <div class="sample-dialog-shell">
-        <div class="sample-dialog-header">
-            <h2 id="sample-dialog-title"></h2>
-            <div class="sample-dialog-actions">
-                <button type="button" id="sample-copy" hidden>
-                    <span lang="ja" data-language="ja">コピー</span>
-<span lang="en" data-language="en" hidden>Copy</span>
-                </button>
-                <button type="button" id="sample-close" autofocus>
-                    <span lang="ja" data-language="ja">閉じる</span>
-<span lang="en" data-language="en" hidden>Close</span>
-                </button>
-            </div>
-        </div>
-        <div class="sample-dialog-content" id="sample-dialog-content"></div>
-        <p class="sample-status" id="sample-status" role="status"></p>
-    </div>
-</dialog>
-<template id="sample-nuxt">
-    <pre class="project-code"><code><span class="syntax-keyword">const</span> planFindUseCase = <span class="syntax-function">useTravelPlanFindUseCase</span>()
-<span class="syntax-keyword">const</span> planUpdateUseCase = <span class="syntax-function">useTravelPlanUpdateUseCase</span>()
-
-<span class="syntax-keyword">const</span> planFindQuery = <span class="syntax-function">createQueryExecution</span>(
-  <span class="syntax-string">`travel-plan:detail:${planId}`</span>, <span class="syntax-comment">// State sharing の意図を明示するため key は暗黙生成しない</span>
-  planFindUseCase,
-  () =&gt; ({ id: planId }), <span class="syntax-comment">// UseCase へ渡す引数を実行時に生成</span>
-  { initial: <span class="syntax-string">'server'</span> }, <span class="syntax-comment">// Server で初回実行</span>
-)
-
-<span class="syntax-keyword">const</span> planUpdateCommand = <span class="syntax-function">createCommandExecution</span>(planUpdateUseCase)
-
-<span class="syntax-keyword">const</span> form = ref&lt;<span class="syntax-type">TravelPlanContentForm</span>&gt;(<span class="syntax-type">TravelPlanContentForm</span>.<span class="syntax-keyword">new</span>())
-
-<span class="syntax-keyword">const</span> plan = <span class="syntax-function">computed</span>(() =&gt; planFindQuery.data.value)
-
-<span class="syntax-keyword">const</span> isFetching = <span class="syntax-function">computed</span>(() =&gt; planFindQuery.isPending.value)
-<span class="syntax-keyword">const</span> isSaving = <span class="syntax-function">computed</span>(() =&gt; planUpdateCommand.isPending.value)
-<span class="syntax-keyword">const</span> isLoading = <span class="syntax-function">computed</span>(() =&gt; isFetching.value || isSaving.value)</code></pre>
-    <p class="sample-source"><a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture/blob/main/README.md#what-this-looks-like-in-uiui-でどう見えるか">Source on GitHub</a></p>
-</template>
-
-<template id="sample-next">
-    <pre class="project-code"><code><span class="syntax-keyword">const</span> useCase = <span class="syntax-function">useTravelPlanListUseCase</span>()
-<span class="syntax-keyword">const</span> {
-  data,
-  isPending: loading,
-  isSuccess,
-  isError:   failed,
-  failureId,
-  refresh:   refreshPlans,
-} = <span class="syntax-function">useQueryExecution</span>(useCase)</code></pre>
-    <p class="sample-source"><a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture/blob/main/src/ui/components/TravelPlan/PlanList/PlanList.tsx">Source on GitHub</a></p>
-</template>
-
-<template id="sample-byte-unit">
-    <pre class="project-code"><code><span class="syntax-keyword">use</span> <span class="syntax-type">Notonza</span>\<span class="syntax-type">PhpEnumEx</span>\<span class="syntax-type">Extension</span>\<span class="syntax-type">Case</span>\<span class="syntax-type">EnumCase</span>;
-<span class="syntax-keyword">use</span> <span class="syntax-type">Notonza</span>\<span class="syntax-type">PhpEnumEx</span>\<span class="syntax-type">Extension</span>\<span class="syntax-type">Collection</span>\<span class="syntax-type">EnumCollection</span>;
-
-<span class="syntax-keyword">enum</span> <span class="syntax-type">ByteUnit</span>: <span class="syntax-keyword">int</span> {
-    <span class="syntax-keyword">case</span> <span class="syntax-type">BYTE</span>     = <span class="syntax-number">1</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">KIBIBYTE</span> = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">10</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">MEBIBYTE</span> = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">20</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">GIBIBYTE</span> = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">30</span>;
-}
-
-<span class="syntax-comment">/** @extends EnumCase&lt;ByteUnit&gt; */</span>
-<span class="syntax-keyword">final</span> <span class="syntax-keyword">readonly</span> <span class="syntax-keyword">class</span> <span class="syntax-type">ByteUnitDecimal</span> <span class="syntax-keyword">extends</span> <span class="syntax-type">EnumCase</span> {
-
-    <span class="syntax-keyword">public</span> <span class="syntax-keyword">static</span> <span class="syntax-keyword">function</span> <span class="syntax-keyword">from</span>(<span class="syntax-type">ByteUnit</span> <span class="syntax-variable">$unit</span>): <span class="syntax-keyword">self</span> {
-        <span class="syntax-keyword">return</span> <span class="syntax-keyword">new</span> <span class="syntax-keyword">self</span>(<span class="syntax-variable">$unit</span>);
-    }
-
-    <span class="syntax-keyword">public</span> <span class="syntax-keyword">function</span> <span class="syntax-function">format</span>(): <span class="syntax-keyword">string</span> {
-        <span class="syntax-keyword">return</span> <span class="syntax-function">number_format</span>(<span class="syntax-variable">$this</span>-&gt;<span class="syntax-function">unwrap</span>()-&gt;value);
-    }
-}
-
-<span class="syntax-comment">/** @extends EnumCase&lt;ByteUnit&gt; */</span>
-<span class="syntax-keyword">final</span> <span class="syntax-keyword">readonly</span> <span class="syntax-keyword">class</span> <span class="syntax-type">ByteUnitHex</span> <span class="syntax-keyword">extends</span> <span class="syntax-type">EnumCase</span> {
-
-    <span class="syntax-keyword">public</span> <span class="syntax-keyword">static</span> <span class="syntax-keyword">function</span> <span class="syntax-keyword">from</span>(<span class="syntax-type">ByteUnit</span> <span class="syntax-variable">$unit</span>): <span class="syntax-keyword">self</span> {
-        <span class="syntax-keyword">return</span> <span class="syntax-keyword">new</span> <span class="syntax-keyword">self</span>(<span class="syntax-variable">$unit</span>);
-    }
-
-    <span class="syntax-keyword">public</span> <span class="syntax-keyword">function</span> <span class="syntax-function">format</span>(): <span class="syntax-keyword">string</span> {
-        <span class="syntax-keyword">return</span> <span class="syntax-string">'0x'</span> . <span class="syntax-function">strtoupper</span>(<span class="syntax-function">dechex</span>(<span class="syntax-variable">$this</span>-&gt;<span class="syntax-function">unwrap</span>()-&gt;value));
-    }
-}
-
-<span class="syntax-variable">$units</span> = <span class="syntax-type">EnumCollection</span>::<span class="syntax-function">of</span>(<span class="syntax-type">ByteUnit</span>::<span class="syntax-keyword">class</span>);
-
-<span class="syntax-variable">$decimal</span> = <span class="syntax-variable">$units</span>-&gt;<span class="syntax-function">wrapCasesAs</span>(<span class="syntax-type">ByteUnitDecimal</span>::<span class="syntax-keyword">from</span>(...));
-<span class="syntax-variable">$hex</span>     = <span class="syntax-variable">$units</span>-&gt;<span class="syntax-function">wrapCasesAs</span>(<span class="syntax-type">ByteUnitHex</span>::<span class="syntax-keyword">from</span>(...));
-
-<span class="syntax-variable">$name</span> = <span class="syntax-type">ByteUnit</span>::<span class="syntax-type">MEBIBYTE</span>-&gt;name;
-<span class="syntax-comment">// Same case, different behavior</span>
-<span class="syntax-variable">$decimal</span>-&gt;<span class="syntax-function">fromName</span>(<span class="syntax-variable">$name</span>)-&gt;<span class="syntax-function">format</span>(); <span class="syntax-comment">// '1,048,576'</span>
-<span class="syntax-variable">$hex</span>-&gt;<span class="syntax-function">fromName</span>(<span class="syntax-variable">$name</span>)-&gt;<span class="syntax-function">format</span>();     <span class="syntax-comment">// '0x100000'</span>
-<span class="syntax-variable">$units</span>-&gt;<span class="syntax-function">fromName</span>(<span class="syntax-variable">$name</span>)-&gt;<span class="syntax-function">value</span>();    <span class="syntax-comment">// 1048576</span></code></pre>
-    <p class="sample-source"><a href="https://github.com/gachakra/php-enumex/blob/main/README.md">Source on GitHub</a></p>
-</template>
-
-<template id="sample-file-permission">
-    <pre class="project-code"><code><span class="syntax-keyword">use</span> <span class="syntax-type">Notonza</span>\<span class="syntax-type">PhpEnumEx</span>\<span class="syntax-type">Extension</span>\<span class="syntax-type">Case</span>\<span class="syntax-type">EnumCase</span>;
-<span class="syntax-keyword">use</span> <span class="syntax-type">Notonza</span>\<span class="syntax-type">PhpEnumEx</span>\<span class="syntax-type">Extension</span>\<span class="syntax-type">Collection</span>\<span class="syntax-type">EnumCollection</span>;
-
-<span class="syntax-keyword">enum</span> <span class="syntax-type">FilePermission</span>: <span class="syntax-keyword">int</span> {
-    <span class="syntax-keyword">case</span> <span class="syntax-type">READ</span>    = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">0</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">WRITE</span>   = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">1</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">EXECUTE</span> = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">2</span>;
-}
-
-<span class="syntax-comment">/** @extends EnumCase&lt;FilePermission&gt; */</span>
-<span class="syntax-keyword">final</span> <span class="syntax-keyword">readonly</span> <span class="syntax-keyword">class</span> <span class="syntax-type">PermissionCheck</span> <span class="syntax-keyword">extends</span> <span class="syntax-type">EnumCase</span> {
-
-    <span class="syntax-keyword">public</span> <span class="syntax-keyword">function</span> <span class="syntax-function">__construct</span>(
-        <span class="syntax-type">FilePermission</span> <span class="syntax-variable">$permission</span>,
-        <span class="syntax-keyword">private</span> <span class="syntax-keyword">int</span>    <span class="syntax-variable">$mask</span>,
-    ) {
-        parent::<span class="syntax-function">__construct</span>(<span class="syntax-variable">$permission</span>);
-    }
-
-    <span class="syntax-keyword">public</span> <span class="syntax-keyword">function</span> <span class="syntax-function">isGranted</span>(): <span class="syntax-keyword">bool</span> {
-        <span class="syntax-variable">$flag</span> = <span class="syntax-variable">$this</span>-&gt;<span class="syntax-function">unwrap</span>()-&gt;value;
-
-        <span class="syntax-keyword">return</span> (<span class="syntax-variable">$this</span>-&gt;mask &amp; <span class="syntax-variable">$flag</span>) === <span class="syntax-variable">$flag</span>;
-    }
-}
-
-<span class="syntax-variable">$mask</span> = <span class="syntax-type">FilePermission</span>::<span class="syntax-type">READ</span>-&gt;value
-      | <span class="syntax-type">FilePermission</span>::<span class="syntax-type">WRITE</span>-&gt;value;
-
-<span class="syntax-variable">$checks</span> = <span class="syntax-type">EnumCollection</span>::<span class="syntax-function">of</span>(<span class="syntax-type">FilePermission</span>::<span class="syntax-keyword">class</span>)
-    -&gt;<span class="syntax-function">wrapCasesAs</span>(
-        <span class="syntax-keyword">fn</span> (<span class="syntax-type">FilePermission</span> <span class="syntax-variable">$case</span>)
-            =&gt; <span class="syntax-keyword">new</span> <span class="syntax-type">PermissionCheck</span>(<span class="syntax-variable">$case</span>, <span class="syntax-variable">$mask</span>),
-    );
-
-<span class="syntax-comment">// Context-specific selection</span>
-<span class="syntax-variable">$granted</span> = <span class="syntax-variable">$checks</span>-&gt;<span class="syntax-function">filter</span>(<span class="syntax-keyword">fn</span> (<span class="syntax-type">PermissionCheck</span> <span class="syntax-variable">$case</span>): <span class="syntax-keyword">bool</span> =&gt; <span class="syntax-variable">$case</span>-&gt;<span class="syntax-function">isGranted</span>());
-<span class="syntax-variable">$denied</span>  = <span class="syntax-variable">$checks</span>-&gt;<span class="syntax-function">reject</span>(<span class="syntax-keyword">fn</span> (<span class="syntax-type">PermissionCheck</span> <span class="syntax-variable">$case</span>): <span class="syntax-keyword">bool</span> =&gt; <span class="syntax-variable">$case</span>-&gt;<span class="syntax-function">isGranted</span>());
-
-<span class="syntax-function">array_keys</span>(<span class="syntax-variable">$granted</span>); <span class="syntax-comment">// ['READ', 'WRITE']</span>
-<span class="syntax-function">array_keys</span>(<span class="syntax-variable">$denied</span>);  <span class="syntax-comment">// ['EXECUTE']</span></code></pre>
-    <p class="sample-source"><a href="https://github.com/gachakra/php-enumex/blob/main/README.md">Source on GitHub</a></p>
-</template>
-
-<template id="sample-enum-abstractions">
-    <div class="sample-diagram"><span class="enum-abstractions"><span><span class="enum-shape enum-shape--case"><i></i></span><span>Case</span></span><span><span class="enum-shape"><i></i><i></i><i></i></span><span>Collection</span></span><span><span class="enum-shape"><i></i><i class="enum-other"></i><i></i></span><span>Composite</span></span></span></div><dl class="abstraction-details"><dt>Case</dt><dd>Wraps one native case.</dd><dt>Collection</dt><dd>Represents all declared cases of one enum.</dd><dt>Composite</dt><dd>Retains a sequence of native cases.</dd></dl>
-    <p class="sample-source"><a href="https://github.com/gachakra/php-enumex/blob/main/README.md#core-native-enum-abstractions">Source on GitHub</a></p>
-</template>
-
-<template id="sample-architecture">
-    <div class="sample-diagram"><span class="concept-flow"><span class="concept-node">Imperative CQ UseCases</span><span class="concept-arrow">↓</span><span class="concept-node">Reactive Execution State</span><span class="concept-arrow">↓</span><span class="concept-node">Declarative UI</span></span></div>
-    <p class="sample-source"><a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture/blob/main/README.md">Source on GitHub</a></p>
-</template>
-
-<template id="sample-uri-components">
-    <div class="sample-diagram"><span class="uri-example"><span class="uri-scheme">https://</span><span class="uri-host">example.com</span><span class="uri-path">/plans</span><span class="uri-query">?sort=date</span><span class="uri-fragment">#details</span></span><span class="uri-legend"><span class="uri-scheme">Scheme</span><span class="uri-host">Host</span><span class="uri-path">Path</span><span class="uri-query">Query</span><span class="uri-fragment">Fragment</span></span></div><p lang="ja" data-language="ja">URI の構成要素を示す概念図です。ライブラリの実装済み API を表すものではありません。</p>
-<p lang="en" data-language="en" hidden>A conceptual view of URI components, not an implemented library API.</p>
-    <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/main/README.md">Source on GitHub</a></p>
-</template>
-
-<script src="js/project-gallery.js"></script>
 </body>
 </html>
