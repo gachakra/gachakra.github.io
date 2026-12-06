@@ -77,6 +77,14 @@ html {
     }
 }
 
+/* Give the title a little more presence on touch-first devices without
+   changing the compact desktop-window layout. */
+@media (hover: none) and (pointer: coarse) {
+    .site-header h1 {
+        font-size: 28px;
+    }
+}
+
 .container > .business-card {
     margin-bottom: 44px;
 }
