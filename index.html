@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -27,8 +27,8 @@
         </h1>
         <div class="site-preferences">
             <div class="language-switch" role="group" aria-label="Language / 言語" hidden>
-                <button type="button" data-select-language="ja" lang="ja" aria-pressed="true">JP</button>
-                <button type="button" data-select-language="en" lang="en" aria-pressed="false">EN</button>
+                <button type="button" data-select-language="ja" lang="ja" aria-pressed="false">JP</button>
+                <button type="button" data-select-language="en" lang="en" aria-pressed="true">EN</button>
             </div>
             <div class="theme-switch" role="group" aria-label="Color theme / カラーテーマ" hidden>
                 <button type="button" data-select-theme="gofun" aria-label="胡粉色 / Gofun" title="胡粉色 / Gofun" aria-pressed="true">
@@ -59,14 +59,14 @@
 
     <section class="inner-container profile-section profile-section--left">
         <h2>About Me</h2>
-        <div lang="ja" data-language="ja">
+        <div lang="ja" data-language="ja" hidden>
             <p>ソフトウェア開発者。</p>
             <p>フルスタックでWebアプリケーション・業務システムを中心とした開発に10年以上携わっています。</p>
             <p>要件整理・設計から、フロントエンド・バックエンドの実装、インフラ・開発環境の構築、テスト基盤の整備まで幅広く対応しており、システムをゼロから立ち上げ、保守・運用まで一貫して担うことができます。<br>
                 特に、ソフトウェアアーキテクチャやシステム全体の設計を得意としています。</p>
             <p>また、新規開発だけでなく、レガシーシステムのリプレイスやリファクタリング、既存コードの構造改善、技術ドキュメントの作成・整備にも取り組んでいます。</p>
         </div>
-        <div lang="en" data-language="en" hidden>
+        <div lang="en" data-language="en">
             <p>Software Developer.</p>
             <p>I've been developing web applications and business systems as a full-stack developer for over 10 years.</p>
             <p>I can build systems from the ground up and support them through ongoing maintenance and operations. My work covers requirements analysis, design, frontend and backend implementation, infrastructure and development environment setup, and establishing testing foundations.<br>
@@ -77,7 +77,7 @@
 
     <section class="inner-container profile-section profile-section--left">
         <h2>Professional Experience</h2>
-        <ul lang="ja" data-language="ja">
+        <ul lang="ja" data-language="ja" hidden>
             <li>Webアプリケーション・業務システム開発</li>
             <li>アプリケーションアーキテクチャ・システム設計</li>
             <li>レガシーシステムのリプレイス・リファクタリング</li>
@@ -87,7 +87,7 @@
             <li>大規模データ処理・データ移行・業務自動化</li>
             <li>開発基盤整備・AIを活用したソフトウェア開発</li>
         </ul>
-        <ul lang="en" data-language="en" hidden>
+        <ul lang="en" data-language="en">
             <li>Full-stack web application and business system development</li>
             <li>Application architecture and system design</li>
             <li>Legacy system replacement and refactoring</li>
@@ -125,12 +125,12 @@
         <article class="software-project">
             <div class="project-description">
                 <h4>Nuxt / Next.js — CQ-Separated UseCases to UI-Oriented State Architecture</h4>
-                <p lang="ja" data-language="ja">命令的な Application Operation を宣言的な UI に接続し、理解しやすく保守しやすい責務の構造を探求する Architecture Reference Implementation です。同じ旅行計画アプリを題材に、それぞれの Framework の特性を踏まえて設計・実装を進めています。</p>
-                <p lang="en" data-language="en" hidden>Living reference implementations exploring how to connect imperative application operations to declarative UI, and how to organize application responsibilities for clarity and maintainability. Both versions use the same travel planning application as a subject of research, while taking the characteristics of each framework into account.</p>
-                <p lang="ja" data-language="ja">また、DDD / Clean Architecture の考え方も取り入れ、さまざまな責務が散らかりやすいフロントエンドにおいて、それらを意味や役割に沿って整理し、アプリケーション全体をどのように設計するかを探求しています。</p>
-                <p lang="en" data-language="en" hidden>Drawing on ideas from DDD and Clean Architecture, this research also explores how to organize the often scattered responsibilities of frontend development according to their meaning and purpose, and how to design the application as a whole.</p>
-                <p lang="ja" data-language="ja">AI を活用した開発や、人間と AI Agent の協業による開発プロセスも研究対象としています。</p>
-                <p lang="en" data-language="en" hidden>AI-assisted development and collaboration between humans and AI agents are also part of this research.</p>
+                <p lang="ja" data-language="ja" hidden>命令的な Application Operation を宣言的な UI に接続し、理解しやすく保守しやすい責務の構造を探求する Architecture Reference Implementation です。同じ旅行計画アプリを題材に、それぞれの Framework の特性を踏まえて設計・実装を進めています。</p>
+                <p lang="en" data-language="en">Living reference implementations exploring how to connect imperative application operations to declarative UI, and how to organize application responsibilities for clarity and maintainability. Both versions use the same travel planning application as a subject of research, while taking the characteristics of each framework into account.</p>
+                <p lang="ja" data-language="ja" hidden>また、DDD / Clean Architecture の考え方も取り入れ、さまざまな責務が散らかりやすいフロントエンドにおいて、それらを意味や役割に沿って整理し、アプリケーション全体をどのように設計するかを探求しています。</p>
+                <p lang="en" data-language="en">Drawing on ideas from DDD and Clean Architecture, this research also explores how to organize the often scattered responsibilities of frontend development according to their meaning and purpose, and how to design the application as a whole.</p>
+                <p lang="ja" data-language="ja" hidden>AI を活用した開発や、人間と AI Agent の協業による開発プロセスも研究対象としています。</p>
+                <p lang="en" data-language="en">AI-assisted development and collaboration between humans and AI agents are also part of this research.</p>
                 <ul>
                     <li><a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture" target="_blank" rel="noopener noreferrer">Nuxt 4 / Vue 3 version on GitHub<span class="external-link-mark" aria-hidden="true">↗</span></a></li>
                     <li><a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture" target="_blank" rel="noopener noreferrer">Next.js / React version on GitHub<span class="external-link-mark" aria-hidden="true">↗</span></a></li>
@@ -180,16 +180,16 @@
         <article class="software-project">
             <div class="project-description">
                 <h4>PHP EnumEx</h4>
-                <p lang="ja" data-language="ja"><strong>Same enum, different behavior.</strong> PHP 8.4 以降を対象とした、ネイティブ Enum の拡張、コレクション、コンポジット、再利用可能な Trait、クラスベース Enum のためのライブラリです。</p>
-                <p lang="en" data-language="en" hidden><strong>Same enum, different behavior.</strong> Native enum extensions, collections, composites, reusable traits, and class-based enums for PHP 8.4 and later.</p>
-                <p lang="ja" data-language="ja">ネイティブ Enum の定義を変更することなく扱える、3つの相補的な Abstraction を提供しています。</p>
-                <p lang="en" data-language="en" hidden>Three complementary abstractions work with native enums without changing their definitions.</p>
-                <ul lang="ja" data-language="ja">
+                <p lang="ja" data-language="ja" hidden><strong>Same enum, different behavior.</strong> PHP 8.4 以降を対象とした、ネイティブ Enum の拡張、コレクション、コンポジット、再利用可能な Trait、クラスベース Enum のためのライブラリです。</p>
+                <p lang="en" data-language="en"><strong>Same enum, different behavior.</strong> Native enum extensions, collections, composites, reusable traits, and class-based enums for PHP 8.4 and later.</p>
+                <p lang="ja" data-language="ja" hidden>ネイティブ Enum の定義を変更することなく扱える、3つの相補的な Abstraction を提供しています。</p>
+                <p lang="en" data-language="en">Three complementary abstractions work with native enums without changing their definitions.</p>
+                <ul lang="ja" data-language="ja" hidden>
                     <li><strong>Case</strong> — 1つの Enum Case をラップし、その同一性を保ちながら、コンテキストに応じた振る舞いや状態を追加する。</li>
                     <li><strong>Collection</strong> — 1つの Enum に定義された全 Case を扱い、共通の Wrapper Factory による振る舞いの拡張も可能にする。</li>
                     <li><strong>Composite</strong> — 異なる Enum 型も含めた複数の Case を、順序や重複の扱いを明示して1つの構造化された値に組み立てる。</li>
                 </ul>
-                <ul lang="en" data-language="en" hidden>
+                <ul lang="en" data-language="en">
                     <li><strong>Case</strong> — Wraps a single enum case, preserving its identity while adding context-specific behavior or state.</li>
                     <li><strong>Collection</strong> — Works with all declared cases of one enum, optionally extending their behavior through a shared wrapper factory.</li>
                     <li><strong>Composite</strong> — Combines multiple cases, potentially from different enum types, into one structured value with explicit order and duplicate policies.</li>
@@ -236,10 +236,10 @@
         <article class="software-project">
             <div class="project-description">
                 <h4>PHP UriEx</h4>
-                <p lang="ja" data-language="ja"><strong>One URI, multiple compositions.</strong> PHP 8.5 以降を対象とした、イミュータブルな URI オブジェクト、コンポーネント単位の操作、構造的な URI の組み立てを扱うライブラリです。開発中。</p>
-                <p lang="en" data-language="en" hidden><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later. Under active development.</p>
-                <p lang="ja" data-language="ja">未リリース。</p>
-<p lang="en" data-language="en" hidden>Not yet released.</p>
+                <p lang="ja" data-language="ja" hidden><strong>One URI, multiple compositions.</strong> PHP 8.5 以降を対象とした、イミュータブルな URI オブジェクト、コンポーネント単位の操作、構造的な URI の組み立てを扱うライブラリです。開発中。</p>
+                <p lang="en" data-language="en"><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later. Under active development.</p>
+                <p lang="ja" data-language="ja" hidden>未リリース。</p>
+<p lang="en" data-language="en">Not yet released.</p>
                 <p><a href="https://github.com/gachakra/php-uriex" target="_blank" rel="noopener noreferrer">GitHub<span class="external-link-mark" aria-hidden="true">↗</span></a></p>
             </div>
             <div class="sample-gallery" aria-label="UriEx samples">
@@ -277,8 +277,8 @@
 
     <section class="inner-container">
         <h2>About This Website</h2>
-        <p lang="ja" data-language="ja">もともと電子名刺として作ったサイトです。HTML、CSS、JavaScript で構成し、GitHub Pages で公開しています。</p>
-        <p lang="en" data-language="en" hidden>Originally created as a digital business card, this little website is built with plain HTML, CSS and JavaScript and hosted on GitHub Pages.</p>
+        <p lang="ja" data-language="ja" hidden>もともと電子名刺として作ったサイトです。HTML、CSS、JavaScript で構成し、GitHub Pages で公開しています。</p>
+        <p lang="en" data-language="en">Originally created as a digital business card, this little website is built with plain HTML, CSS and JavaScript and hosted on GitHub Pages.</p>
         <p><a href="https://github.com/gachakra/gachakra.github.io" target="_blank" rel="noopener noreferrer">Source code<span class="external-link-mark" aria-hidden="true">↗</span></a> / <a href="qr.html">QR code</a></p>
     </section>
 
@@ -298,7 +298,6 @@
 </div>
 
 <script src="js/enlarge-image.js"></script>
-<script src="js/language.js"></script>
 <dialog class="sample-dialog" id="sample-dialog" aria-labelledby="sample-dialog-title">
     <div class="sample-dialog-shell">
         <div class="sample-dialog-header">
@@ -309,17 +308,17 @@
                         <rect x="8" y="8" width="12" height="12" rx="2"/>
                         <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
                     </svg>
-                    <span class="visually-hidden" lang="ja" data-language="ja">コードをコピー</span>
-                    <span class="visually-hidden" lang="en" data-language="en" hidden>Copy code</span>
+                    <span class="visually-hidden" lang="ja" data-language="ja" hidden>コードをコピー</span>
+                    <span class="visually-hidden" lang="en" data-language="en">Copy code</span>
                 </button>
                 <button type="button" id="sample-close">
-                    <span lang="ja" data-language="ja">閉じる</span>
-                    <span lang="en" data-language="en" hidden>Close</span>
+                    <span lang="ja" data-language="ja" hidden>閉じる</span>
+                    <span lang="en" data-language="en">Close</span>
                 </button>
             </div>
             <p class="sample-tap-hint">
-                <span lang="ja" data-language="ja">タップで閉じる</span>
-                <span lang="en" data-language="en" hidden>Tap to close</span>
+                <span lang="ja" data-language="ja" hidden>タップで閉じる</span>
+                <span lang="en" data-language="en">Tap to close</span>
             </p>
             <p class="sample-status" id="sample-status" role="status"></p>
         </div>
@@ -466,11 +465,12 @@
 </template>
 
 <template id="sample-uri-components">
-    <div class="sample-diagram"><span class="uri-example"><span class="uri-scheme">https://</span><span class="uri-host">example.com</span><span class="uri-path">/plans</span><span class="uri-query">?sort=date</span><span class="uri-fragment">#details</span></span><span class="uri-legend"><span class="uri-scheme">Scheme</span><span class="uri-host">Host</span><span class="uri-path">Path</span><span class="uri-query">Query</span><span class="uri-fragment">Fragment</span></span></div><p lang="ja" data-language="ja">URI の構成要素を示す概念図です。ライブラリの実装済み API を表すものではありません。</p>
-<p lang="en" data-language="en" hidden>A conceptual view of URI components, not an implemented library API.</p>
+    <div class="sample-diagram"><span class="uri-example"><span class="uri-scheme">https://</span><span class="uri-host">example.com</span><span class="uri-path">/plans</span><span class="uri-query">?sort=date</span><span class="uri-fragment">#details</span></span><span class="uri-legend"><span class="uri-scheme">Scheme</span><span class="uri-host">Host</span><span class="uri-path">Path</span><span class="uri-query">Query</span><span class="uri-fragment">Fragment</span></span></div><p lang="ja" data-language="ja" hidden>URI の構成要素を示す概念図です。ライブラリの実装済み API を表すものではありません。</p>
+<p lang="en" data-language="en">A conceptual view of URI components, not an implemented library API.</p>
     <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗</span></a></p>
 </template>
 
+<script src="js/language.js"></script>
 <script src="js/project-gallery.js"></script>
 </body>
 </html>

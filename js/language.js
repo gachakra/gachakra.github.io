@@ -15,7 +15,7 @@
             // Language selection still works if storage is unavailable.
         }
 
-        return navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'en';
+        return 'en';
     }
 
     function applyLanguage(language) {
