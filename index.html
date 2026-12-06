@@ -42,6 +42,19 @@
 Reactive Execution State
           ↓
 Declarative UI</code></pre>
+        <p>For example, in the Nuxt version, a Query and a Command are connected to UI-oriented execution state:</p>
+        <pre class="project-code"><code>const planFindUseCase = useTravelPlanFindUseCase()
+const planUpdateUseCase = useTravelPlanUpdateUseCase()
+
+const planFindQuery = createQueryExecution(
+  `travel-plan:detail:${planId}`,
+  planFindUseCase,
+  () =&gt; ({ id: planId }),
+  { initial: 'server' },
+)
+const planUpdateCommand = createCommandExecution(planUpdateUseCase)
+
+const plan = computed(() =&gt; planFindQuery.data.value)</code></pre>
         <p>AI-assisted development and collaboration between humans and AI agents are also part of this research.</p>
         <ul>
             <li><a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture">Nuxt 4 / Vue 3 version on GitHub</a></li>
