@@ -1,0 +1,15 @@
+.software-projects .project-code {
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+    padding: 16px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.software-projects li {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
