@@ -1,6 +1,5 @@
 body {
-    /* Preserve the original Latin typefaces; use Plex for Japanese glyphs. */
-    font-family: 'Helvetica Neue', Helvetica, Arial, 'IBM Plex Sans JP', sans-serif;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     margin: 0;
     padding: 0;
 }
