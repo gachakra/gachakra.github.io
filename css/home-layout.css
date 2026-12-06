@@ -35,16 +35,17 @@
     display: flex;
     justify-content: space-between;
     margin-inline: 50% 2%;
-    font-size: 0.28em;
+    font-size: 0.29em;
     font-weight: 400;
     line-height: 1.2;
     position: relative;
-    top: 0.87em;
+    top: 0.6em;
 }
 
 /* Optically align the Japanese title and tighten the gap to the Latin wordmark. */
 .site-header h1 > span:last-child {
     font-family: 'IBM Plex Sans JP', sans-serif;
+    font-size: 0.94em;
     display: inline-block;
     position: relative;
     top: -0.04em;
@@ -73,6 +74,10 @@ html {
     .site-header h1 {
         font-size: 26px;
         line-height: 1.2;
+    }
+
+    .site-header h1 > span:last-child {
+        font-size: 1em;
     }
 }
 
