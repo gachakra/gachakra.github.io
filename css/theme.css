@@ -34,7 +34,7 @@
 
 :root[data-theme="aitetsu"] {
     color-scheme: dark;
-    --theme-page-background: #25343d;
+    --theme-page-background: #273740;
     --theme-page-text: #e4e9eb;
     --theme-link: #92c7c3;
     --theme-accent: #92c7c3;
@@ -113,7 +113,7 @@
     --theme-sample-accent: #68405b;
     --theme-sample-border: #d3bfc5;
     --theme-code-text: var(--theme-sample-text);
-    --theme-diagram-other: var(--theme-syntax-keyword);
+    --theme-diagram-other: #39796c;
     --theme-sample-color-scheme: light;
 }
 
@@ -242,7 +242,7 @@ a:focus-visible,
 }
 
 .theme-switch button[data-select-theme="aitetsu"] {
-    --swatch-color: #25343d;
+    --swatch-color: #273740;
 }
 
 .theme-switch button[data-select-theme="sumi"] {
