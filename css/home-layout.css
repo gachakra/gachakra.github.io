@@ -75,10 +75,6 @@ html {
         font-size: 26px;
         line-height: 1.2;
     }
-
-    .site-header h1 > span:last-child {
-        font-size: 1em;
-    }
 }
 
 .container > .business-card {
