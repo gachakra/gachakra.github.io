@@ -17,6 +17,15 @@
     }
 }
 
+/* A narrow desktop window stacks the cards too, but should not enlarge
+   them beyond their wide-layout maximum (45% of the 600px inner container).
+   Keep the existing touch-first sizing unchanged. */
+@media (max-width: 768px) and (hover: hover) and (pointer: fine) {
+    .business-card img {
+        max-width: min(80%, 270px);
+    }
+}
+
 /* Media query for screens wider than 768px */
 @media (min-width: 769px) {
     .business-card .images {
