@@ -24,9 +24,8 @@
     pointer-events: none;
 }
 
-/* The reading follows the width of Notonza, not the entire heading.
-   Inset the reading symmetrically so the outer spaces are slightly wider
-   than the equal gaps between its four characters. */
+/* Align the reading to the right edge of Notonza, with a compact,
+   evenly spaced group of four characters and no trailing layout space. */
 .site-title-name {
     display: inline-block;
 }
@@ -34,21 +33,22 @@
 .site-title-reading {
     font-family: 'IBM Plex Sans JP', sans-serif;
     display: flex;
-    justify-content: space-evenly;
-    margin-inline: 10%;
+    justify-content: space-between;
+    margin-inline: 40% 0;
     font-size: 0.28em;
     font-weight: 400;
     line-height: 1.2;
     position: relative;
-    top: 0.06em;
+    top: 0.24em;
 }
 
-/* Optically align the Japanese title with the Latin wordmark. */
+/* Optically align the Japanese title and tighten the gap to the Latin wordmark. */
 .site-header h1 > span:last-child {
     font-family: 'IBM Plex Sans JP', sans-serif;
     display: inline-block;
     position: relative;
     top: -0.04em;
+    margin-inline-start: -0.12em;
 }
 
 html {
