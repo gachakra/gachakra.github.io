@@ -11,14 +11,25 @@
 /* Keep the same readable measure, but move the two groups off the center
    axis on wide screens. The offset is capped and collapses on mobile. */
 @media (min-width: 900px) {
+    .container {
+        --profile-offset: 100px;
+    }
+
     .profile-section--left {
-        margin-left: max(0px, calc((100% - 640px) / 2 - 100px));
+        margin-left: max(0px, calc((100% - 640px) / 2 - var(--profile-offset)));
         margin-right: auto;
     }
 
     .profile-section--right {
         margin-left: auto;
-        margin-right: max(0px, calc((100% - 640px) / 2 - 100px));
+        margin-right: max(0px, calc((100% - 640px) / 2 - var(--profile-offset)));
+    }
+
+    /* Align only the heading with the left profile column; keep the
+       full-width illustration gallery centered on the original axis. */
+    .some-doodle-works > .description {
+        position: relative;
+        left: calc(-1 * var(--profile-offset));
     }
 }
 
