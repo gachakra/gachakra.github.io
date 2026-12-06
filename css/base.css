@@ -37,7 +37,7 @@ footer {
     font-size: 14px;
     margin-top: 50px;
     padding-top: 20px;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--theme-border, #ccc);
 }
 
 .container {
@@ -68,4 +68,13 @@ footer {
 
 .qr-code-img {
     max-width: 100%;
+}
+
+/* Decorative new-tab indicator; inherit the link's theme color. */
+.external-link-mark {
+    display: inline-block;
+    margin-inline-start: .25em;
+    font-size: .8em;
+    line-height: 1;
+    text-decoration: none;
 }
