@@ -26,7 +26,7 @@
 .software-project + .software-project {
     margin-top: 32px;
     padding-top: 32px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--theme-border);
 }
 
 .project-description h4 {
@@ -57,10 +57,10 @@
     min-height: 0;
     aspect-ratio: 1;
     padding: 13px;
-    border: 1px solid #363c47;
+    border: 1px solid var(--theme-border);
     border-radius: 6px;
-    background: #20242c;
-    color: #f1f3f5;
+    background: var(--theme-sample-background);
+    color: var(--theme-sample-text);
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -74,17 +74,17 @@
 }
 
 .sample-card:hover {
-    border-color: #80cbc4;
+    border-color: var(--theme-accent);
 }
 
 .sample-card:focus-visible,
 .sample-dialog button:focus-visible {
-    outline: 3px solid #278b82;
+    outline: 3px solid var(--theme-accent);
     outline-offset: 3px;
 }
 
 .sample-kicker {
-    color: #b9c1cd;
+    color: var(--theme-sample-muted);
     font-size: 11px;
     line-height: 1.3;
 }
@@ -112,7 +112,7 @@
 .sample-code,
 .project-code {
     display: block;
-    color: #e3e7ed;
+    color: var(--theme-sample-text);
     font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
     white-space: pre;
     tab-size: 4;
@@ -120,7 +120,7 @@
 
 .sample-open {
     align-self: flex-end;
-    color: #b9c1cd;
+    color: var(--theme-sample-muted);
     font-size: 15px;
     line-height: 1;
 }
@@ -138,15 +138,15 @@
     display: block;
     box-sizing: border-box;
     width: min(100%, 300px);
-    border: 1px solid #80cbc4;
+    border: 1px solid var(--theme-accent);
     border-radius: 4px;
     padding: 5px 6px;
-    color: #f1f3f5;
+    color: var(--theme-sample-text);
     font-size: 13px;
 }
 
 .concept-arrow {
-    color: #80cbc4;
+    color: var(--theme-accent);
     line-height: 1;
 }
 
@@ -175,7 +175,7 @@
     align-items: center;
     gap: 5px;
     padding: 5px;
-    border: 1px dashed #80cbc4;
+    border: 1px dashed var(--theme-accent);
     border-radius: 6px;
 }
 
@@ -188,11 +188,11 @@
     height: 14px;
     max-width: 25%;
     border-radius: 50%;
-    background: #80cbc4;
+    background: var(--theme-accent);
 }
 
 .enum-shape .enum-other {
-    background: #b39ddb;
+    background: var(--theme-syntax-keyword);
 }
 
 .uri-example {
@@ -212,13 +212,13 @@
     font-size: 12px;
 }
 
-.uri-scheme, .syntax-type { color: #80cbc4; }
-.uri-host, .syntax-function { color: #e9d49a; }
-.uri-path, .syntax-variable { color: #9cdcfe; }
-.uri-query, .syntax-string { color: #f1b79c; }
-.uri-fragment, .syntax-keyword { color: #d5b4f3; }
-.syntax-number { color: #b5cea8; }
-.syntax-comment { color: #a3b798; }
+.uri-scheme, .syntax-type { color: var(--theme-syntax-type); }
+.uri-host, .syntax-function { color: var(--theme-syntax-function); }
+.uri-path, .syntax-variable { color: var(--theme-syntax-variable); }
+.uri-query, .syntax-string { color: var(--theme-syntax-string); }
+.uri-fragment, .syntax-keyword { color: var(--theme-syntax-keyword); }
+.syntax-number { color: var(--theme-syntax-number); }
+.syntax-comment { color: var(--theme-syntax-comment); }
 
 /* Native dialog keeps the gallery separate from the existing image viewer. */
 .sample-dialog {
@@ -227,10 +227,10 @@
     max-height: calc(100% - 32px);
     max-height: calc(100dvh - 32px);
     padding: 0;
-    border: 1px solid #363c47;
+    border: 1px solid var(--theme-border);
     border-radius: 8px;
-    background: #20242c;
-    color: #f1f3f5;
+    background: var(--theme-sample-background);
+    color: var(--theme-sample-text);
     overflow: auto;
 }
 
@@ -252,8 +252,8 @@ body.sample-dialog-open {
     top: 0;
     z-index: 1;
     padding: 14px 18px;
-    background: #20242c;
-    border-bottom: 1px solid #363c47;
+    background: var(--theme-sample-background);
+    border-bottom: 1px solid var(--theme-border);
 }
 
 .sample-dialog-header h2 {
@@ -269,7 +269,7 @@ body.sample-dialog-open {
 
 .sample-dialog-actions button {
     padding: 6px 10px;
-    border: 1px solid #9ba6b5;
+    border: 1px solid var(--theme-sample-muted);
     border-radius: 4px;
     background: transparent;
     color: inherit;
@@ -278,7 +278,7 @@ body.sample-dialog-open {
 }
 
 .sample-dialog-actions button:hover {
-    background: #363c47;
+    background: var(--theme-code-background);
 }
 
 .sample-dialog-content {
@@ -292,7 +292,7 @@ body.sample-dialog-open {
     overflow: auto;
     padding: 12px;
     border-radius: 4px;
-    background: #181c23;
+    background: var(--theme-code-background);
     font-size: 14px;
 }
 
@@ -329,12 +329,12 @@ body.sample-dialog-open {
 }
 
 .sample-source a {
-    color: #9cdcfe;
+    color: var(--theme-link);
 }
 
 .sample-status {
     margin: 0 18px 12px;
-    color: #b9c1cd;
+    color: var(--theme-sample-muted);
     font-size: 13px;
 }
 

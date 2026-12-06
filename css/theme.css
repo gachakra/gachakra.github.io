@@ -1,0 +1,200 @@
+/* Japanese-color-inspired themes. All surfaces and syntax colors inherit
+   from the document root; illustrations and business cards keep their colors. */
+:root,
+:root[data-theme="kinari"] {
+    color-scheme: light;
+    --theme-page-background: #fbfaf5;
+    --theme-page-text: #39352d;
+    --theme-sample-background: #eeeae0;
+    --theme-code-background: #e8e3d7;
+    --theme-sample-text: #39352d;
+    --theme-sample-muted: #5e594f;
+    --theme-link: #3e624a;
+    --theme-accent: #486b53;
+    --theme-border: #b5ad9e;
+    --theme-syntax-keyword: #793967;
+    --theme-syntax-string: #824b22;
+    --theme-syntax-type: #365f54;
+    --theme-syntax-function: #755012;
+    --theme-syntax-variable: #315b76;
+    --theme-syntax-number: #46602b;
+    --theme-syntax-comment: #526045;
+    --theme-monochrome-icon-filter: none;
+}
+
+:root[data-theme="haizakura"] {
+    color-scheme: light;
+    --theme-page-background: #e8d3d1;
+    --theme-page-text: #523d3b;
+    --theme-sample-background: #dcc1bf;
+    --theme-code-background: #d6b9b8;
+    --theme-sample-text: #432f32;
+    --theme-sample-muted: #5b4246;
+    --theme-link: #68405b;
+    --theme-accent: #68405b;
+    --theme-border: #a98585;
+    --theme-syntax-keyword: #67305f;
+    --theme-syntax-string: #70401f;
+    --theme-syntax-type: #254d41;
+    --theme-syntax-function: #68461b;
+    --theme-syntax-variable: #354d71;
+    --theme-syntax-number: #40532b;
+    --theme-syntax-comment: #414938;
+    --theme-monochrome-icon-filter: none;
+}
+
+:root[data-theme="seiji"] {
+    color-scheme: light;
+    --theme-page-background: #bed8ce;
+    --theme-page-text: #2d4940;
+    --theme-sample-background: #a9c9bd;
+    --theme-code-background: #a3c3b7;
+    --theme-sample-text: #253e36;
+    --theme-sample-muted: #34483f;
+    --theme-link: #204b42;
+    --theme-accent: #204b42;
+    --theme-border: #77998c;
+    --theme-syntax-keyword: #61365f;
+    --theme-syntax-string: #67411f;
+    --theme-syntax-type: #235349;
+    --theme-syntax-function: #5b481a;
+    --theme-syntax-variable: #294d6f;
+    --theme-syntax-number: #405227;
+    --theme-syntax-comment: #354a36;
+    --theme-monochrome-icon-filter: none;
+}
+
+:root[data-theme="aitetsu"] {
+    color-scheme: dark;
+    --theme-page-background: #25343d;
+    --theme-page-text: #e4e9eb;
+    --theme-sample-background: #19272e;
+    --theme-code-background: #142128;
+    --theme-sample-text: #e0e8e9;
+    --theme-sample-muted: #b0c3c9;
+    --theme-link: #92c7c3;
+    --theme-accent: #92c7c3;
+    --theme-border: #526c76;
+    --theme-syntax-keyword: #d0b4e8;
+    --theme-syntax-string: #edbc95;
+    --theme-syntax-type: #92c7c3;
+    --theme-syntax-function: #e5d4a5;
+    --theme-syntax-variable: #a5cde7;
+    --theme-syntax-number: #bdce98;
+    --theme-syntax-comment: #a8c1ac;
+    --theme-monochrome-icon-filter: invert(1);
+}
+
+:root[data-theme="sumi"] {
+    color-scheme: dark;
+    --theme-page-background: #292929;
+    --theme-page-text: #e5e3de;
+    --theme-sample-background: #1c1c1c;
+    --theme-code-background: #171717;
+    --theme-sample-text: #e4e0d9;
+    --theme-sample-muted: #bdbab3;
+    --theme-link: #a6c8b5;
+    --theme-accent: #a6c8b5;
+    --theme-border: #626262;
+    --theme-syntax-keyword: #c8afd9;
+    --theme-syntax-string: #e6b99c;
+    --theme-syntax-type: #a6c8b5;
+    --theme-syntax-function: #dfcb96;
+    --theme-syntax-variable: #a9c9e2;
+    --theme-syntax-number: #b9cb9d;
+    --theme-syntax-comment: #aabca3;
+    --theme-monochrome-icon-filter: invert(1);
+}
+
+html {
+    background-color: var(--theme-page-background);
+    color: var(--theme-page-text);
+}
+
+body {
+    background-color: var(--theme-page-background);
+    color: var(--theme-page-text);
+}
+
+a {
+    color: var(--theme-link);
+}
+
+a:focus-visible,
+.language-switch button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.site-preferences {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.theme-switch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.theme-switch button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    padding: 3px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.theme-switch button[aria-pressed="true"] {
+    border: 2px solid currentColor;
+}
+
+.theme-switch button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.theme-swatch {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid #858585;
+    background-color: var(--swatch-color);
+}
+
+.theme-switch button[data-select-theme="kinari"] {
+    --swatch-color: #fbfaf5;
+}
+
+.theme-switch button[data-select-theme="haizakura"] {
+    --swatch-color: #e8d3d1;
+}
+
+.theme-switch button[data-select-theme="seiji"] {
+    --swatch-color: #bed8ce;
+}
+
+.theme-switch button[data-select-theme="aitetsu"] {
+    --swatch-color: #25343d;
+}
+
+.theme-switch button[data-select-theme="sumi"] {
+    --swatch-color: #292929;
+}
+
+/* Only monochrome marks need inversion on dark themes. */
+.icon-list img.monochrome-icon {
+    filter: var(--theme-monochrome-icon-filter);
+}

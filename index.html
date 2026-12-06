@@ -4,6 +4,8 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>のとんざ商會</title>
+    <script src="js/theme.js"></script>
+    <link href="css/theme.css" rel="stylesheet" type="text/css"/>
     <link href="css/base.css" rel="stylesheet" type="text/css"/>
     <link href="css/business-card.css" rel="stylesheet" type="text/css"/>
     <link href="css/home-layout.css" rel="stylesheet" type="text/css"/>
@@ -19,9 +21,28 @@
 
     <header class="site-header">
         <h1>Notonza <span>商會</span></h1>
-        <div class="language-switch" role="group" aria-label="Language / 言語" hidden>
-            <button type="button" data-select-language="ja" lang="ja" aria-pressed="true">JP</button>
-            <button type="button" data-select-language="en" lang="en" aria-pressed="false">EN</button>
+        <div class="site-preferences">
+            <div class="language-switch" role="group" aria-label="Language / 言語" hidden>
+                <button type="button" data-select-language="ja" lang="ja" aria-pressed="true">JP</button>
+                <button type="button" data-select-language="en" lang="en" aria-pressed="false">EN</button>
+            </div>
+            <div class="theme-switch" role="group" aria-label="Color theme / カラーテーマ" hidden>
+                <button type="button" data-select-theme="kinari" aria-label="生成り / Kinari" title="生成り / Kinari" aria-pressed="true">
+                    <span class="theme-swatch" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-select-theme="haizakura" aria-label="灰桜 / Haizakura" title="灰桜 / Haizakura" aria-pressed="false">
+                    <span class="theme-swatch" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-select-theme="seiji" aria-label="青磁色 / Seiji" title="青磁色 / Seiji" aria-pressed="false">
+                    <span class="theme-swatch" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-select-theme="aitetsu" aria-label="藍鉄 / Aitetsu" title="藍鉄 / Aitetsu" aria-pressed="false">
+                    <span class="theme-swatch" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-select-theme="sumi" aria-label="墨 / Sumi" title="墨 / Sumi" aria-pressed="false">
+                    <span class="theme-swatch" aria-hidden="true"></span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -260,10 +281,10 @@
     <!-- SNS Icon Section -->
     <section class="sns-icons">
         <div class="icon-list">
-            <a href="https://github.com/gachakra/" target="_blank" rel="noopener noreferrer"><img src="image/github-mark.png" alt="GitHub"></a>
+            <a href="https://github.com/gachakra/" target="_blank" rel="noopener noreferrer"><img src="image/github-mark.png" alt="GitHub" class="monochrome-icon"></a>
             <a href="https://instagram.com/gachakra.kangin/" target="_blank" rel="noopener noreferrer"><img src="image/Instagram_Glyph_Gradient.png" alt="Instagram"></a>
             <a href="https://facebook.com/gachakra.kangin/" target="_blank" rel="noopener noreferrer"><img src="image/Facebook_Logo_Primary.png" alt="Facebook"></a>
-            <a href="https://x.com/notonza_dev" target="_blank" rel="noopener noreferrer"><img src="image/x-logo.svg" alt="X"></a>
+            <a href="https://x.com/notonza_dev" target="_blank" rel="noopener noreferrer"><img src="image/x-logo.svg" alt="X" class="monochrome-icon"></a>
         </div>
     </section>
 
