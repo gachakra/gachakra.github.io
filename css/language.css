@@ -39,3 +39,24 @@ header {
     margin: 4px 0 0;
     line-height: 1.6;
 }
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    .language-switch {
+        flex-shrink: 0;
+        gap: 2px;
+    }
+
+    .language-switch button {
+        box-sizing: border-box;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 6px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 359px) {
+    .language-switch button {
+        min-width: 42px;
+    }
+}
