@@ -8,6 +8,12 @@
     margin-bottom: 44px;
 }
 
+/* Give the transition from dark software samples to full-width artwork
+   its own vertical pause without changing the gallery's horizontal axis. */
+.container > .some-doodle-works {
+    margin-top: 80px;
+}
+
 /* Keep the same readable measure, but move the two groups off the center
    axis on wide screens. The offset is capped and collapses on mobile. */
 @media (min-width: 900px) {
@@ -41,5 +47,9 @@
 
     .container > .business-card {
         margin-bottom: 28px;
+    }
+
+    .container > .some-doodle-works {
+        margin-top: 48px;
     }
 }
