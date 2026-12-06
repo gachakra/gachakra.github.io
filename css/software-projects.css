@@ -1,0 +1,389 @@
+/* Repository descriptions and an independently arranged sample gallery. */
+.software-projects.inner-container {
+    max-width: 1160px;
+}
+
+.software-projects > h2 {
+    margin-bottom: 36px;
+}
+
+.project-category + .project-category {
+    margin-top: 48px;
+}
+
+.project-category-title {
+    margin: 0 0 30px;
+    font-size: 20px;
+}
+
+.software-project {
+    display: grid;
+    grid-template-columns: minmax(0, 12fr) minmax(0, 13fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.software-project + .software-project {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--theme-border);
+}
+
+.project-description h4 {
+    font-size: 1.17em;
+    margin: 0 0 1em;
+    overflow-wrap: anywhere;
+}
+
+.software-projects li {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.sample-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+}
+
+.sample-card {
+    color-scheme: var(--theme-sample-color-scheme);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+    padding: 13px;
+    border: 1px solid var(--theme-sample-border);
+    border-radius: 6px;
+    background: var(--theme-sample-background);
+    color: var(--theme-sample-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.sample-card--wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 2 / 1;
+    min-height: 160px;
+}
+
+.sample-card:hover {
+    border-color: var(--theme-sample-accent);
+}
+
+.sample-card:focus-visible,
+.sample-dialog button:focus-visible {
+    outline: 3px solid var(--theme-sample-accent);
+    outline-offset: 3px;
+}
+
+.sample-kicker {
+    color: var(--theme-sample-muted);
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.sample-title {
+    font-size: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.sample-preview {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.sample-preview--code {
+    display: block;
+    mask-image: linear-gradient(to bottom, black 78%, transparent);
+}
+
+.sample-code,
+.project-code {
+    display: block;
+    color: var(--theme-code-text, var(--theme-sample-text));
+    font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.sample-open {
+    align-self: flex-end;
+    color: var(--theme-sample-muted);
+    font-size: 15px;
+    line-height: 1;
+}
+
+.concept-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
+    width: 100%;
+}
+
+.concept-node {
+    display: block;
+    box-sizing: border-box;
+    width: min(100%, 300px);
+    border: 1px solid var(--theme-sample-accent);
+    border-radius: 4px;
+    padding: 5px 6px;
+    color: var(--theme-sample-text);
+    font-size: 13px;
+}
+
+.concept-arrow {
+    color: var(--theme-sample-accent);
+    line-height: 1;
+}
+
+.enum-abstractions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+}
+
+.enum-abstractions > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.enum-shape {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 5px;
+    border: 1px dashed var(--theme-sample-accent);
+    border-radius: 6px;
+}
+
+.enum-shape--case {
+    border-style: solid;
+}
+
+.enum-shape i {
+    width: 14px;
+    height: 14px;
+    max-width: 25%;
+    border-radius: 50%;
+    background: var(--theme-sample-accent);
+}
+
+.enum-shape .enum-other {
+    background: var(--theme-diagram-other, var(--theme-syntax-keyword));
+}
+
+.uri-example {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    font: 14px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+.uri-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.uri-scheme, .syntax-type { color: var(--theme-syntax-type); }
+.uri-host, .syntax-function { color: var(--theme-syntax-function); }
+.uri-path, .syntax-variable { color: var(--theme-syntax-variable); }
+.uri-query, .syntax-string { color: var(--theme-syntax-string); }
+.uri-fragment, .syntax-keyword { color: var(--theme-syntax-keyword); }
+.syntax-number { color: var(--theme-syntax-number); }
+.syntax-comment { color: var(--theme-syntax-comment); }
+
+/* Native dialog keeps the gallery separate from the existing image viewer. */
+.sample-dialog {
+    color-scheme: var(--theme-sample-color-scheme);
+    box-sizing: border-box;
+    width: min(900px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid var(--theme-sample-border);
+    border-radius: 8px;
+    background: var(--theme-sample-background);
+    color: var(--theme-sample-text);
+    overflow: auto;
+}
+
+.sample-dialog::backdrop {
+    background: rgba(0, 0, 0, .75);
+}
+
+body.sample-dialog-open {
+    overflow: hidden;
+}
+
+.sample-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 14px 18px;
+    background: var(--theme-sample-background);
+    border-bottom: 1px solid var(--theme-sample-border);
+}
+
+.sample-dialog-header h2 {
+    margin: 0;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.sample-dialog-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.sample-dialog-actions button {
+    padding: 6px 10px;
+    border: 1px solid var(--theme-sample-muted);
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sample-dialog-actions button:hover {
+    background: var(--theme-code-background);
+}
+
+.sample-dialog-content {
+    padding: 16px 18px;
+    min-width: 0;
+}
+
+.project-code {
+    margin: 0;
+    max-width: 100%;
+    overflow: auto;
+    padding: 12px;
+    border-radius: 4px;
+    background: var(--theme-code-background);
+    font-size: 14px;
+}
+
+.sample-diagram {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 180px;
+    padding: 16px 8px;
+}
+
+.sample-diagram .concept-node {
+    font-size: 16px;
+    padding: 12px;
+}
+
+.sample-diagram .enum-shape {
+    max-width: 140px;
+    min-height: 65px;
+}
+
+.sample-diagram .uri-example {
+    font-size: clamp(14px, 3vw, 22px);
+}
+
+.abstraction-details dt {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.abstraction-details dd {
+    margin: 4px 0 0;
+    line-height: 1.5;
+}
+
+.sample-source a {
+    color: var(--theme-sample-link);
+}
+
+.sample-status {
+    margin: 0 18px 12px;
+    color: var(--theme-sample-muted);
+    font-size: 13px;
+}
+
+.sample-status:empty {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .software-project {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+
+@media (max-width: 440px) {
+    .sample-card {
+        min-height: 172px;
+        padding: 10px;
+    }
+
+    .sample-card--wide {
+        min-height: 210px;
+    }
+
+    .sample-kicker {
+        font-size: 10px;
+    }
+
+    .sample-title {
+        font-size: 13px;
+    }
+
+    .sample-code {
+        font-size: 11px;
+    }
+
+    .enum-shape {
+        gap: 3px;
+    }
+}
+
+@media (max-width: 340px) {
+    .sample-gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sample-card {
+        aspect-ratio: 2 / 1;
+    }
+}

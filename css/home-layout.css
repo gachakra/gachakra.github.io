@@ -1,0 +1,85 @@
+/* Home-page rhythm and deliberately offset profile columns. */
+/* Keep preferences available while scrolling, without taking the header
+   out of the document flow. The full-bleed backdrop covers wide galleries. */
+.container > .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    min-height: 76px;
+    margin-bottom: 36px;
+    padding-block: 8px;
+    background: var(--theme-page-background);
+    isolation: isolate;
+}
+
+.container > .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--theme-page-background);
+    box-shadow: 0 0 0 100vmax var(--theme-page-background);
+    clip-path: inset(0 -100vmax);
+    pointer-events: none;
+}
+
+html {
+    scroll-padding-top: 128px;
+}
+
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 168px;
+    }
+}
+
+.container > .business-card {
+    margin-bottom: 44px;
+}
+
+/* Give the transition from dark software samples to full-width artwork
+   its own vertical pause without changing the gallery's horizontal axis. */
+.container > .some-doodle-works {
+    margin-top: 80px;
+}
+
+/* Keep the same readable measure, but move the two groups off the center
+   axis on wide screens. The offset is capped and collapses on mobile. */
+@media (min-width: 900px) {
+    .container {
+        --profile-offset: 100px;
+    }
+
+    .profile-section--left {
+        margin-left: max(0px, calc((100% - 640px) / 2 - var(--profile-offset)));
+        margin-right: auto;
+    }
+
+    .profile-section--right {
+        margin-left: auto;
+        margin-right: max(0px, calc((100% - 640px) / 2 - var(--profile-offset)));
+    }
+
+    /* Align only the heading with the left profile column; keep the
+       full-width illustration gallery centered on the original axis. */
+    .some-doodle-works > .description {
+        position: relative;
+        left: calc(-1 * var(--profile-offset));
+    }
+}
+
+@media (max-width: 768px) {
+    .container > .site-header {
+        min-height: 60px;
+        margin-bottom: 24px;
+    }
+
+    .container > .business-card {
+        margin-bottom: 28px;
+    }
+
+    .container > .some-doodle-works {
+        margin-top: 48px;
+    }
+}
