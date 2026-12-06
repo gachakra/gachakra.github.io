@@ -1,5 +1,5 @@
 (() => {
-    const supportedThemes = ['gofun', 'white', 'kinari', 'hakuji', 'shironeri', 'pale-shironeri', 'usugumonezu', 'sakura', 'haizakura', 'byakuroku', 'seiji', 'seiji-a', 'seiji-b', 'seiji-c', 'aitetsu', 'sumi'];
+    const supportedThemes = ['gofun', 'sakura', 'sakura-a', 'sakura-b', 'seiji-a', 'aitetsu', 'sumi'];
     const defaultTheme = 'gofun';
     const storageKey = 'notonza.theme';
     const root = document.documentElement;
