@@ -7,6 +7,8 @@
     const status = document.getElementById('sample-status');
     let opener = null;
     let tap = null;
+    let frozenScroll = null;
+    const touchFirst = window.matchMedia('(hover: none) and (pointer: coarse)');
     const tapToClose = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
     const interactiveSelector = 'a, button, input, select, textarea, [contenteditable], [role="button"]';
 
@@ -16,6 +18,33 @@
         content.querySelectorAll('[data-language]').forEach(element => {
             element.hidden = element.dataset.language !== document.documentElement.lang;
         });
+    }
+
+    // Touch browsers can destabilize the viewport when root overflow changes
+    // around a modal. Freeze the body instead and restore the original offset.
+    function lockPageScroll(scrollPosition) {
+        if (touchFirst.matches) {
+            frozenScroll = scrollPosition;
+            document.body.style.setProperty('--sample-scroll-top', `${-scrollPosition.y}px`);
+            document.body.style.setProperty('--sample-scroll-left', `${-scrollPosition.x}px`);
+            document.body.classList.add('sample-dialog-scroll-frozen');
+        } else {
+            document.documentElement.classList.add('sample-dialog-open');
+            document.body.classList.add('sample-dialog-open');
+        }
+    }
+
+    function unlockPageScroll() {
+        document.documentElement.classList.remove('sample-dialog-open');
+        document.body.classList.remove('sample-dialog-open');
+        if (frozenScroll) {
+            const { x, y } = frozenScroll;
+            frozenScroll = null;
+            document.body.classList.remove('sample-dialog-scroll-frozen');
+            document.body.style.removeProperty('--sample-scroll-top');
+            document.body.style.removeProperty('--sample-scroll-left');
+            window.scrollTo({ left: x, top: y, behavior: 'instant' });
+        }
     }
 
     document.querySelectorAll('[data-sample]').forEach(card => {
@@ -29,9 +58,9 @@
             localizeSample();
             copy.hidden = !content.querySelector('pre code');
             status.textContent = '';
+            const scrollPosition = { x: window.scrollX, y: window.scrollY };
             dialog.showModal();
-            document.documentElement.classList.add('sample-dialog-open');
-            document.body.classList.add('sample-dialog-open');
+            lockPageScroll(scrollPosition);
             title.focus({ preventScroll: true });
         });
     });
@@ -111,8 +140,7 @@
     });
 
     dialog.addEventListener('close', () => {
-        document.documentElement.classList.remove('sample-dialog-open');
-        document.body.classList.remove('sample-dialog-open');
+        unlockPageScroll();
         tap = null;
         content.replaceChildren();
         status.textContent = '';

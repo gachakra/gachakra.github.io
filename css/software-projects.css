@@ -247,6 +247,14 @@ body.sample-dialog-open {
     overflow: hidden;
 }
 
+/* Keep the root scroll container intact on touch-first devices. */
+body.sample-dialog-scroll-frozen {
+    position: fixed;
+    top: var(--sample-scroll-top, 0px);
+    left: var(--sample-scroll-left, 0px);
+    width: 100%;
+}
+
 .sample-dialog-header {
     display: flex;
     align-items: center;
