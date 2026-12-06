@@ -1,0 +1,41 @@
+[hidden] {
+    display: none !important;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.language-switch {
+    display: flex;
+    gap: 4px;
+}
+
+.language-switch button {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    padding: 6px 9px;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.language-switch button[aria-pressed="true"] {
+    border-color: currentColor;
+    font-weight: bold;
+}
+
+.technical-stack dt {
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.technical-stack dd {
+    margin: 4px 0 0;
+    line-height: 1.6;
+}
