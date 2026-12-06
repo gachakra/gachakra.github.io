@@ -1,11 +1,24 @@
 /* Repository descriptions and an independently arranged sample gallery. */
 .software-projects.inner-container {
-    max-width: 1040px;
+    max-width: 1160px;
+}
+
+.software-projects > h2 {
+    margin-bottom: 36px;
+}
+
+.project-category + .project-category {
+    margin-top: 48px;
+}
+
+.project-category-title {
+    margin: 0 0 30px;
+    font-size: 20px;
 }
 
 .software-project {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 12fr) minmax(0, 13fr);
     gap: 28px;
     align-items: start;
 }
@@ -16,8 +29,9 @@
     border-top: 1px solid #ddd;
 }
 
-.project-description h3 {
-    margin-top: 0;
+.project-description h4 {
+    font-size: 1.17em;
+    margin: 0 0 1em;
     overflow-wrap: anywhere;
 }
 

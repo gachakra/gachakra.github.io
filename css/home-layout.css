@@ -1,0 +1,34 @@
+/* Home-page rhythm and deliberately offset profile columns. */
+.container > .site-header {
+    min-height: 76px;
+    margin-bottom: 36px;
+}
+
+.container > .business-card {
+    margin-bottom: 44px;
+}
+
+/* Keep the same readable measure, but move the two groups off the center
+   axis on wide screens. The offset is capped and collapses on mobile. */
+@media (min-width: 900px) {
+    .profile-section--left {
+        margin-left: max(0px, calc((100% - 640px) / 2 - 100px));
+        margin-right: auto;
+    }
+
+    .profile-section--right {
+        margin-left: auto;
+        margin-right: max(0px, calc((100% - 640px) / 2 - 100px));
+    }
+}
+
+@media (max-width: 768px) {
+    .container > .site-header {
+        min-height: 60px;
+        margin-bottom: 24px;
+    }
+
+    .container > .business-card {
+        margin-bottom: 28px;
+    }
+}

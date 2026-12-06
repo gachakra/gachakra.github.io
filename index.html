@@ -6,6 +6,7 @@
     <title>のとんざ商會</title>
     <link href="css/base.css" rel="stylesheet" type="text/css"/>
     <link href="css/business-card.css" rel="stylesheet" type="text/css"/>
+    <link href="css/home-layout.css" rel="stylesheet" type="text/css"/>
     <link href="css/mm-columns.css" rel="stylesheet" type="text/css"/>
     <link href="css/enlarge-image.css" rel="stylesheet" type="text/css"/>
     <link href="css/software-projects.css" rel="stylesheet" type="text/css"/>
@@ -16,7 +17,7 @@
 <body>
 <div class="container">
 
-    <header>
+    <header class="site-header">
         <h1>Notonza <span>商會</span></h1>
         <div class="language-switch" role="group" aria-label="Language / 言語" hidden>
             <button type="button" data-select-language="ja" lang="ja" aria-pressed="true">JP</button>
@@ -31,7 +32,7 @@
         </div>
     </section>
 
-    <section class="inner-container">
+    <section class="inner-container profile-section profile-section--left">
         <h2>About Me</h2>
         <div lang="ja" data-language="ja">
             <p>ソフトウェア開発者。</p>
@@ -47,7 +48,7 @@
         </div>
     </section>
 
-    <section class="inner-container">
+    <section class="inner-container profile-section profile-section--left">
         <h2>Professional Experience</h2>
         <ul lang="ja" data-language="ja">
             <li>Webアプリケーション・業務システム開発</li>
@@ -67,7 +68,7 @@
         </ul>
     </section>
 
-    <section class="inner-container technical-stack">
+    <section class="inner-container profile-section profile-section--right technical-stack">
         <h2>Technical Stack</h2>
         <dl>
             <dt>Frontend</dt>
@@ -85,11 +86,14 @@
         </dl>
     </section>
 
-    <section class="software-projects inner-container" aria-labelledby="architecture-research">
-        <h2 id="architecture-research">Architecture Research</h2>
+    <section class="software-projects inner-container" aria-labelledby="software-projects-title">
+        <h2 id="software-projects-title">Software Projects</h2>
+
+        <div class="project-category" aria-labelledby="architecture-research" role="group">
+        <h3 id="architecture-research" class="project-category-title">Architecture Research</h3>
         <article class="software-project">
             <div class="project-description">
-                <h3>Nuxt / Next.js — CQ-Separated UseCases to UI-Oriented State Architecture</h3>
+                <h4>Nuxt / Next.js — CQ-Separated UseCases to UI-Oriented State Architecture</h4>
                 <p lang="ja" data-language="ja">命令的な Application Operation を宣言的な UI に接続し、理解しやすく保守しやすい責務の構造を探求する Architecture Reference Implementation です。同じ旅行計画アプリを題材に、それぞれの Framework の特性を踏まえて設計・実装を進めています。</p>
                 <p lang="en" data-language="en" hidden>Living reference implementations exploring how to connect imperative application operations to declarative UI, and how to organize application responsibilities for clarity and maintainability. Both versions use the same travel planning application as a subject of research, while taking the characteristics of each framework into account.</p>
                 <p lang="ja" data-language="ja">AI を活用した開発や、人間と AI Agent の協業による開発プロセスも研究対象としています。</p>
@@ -136,13 +140,13 @@
 </button>
             </div>
         </article>
-    </section>
+        </div>
 
-    <section class="software-projects inner-container" aria-labelledby="open-source-libraries">
-        <h2 id="open-source-libraries">Open Source Libraries</h2>
+        <div class="project-category" aria-labelledby="open-source-libraries" role="group">
+        <h3 id="open-source-libraries" class="project-category-title">Open Source Libraries</h3>
         <article class="software-project">
             <div class="project-description">
-                <h3>PHP EnumEx</h3>
+                <h4>PHP EnumEx</h4>
                 <p lang="ja" data-language="ja"><strong>Same enum, different behavior.</strong> PHP 8.4 以降を対象とした、ネイティブ Enum の拡張、コレクション、コンポジット、再利用可能な Trait、クラスベース Enum のためのライブラリです。</p>
                 <p lang="en" data-language="en" hidden><strong>Same enum, different behavior.</strong> Native enum extensions, collections, composites, reusable traits, and class-based enums for PHP 8.4 and later.</p>
                 <p><a href="https://github.com/gachakra/php-enumex">GitHub</a> / <a href="https://packagist.org/packages/notonza/php-enumex">Packagist</a></p>
@@ -186,7 +190,7 @@
         </article>
         <article class="software-project">
             <div class="project-description">
-                <h3>PHP UriEx</h3>
+                <h4>PHP UriEx</h4>
                 <p lang="ja" data-language="ja"><strong>One URI, multiple compositions.</strong> PHP 8.5 以降を対象とした、イミュータブルな URI オブジェクト、コンポーネント単位の操作、構造的な URI の組み立てを扱うライブラリです。開発中。</p>
                 <p lang="en" data-language="en" hidden><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later. Under active development.</p>
                 <p lang="ja" data-language="ja">未リリース。</p>
@@ -202,6 +206,7 @@
 </button>
             </div>
         </article>
+        </div>
     </section>
 
     <section class="some-doodle-works inner-container">
