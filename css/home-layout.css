@@ -34,12 +34,12 @@
     font-family: 'IBM Plex Sans JP', sans-serif;
     display: flex;
     justify-content: space-between;
-    margin-inline: 45% 3%;
+    margin-inline: 50% 2%;
     font-size: 0.28em;
     font-weight: 400;
     line-height: 1.2;
     position: relative;
-    top: 0.48em;
+    top: 0.87em;
 }
 
 /* Optically align the Japanese title and tighten the gap to the Latin wordmark. */
