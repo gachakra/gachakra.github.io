@@ -1,0 +1,55 @@
+/* Home-page rhythm and deliberately offset profile columns. */
+.container > .site-header {
+    min-height: 76px;
+    margin-bottom: 36px;
+}
+
+.container > .business-card {
+    margin-bottom: 44px;
+}
+
+/* Give the transition from dark software samples to full-width artwork
+   its own vertical pause without changing the gallery's horizontal axis. */
+.container > .some-doodle-works {
+    margin-top: 80px;
+}
+
+/* Keep the same readable measure, but move the two groups off the center
+   axis on wide screens. The offset is capped and collapses on mobile. */
+@media (min-width: 900px) {
+    .container {
+        --profile-offset: 100px;
+    }
+
+    .profile-section--left {
+        margin-left: max(0px, calc((100% - 640px) / 2 - var(--profile-offset)));
+        margin-right: auto;
+    }
+
+    .profile-section--right {
+        margin-left: auto;
+        margin-right: max(0px, calc((100% - 640px) / 2 - var(--profile-offset)));
+    }
+
+    /* Align only the heading with the left profile column; keep the
+       full-width illustration gallery centered on the original axis. */
+    .some-doodle-works > .description {
+        position: relative;
+        left: calc(-1 * var(--profile-offset));
+    }
+}
+
+@media (max-width: 768px) {
+    .container > .site-header {
+        min-height: 60px;
+        margin-bottom: 24px;
+    }
+
+    .container > .business-card {
+        margin-bottom: 28px;
+    }
+
+    .container > .some-doodle-works {
+        margin-top: 48px;
+    }
+}
