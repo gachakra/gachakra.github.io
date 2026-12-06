@@ -25,3 +25,13 @@
     width: 90%;
   }
 }
+
+.mm-columns__item {
+  break-inside: avoid;
+}
+
+@media (max-width: 768px) {
+  .some-doodle-works h2 {
+    margin-bottom: 24px;
+  }
+}

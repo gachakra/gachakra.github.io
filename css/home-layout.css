@@ -24,13 +24,56 @@
     pointer-events: none;
 }
 
+/* Align the reading to the right edge of Notonza, with a compact,
+   evenly spaced group of four characters and a small optical right inset. */
+.site-title-name {
+    display: inline-block;
+}
+
+.site-title-reading {
+    font-family: 'IBM Plex Sans JP', sans-serif;
+    display: flex;
+    justify-content: space-between;
+    margin-inline: 50% 2%;
+    font-size: 0.29em;
+    font-weight: 400;
+    line-height: 1.2;
+    position: relative;
+    top: 0.6em;
+}
+
+/* Optically align the Japanese title and tighten the gap to the Latin wordmark. */
+.site-header h1 > span:last-child {
+    font-family: 'IBM Plex Sans JP', sans-serif;
+    font-size: 0.94em;
+    display: inline-block;
+    position: relative;
+    top: -0.04em;
+    margin-inline-start: -0.12em;
+}
+
 html {
     scroll-padding-top: 128px;
 }
 
-@media (max-width: 600px) {
+/* On narrow or touch-first screens, the heading sits above one full-width
+   row of controls, independently of the language or color selection. */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
     html {
-        scroll-padding-top: 168px;
+        scroll-padding-top: 136px;
+    }
+
+    .container > .site-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        min-height: 0;
+        padding-block: 6px;
+    }
+
+    .site-header h1 {
+        font-size: 26px;
+        line-height: 1.2;
     }
 }
 
@@ -71,7 +114,6 @@ html {
 
 @media (max-width: 768px) {
     .container > .site-header {
-        min-height: 60px;
         margin-bottom: 24px;
     }
 
