@@ -219,8 +219,8 @@
 :root[data-theme="seiji-a"],
 :root[data-theme="seiji-b"],
 :root[data-theme="seiji-c"] {
-    --theme-sample-background: #efd9df;
-    --theme-code-background: #e8cdd6;
+    --theme-sample-background: #faf3f5;
+    --theme-code-background: #f5e9ed;
     --theme-sample-text: #432f32;
     --theme-sample-muted: #5b4246;
     --theme-syntax-type: #254d41;
@@ -232,7 +232,7 @@
     --theme-syntax-comment: #414938;
     --theme-sample-link: #68405b;
     --theme-sample-accent: #68405b;
-    --theme-sample-border: #a98585;
+    --theme-sample-border: #d3bfc5;
     --theme-code-text: var(--theme-sample-text);
     --theme-diagram-other: var(--theme-syntax-keyword);
     --theme-sample-color-scheme: light;
