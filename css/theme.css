@@ -22,26 +22,6 @@
     --theme-monochrome-icon-filter: none;
 }
 
-:root[data-theme="sakura-a"] {
-    color-scheme: light;
-    --theme-page-background: #f9dee3;
-    --theme-page-text: #523d3b;
-    --theme-link: #68405b;
-    --theme-accent: #68405b;
-    --theme-border: #a98585;
-    --theme-monochrome-icon-filter: none;
-}
-
-:root[data-theme="sakura-b"] {
-    color-scheme: light;
-    --theme-page-background: #f8ecee;
-    --theme-page-text: #523d3b;
-    --theme-link: #68405b;
-    --theme-accent: #68405b;
-    --theme-border: #a98585;
-    --theme-monochrome-icon-filter: none;
-}
-
 :root[data-theme="seiji-a"] {
     color-scheme: light;
     --theme-page-background: #afc9bf;
@@ -96,9 +76,7 @@
 }
 
 /* Blue-toned gallery against pink pages. */
-:root[data-theme="sakura"],
-:root[data-theme="sakura-a"],
-:root[data-theme="sakura-b"] {
+:root[data-theme="sakura"] {
     --theme-sample-background: #25343d;
     --theme-code-background: #19272e;
     --theme-sample-text: #e0e8e9;
@@ -210,15 +188,9 @@ a:focus-visible,
 
 .theme-switch {
     display: grid;
-    grid-template-columns: repeat(7, 26px);
+    grid-template-columns: repeat(5, 26px);
     justify-content: end;
     gap: 4px;
-}
-
-@media (max-width: 320px) {
-    .theme-switch {
-        grid-template-columns: repeat(4, 26px);
-    }
 }
 
 .theme-switch button {
@@ -261,14 +233,6 @@ a:focus-visible,
 
 .theme-switch button[data-select-theme="sakura"] {
     --swatch-color: #fbe9ec;
-}
-
-.theme-switch button[data-select-theme="sakura-a"] {
-    --swatch-color: #f9dee3;
-}
-
-.theme-switch button[data-select-theme="sakura-b"] {
-    --swatch-color: #f8ecee;
 }
 
 .theme-switch button[data-select-theme="seiji-a"] {

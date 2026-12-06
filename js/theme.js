@@ -1,5 +1,5 @@
 (() => {
-    const supportedThemes = ['gofun', 'sakura', 'sakura-a', 'sakura-b', 'seiji-a', 'aitetsu', 'sumi'];
+    const supportedThemes = ['gofun', 'sakura', 'seiji-a', 'aitetsu', 'sumi'];
     const defaultTheme = 'gofun';
     const storageKey = 'notonza.theme';
     const root = document.documentElement;
@@ -7,6 +7,9 @@
     function readTheme() {
         try {
             const saved = localStorage.getItem(storageKey);
+            if (saved === 'sakura-a' || saved === 'sakura-b') {
+                return 'sakura';
+            }
             if (supportedThemes.includes(saved)) {
                 return saved;
             }
