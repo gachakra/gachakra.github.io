@@ -298,20 +298,28 @@
 <dialog class="sample-dialog" id="sample-dialog" aria-labelledby="sample-dialog-title">
     <div class="sample-dialog-shell">
         <div class="sample-dialog-header">
-            <h2 id="sample-dialog-title"></h2>
+            <h2 id="sample-dialog-title" tabindex="-1" autofocus></h2>
             <div class="sample-dialog-actions">
-                <button type="button" id="sample-copy" hidden>
-                    <span lang="ja" data-language="ja">コピー</span>
-<span lang="en" data-language="en" hidden>Copy</span>
+                <button type="button" id="sample-copy" class="sample-copy-button" hidden>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <rect x="8" y="8" width="12" height="12" rx="2"/>
+                        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                    </svg>
+                    <span class="visually-hidden" lang="ja" data-language="ja">コードをコピー</span>
+                    <span class="visually-hidden" lang="en" data-language="en" hidden>Copy code</span>
                 </button>
-                <button type="button" id="sample-close" autofocus>
+                <button type="button" id="sample-close">
                     <span lang="ja" data-language="ja">閉じる</span>
-<span lang="en" data-language="en" hidden>Close</span>
+                    <span lang="en" data-language="en" hidden>Close</span>
                 </button>
             </div>
+            <p class="sample-tap-hint">
+                <span lang="ja" data-language="ja">タップで閉じる</span>
+                <span lang="en" data-language="en" hidden>Tap to close</span>
+            </p>
+            <p class="sample-status" id="sample-status" role="status"></p>
         </div>
         <div class="sample-dialog-content" id="sample-dialog-content"></div>
-        <p class="sample-status" id="sample-status" role="status"></p>
     </div>
 </dialog>
 <template id="sample-nuxt">
