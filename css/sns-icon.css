@@ -128,7 +128,7 @@
         background-color: var(--theme-facebook-plate);
         background-image: url('../image/Facebook_Logo_Secondary.png');
         background-position: center;
-        background-size: calc(100% * var(--theme-facebook-mark-scale));
+        background-size: 22px 22px;
         background-repeat: no-repeat;
     }
 
@@ -322,7 +322,7 @@
         box-sizing: border-box;
         width: calc(30px + var(--theme-facebook-plate-extension));
         height: calc(30px + var(--theme-facebook-plate-extension));
-        padding: calc((30px + var(--theme-facebook-plate-extension)) * (1 - var(--theme-facebook-mark-scale)) / 2);
+        padding: calc(var(--theme-facebook-plate-extension) / 2);
         background-color: var(--theme-facebook-plate);
         object-fit: contain;
     }
