@@ -254,9 +254,9 @@ html {
 }
 
 .site-footer .footer-policy-link {
-    /* At 12px, the Latin link is approximately as wide as the
-       six Japanese characters and period of the copyright name. */
-    font-size: 12px;
+    /* Match the six Japanese characters of the copyright name,
+       excluding the trailing period. */
+    font-size: 11.5px;
     margin: 0 0 8px;
 }
 
