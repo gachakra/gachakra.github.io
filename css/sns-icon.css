@@ -118,6 +118,8 @@
 
     .social-rail-icon--github {
         --social-icon-image: url('../image/github-mark.png');
+        width: 24px;
+        height: 24px;
     }
 
     /* A quiet background plane, slightly larger than the adjacent mark
@@ -260,6 +262,11 @@
         --footer-icon-image: url('../image/github-mark.png');
     }
 
+    .footer-social-link--github:not(.footer-social-link--facebook)::before {
+        width: 29px;
+        height: 29px;
+    }
+
     .footer-social-link--instagram {
         --footer-icon-image: url('../image/Instagram_Glyph_Gradient-160.png');
     }
@@ -348,6 +355,12 @@
     .card-social-link--github,
     .footer-social-link--github {
         --mobile-social-image: url('../image/github-mark.png');
+    }
+
+    .card-social-link--github:not(.card-social-link--facebook)::before,
+    .sns-icons .footer-social-link--github:not(.footer-social-link--facebook)::before {
+        width: 32px;
+        height: 32px;
     }
 
     .card-social-link--x,
