@@ -101,7 +101,12 @@ document.addEventListener('DOMContentLoaded', function() {
         image.draggable = false;
         stage.appendChild(image);
         viewport.appendChild(stage);
-        dialog.append(viewport, toolbar);
+        const zoomHint = document.createElement('span');
+        zoomHint.className = 'artwork-viewer-zoom-hint';
+        zoomHint.textContent = label('Shift + click to zoom out', 'Shift + クリックで縮小');
+        zoomHint.hidden = true;
+        zoomHint.setAttribute('aria-hidden', 'true');
+        dialog.append(viewport, toolbar, zoomHint);
         document.body.appendChild(dialog);
 
         const touchFirst = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -144,6 +149,7 @@ document.addEventListener('DOMContentLoaded', function() {
             fit.disabled = zoom <= 1;
             image.classList.toggle('at-max-zoom', zoom >= maximum);
             scaleLabel.textContent = Math.round(zoom * 100) + '%';
+            zoomHint.hidden = zoom <= 1;
         }
 
         function recalculateFit() {

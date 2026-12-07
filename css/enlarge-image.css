@@ -164,6 +164,32 @@ body.artwork-viewer-scroll-frozen {
     cursor: grabbing;
 }
 
+/* The hint appears only after magnification, never in the initial fit
+   view. It does not intercept clicks or compete with keyboard controls. */
+.artwork-viewer-zoom-hint {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .artwork-viewer-zoom-hint:not([hidden]) {
+        display: block;
+        position: absolute;
+        right: 24px;
+        bottom: 24px;
+        padding: 4px 8px;
+        background: rgba(0, 0, 0, 0.65);
+        color: #f1f3f5;
+        border-radius: 2px;
+        font-size: 11px;
+        line-height: 1.4;
+        pointer-events: none;
+    }
+
+    .artwork-viewer-toolbar:focus-within ~ .artwork-viewer-zoom-hint {
+        display: none;
+    }
+}
+
 /* Touch input has no Shift modifier; use a compact row of magnifiers
    below the lightbox image. Keep native two-axis touch scrolling. */
 @media (hover: none), (pointer: coarse) {
