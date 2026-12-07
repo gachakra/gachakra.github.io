@@ -4,15 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QR Code | のとんざ商會</title>
+    <!-- shared:head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="js/theme.js"></script>
-    <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/base.css">
+    <link href="css/theme.css?v=17" rel="stylesheet" type="text/css"/>
+    <link href="css/base.css?v=2" rel="stylesheet" type="text/css"/>
+    <link href="css/home-layout.css?v=9" rel="stylesheet" type="text/css"/>
+    <link href="css/language.css" rel="stylesheet" type="text/css"/>
+    <link href="css/sns-icon.css?v=16" rel="stylesheet" type="text/css"/>
+    <link href="css/contact-mail.css?v=19" rel="stylesheet" type="text/css"/>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;700&amp;display=swap&amp;text=%E3%81%AE%E3%81%A8%E3%82%93%E3%81%96%E5%95%86%E6%9C%83%C2%A9%20203%E2%80%936.Alrightsevd" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/jic7qdw.css">
+    <!-- shared:head:end -->
 </head>
 <body>
 <div class="container">
-    <header>
+
+    <!-- shared:header:start -->
+    <header class="site-header">
+        <h1>
+            <span class="site-title-name"><span class="site-title-reading" lang="ja" aria-hidden="true"><span>の</span><span>と</span><span>ん</span><span>ざ</span></span>Notonza</span> <span>商會</span>
+        </h1>
+        <div class="site-preferences">
+            <div class="language-switch" role="group" aria-label="Language / 言語" hidden>
+                <button type="button" data-select-language="ja" lang="ja" aria-pressed="false">JP</button>
+                <button type="button" data-select-language="en" lang="en" aria-pressed="true">EN</button>
+            </div>
+            <div class="theme-switch" role="group" aria-label="Color theme / カラーテーマ" hidden>
+                <button type="button" data-select-theme="gofun" aria-label="胡粉色 / Gofun" title="胡粉色 / Gofun" aria-pressed="true">
+                    <span class="theme-swatch" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-select-theme="sakura" aria-label="桜色 / Sakura" title="桜色 / Sakura" aria-pressed="false">
+                    <span class="theme-swatch" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-select-theme="seiji-a" aria-label="青磁色 A / Seiji A" title="青磁色 A / Seiji A" aria-pressed="false">
+                    <span class="theme-swatch" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-select-theme="aitetsu" aria-label="藍鉄 / Aitetsu" title="藍鉄 / Aitetsu" aria-pressed="false">
+                    <span class="theme-swatch" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-select-theme="sumi" aria-label="墨 / Sumi" title="墨 / Sumi" aria-pressed="false">
+                    <span class="theme-swatch" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+        <nav class="social-rail" aria-labelledby="social-rail-title">
+            <span class="social-rail-title" id="social-rail-title" lang="en">ELSEWHERE</span>
+            <a href="https://github.com/gachakra/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <span class="social-rail-icon social-rail-icon--github" aria-hidden="true"></span>
+            </a>
+            <a href="https://instagram.com/gachakra.kangin/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <span class="social-rail-icon social-rail-icon--instagram" aria-hidden="true"></span>
+            </a>
+            <a href="https://facebook.com/gachakra.kangin/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <span class="social-rail-icon social-rail-icon--facebook" aria-hidden="true"></span>
+            </a>
+            <a href="https://x.com/notonza_dev" target="_blank" rel="noopener noreferrer" aria-label="X">
+                <span class="social-rail-icon social-rail-icon--x" aria-hidden="true"></span>
+            </a>
+        </nav>
     </header>
-    <section>
+
+    <a class="contact-mail" role="link" tabindex="0" aria-label="Email / メール" aria-describedby="contact-mail-address">
+        <span class="contact-mail-address" id="contact-mail-address" lang="en"></span>
+        <!-- Envelope Fill and custom Send Fill study, adapted from Bootstrap Icons (MIT).
+             Copyright (c) 2019-2024 The Bootstrap Authors.
+             Full license: docs/bootstrap-icons-license.txt -->
+        <span class="contact-mail-mark contact-mail-mark--envelope" aria-hidden="true">
+            <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM10.197 8.244 16 11.801V4.697z"/>
+                <path class="contact-mail-envelope-bottom" d="M6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586z"/>
+            </svg>
+        </span>
+        <span class="contact-mail-mark contact-mail-mark--plane" aria-hidden="true">
+            <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <!-- The separated wing paths leave a transparent crease through the nose. -->
+                <path class="contact-mail-plane-left" d="M.85 9.75 L22.15 3.97 L8.2 14.5 L.85 10.5 Q.15 10.12 .85 9.75Z"/>
+                <path class="contact-mail-plane-fold" d="M22.95 4.8 L9.1 15.25 L9.65 20.9 Q9.73 21.4 10.08 21.03 L11.35 17.42 L12.1 14.85Z"/>
+                <path class="contact-mail-plane-right" d="M23.1 4.67 L12.1 14.85 L11.35 17.42 L18.9 21.15 Q19.5 21.4 19.65 20.85Z"/>
+            </svg>
+        </span>
+    </a>
+    <!-- shared:header:end -->
+
+    <section class="qr-page-content" aria-label="QR Code">
         <div class="centered-image">
             <a href="./">
                 <img src="image/2147f5eb606cba20f0da8292934098dfc68ea68e.png"
@@ -21,11 +97,56 @@
                 >
             </a>
         </div>
-        <p style="text-align: center;"><a href="./">Visit notonza.dev</a></p>
+        <p style="text-align: center;" lang="en" data-language="en"><a href="./">Visit notonza.dev</a></p>
+        <p style="text-align: center;" lang="ja" data-language="ja" hidden><a href="./">notonza.dev へ</a></p>
+        <!-- shared:elsewhere:start -->
+        <nav class="card-social" aria-labelledby="card-social-title">
+            <div class="icon-list">
+                <a class="card-social-link card-social-link--github" aria-label="GitHub" href="https://github.com/gachakra/" target="_blank" rel="noopener noreferrer"><img src="image/github-mark.png" loading="lazy" decoding="async" alt="GitHub" class="monochrome-icon"></a>
+                <a class="card-social-link card-social-link--instagram" aria-label="Instagram" href="https://instagram.com/gachakra.kangin/" target="_blank" rel="noopener noreferrer"><img src="image/Instagram_Glyph_Gradient-160.png" loading="lazy" decoding="async" alt="Instagram"></a>
+                <a class="card-social-link card-social-link--facebook" aria-label="Facebook" href="https://facebook.com/gachakra.kangin/" target="_blank" rel="noopener noreferrer"><img src="image/Facebook_Logo_Secondary.png" loading="lazy" decoding="async" alt="Facebook"></a>
+                <a class="card-social-link card-social-link--x" aria-label="X" href="https://x.com/notonza_dev" target="_blank" rel="noopener noreferrer"><img src="image/x-logo.svg" loading="lazy" decoding="async" alt="X" class="monochrome-icon"></a>
+            </div>
+            <span id="card-social-title" class="card-social-title" lang="en">ELSEWHERE</span>
+            <a class="contact-mail-mobile contact-mail-mobile--envelope" role="link" tabindex="0" aria-label="Email / メール">
+                <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM10.197 8.244 16 11.801V4.697z"/>
+                    <path class="contact-mail-envelope-bottom" d="M6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586z"/>
+                </svg>
+            </a>
+        </nav>
+        <!-- shared:elsewhere:end -->
     </section>
-    <footer>
-        <p>&copy; 2023–2026 のとんざ商會. All rights reserved.</p>
+
+    <!-- shared:footer:start -->
+    <!-- SNS Icon Section -->
+    <section class="sns-icons" aria-label="External social profiles">
+        <a class="contact-mail-mobile contact-mail-mobile--plane" role="link" tabindex="0" aria-label="Email / メール">
+            <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <!-- The separated wing paths leave a transparent crease through the nose. -->
+                <path class="contact-mail-plane-left" d="M.85 9.75 L22.15 3.97 L8.2 14.5 L.85 10.5 Q.15 10.12 .85 9.75Z"/>
+                <path class="contact-mail-plane-fold" d="M22.95 4.8 L9.1 15.25 L9.65 20.9 Q9.73 21.4 10.08 21.03 L11.35 17.42 L12.1 14.85Z"/>
+                <path class="contact-mail-plane-right" d="M23.1 4.67 L12.1 14.85 L11.35 17.42 L18.9 21.15 Q19.5 21.4 19.65 20.85Z"/>
+            </svg>
+        </a>
+        <span class="footer-social-title" lang="en" aria-hidden="true">EXTERNAL</span>
+        <div class="icon-list">
+            <a class="footer-social-link footer-social-link--github" aria-label="GitHub" href="https://github.com/gachakra/" target="_blank" rel="noopener noreferrer"><img src="image/github-mark.png" loading="lazy" decoding="async" alt="GitHub" class="monochrome-icon"></a>
+            <a class="footer-social-link footer-social-link--instagram" aria-label="Instagram" href="https://instagram.com/gachakra.kangin/" target="_blank" rel="noopener noreferrer"><img src="image/Instagram_Glyph_Gradient-160.png" loading="lazy" decoding="async" alt="Instagram"></a>
+            <a class="footer-social-link footer-social-link--facebook" aria-label="Facebook" href="https://facebook.com/gachakra.kangin/" target="_blank" rel="noopener noreferrer"><img src="image/Facebook_Logo_Primary-160.png" loading="lazy" decoding="async" alt="Facebook"></a>
+            <a class="footer-social-link footer-social-link--x" aria-label="X" href="https://x.com/notonza_dev" target="_blank" rel="noopener noreferrer"><img src="image/x-logo.svg" loading="lazy" decoding="async" alt="X" class="monochrome-icon"></a>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p class="copyright"><span class="copyright-year">&copy; 2023–2026</span> <span class="copyright-name">のとんざ商會.</span> <span class="copyright-rights">All rights reserved.</span></p>
     </footer>
+    <!-- shared:footer:end -->
 </div>
+
+<!-- shared:scripts:start -->
+<script src="js/language.js"></script>
+<script src="js/contact-mail.js?v=12"></script>
+<!-- shared:scripts:end -->
 </body>
 </html>
