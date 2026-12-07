@@ -2,17 +2,28 @@
     const contact = document.querySelector('.contact-mail');
     const railX = document.querySelector('.social-rail a[aria-label="X"]');
     const footerX = document.querySelector('.footer-social-link--x');
-    if (!contact || !railX || !footerX) return;
+    const footerFacebook = document.querySelector('.footer-social-link--facebook');
+    const footerRow = footerX?.closest('.sns-icons');
+    if (!contact || !railX || !footerX || !footerFacebook || !footerRow) return;
 
     const desktop = window.matchMedia('(min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine)');
     const halfTarget = 22;
     const bottomInset = 12;
     const footerOpticalOffset = 2;
     let frame = 0;
+    let footerExtension = 0;
+
+    function setFooterExtension(value) {
+        if (Math.abs(value - footerExtension) < 0.1) return;
+        footerExtension = value;
+        if (value === 0) footerRow.style.removeProperty('--contact-footer-extension');
+        else footerRow.style.setProperty('--contact-footer-extension', `${value}px`);
+    }
 
     function updatePosition() {
         frame = 0;
         if (!desktop.matches) {
+            setFooterExtension(0);
             contact.classList.remove('is-positioned');
             return;
         }
@@ -26,6 +37,7 @@
         const lower = viewportHeight - halfTarget;
         const footerCenter = footer.top + footer.height / 2;
         if (rail.width <= 0 || upper > lower) {
+            setFooterExtension(0);
             contact.classList.remove('is-positioned');
             return;
         }
@@ -36,7 +48,19 @@
         const restingY = Math.max(upper, lower - bottomInset);
         const y = Math.max(upper, Math.min(restingY, footerCenter + footerOpticalOffset));
 
-        contact.style.setProperty('--contact-mail-x', `${rail.left + rail.width / 2}px`);
+        const railCenter = rail.left + rail.width / 2;
+        const footerXCenter = footer.left + footer.width / 2;
+        const facebook = footerFacebook.getBoundingClientRect();
+        const footerPitch = footerXCenter - (facebook.left + facebook.width / 2);
+
+        // Match the existing footer pitch without changing the rail axis,
+        // icon sizes, internal gaps, or the rule's left edge. Subtract the
+        // already-applied extension from the measurement to avoid drift.
+        const baseXCenter = footerXCenter - footerExtension;
+        const desiredXCenter = railCenter - footerPitch;
+        setFooterExtension(Math.round((desiredXCenter - baseXCenter) * 10) / 10);
+
+        contact.style.setProperty('--contact-mail-x', `${railCenter}px`);
         contact.style.setProperty('--contact-mail-y', `${y}px`);
         contact.style.setProperty('--contact-mail-target-width', `${rail.width}px`);
         contact.classList.add('is-positioned');

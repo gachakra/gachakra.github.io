@@ -36,8 +36,8 @@
         grid-area: 1 / 1;
         display: grid;
         place-items: center;
-        width: min(24px, 100%);
-        height: 24px;
+        width: min(25px, 100%);
+        height: 25px;
         pointer-events: none;
         transition: opacity 150ms ease;
     }
@@ -47,14 +47,14 @@
         display: block;
         width: 100%;
         height: auto;
-        max-height: 24px;
+        max-height: 25px;
         object-fit: contain;
         margin: 0;
     }
 
     .contact-mail-mark--plane {
         /* Balance the square diagonal silhouette against the envelope. */
-        width: min(20px, 100%);
+        width: min(22px, 100%);
         opacity: 0;
     }
 
