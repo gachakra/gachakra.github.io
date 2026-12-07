@@ -152,14 +152,16 @@
     }
 }
 
-/* The footer label belongs to the desktop horizontal composition only. */
+/* The business-card navigation is the mobile counterpart of the rail. */
+.card-social,
 .footer-social-title {
     display: none;
 }
 
 /* End the page with a horizontal counterpart to the marginal navigation.
    The former footer rule runs into the right-aligned social links; the
-   copyright keeps its own line. Touch layouts keep their existing footer. */
+   copyright keeps its own line. Mobile uses a centered interruption
+   in the footer rule, instead of the right-aligned composition. */
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
     .sns-icons {
         display: flex;
@@ -252,5 +254,90 @@
         border-top: 0;
         padding-top: 0;
         margin-top: 16px;
+    }
+}
+
+/* Keep small visible marks separate from the 44px touch targets.
+   The upper navigation is unruled; the closing navigation interrupts
+   the horizontal footer rule with the four marks at its center. */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .card-social {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 8px;
+    }
+
+    .card-social .icon-list,
+    .sns-icons .icon-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        margin: 0;
+    }
+
+    .card-social .icon-list a,
+    .sns-icons .icon-list a {
+        display: grid;
+        place-items: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        min-height: 44px;
+        margin: 0;
+    }
+
+    .card-social .icon-list img,
+    .sns-icons .icon-list img {
+        width: 24px;
+        max-width: none;
+        height: auto;
+        margin: 0;
+    }
+
+    .card-social-title,
+    .footer-social-title {
+        display: block;
+        color: var(--theme-page-text);
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.2em;
+        text-align: center;
+    }
+
+    .card-social-title {
+        margin-top: 4px;
+    }
+
+    .sns-icons {
+        margin: 16px 0 0;
+    }
+
+    .sns-icons .icon-list::before,
+    .sns-icons .icon-list::after {
+        content: "";
+        flex: 1 1 0;
+        height: 1px;
+        background: var(--theme-border);
+    }
+
+    .sns-icons .icon-list::before {
+        margin-right: 8px;
+    }
+
+    .sns-icons .icon-list::after {
+        margin-left: 8px;
+    }
+
+    .footer-social-title {
+        margin-bottom: 2px;
+    }
+
+    .site-footer {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 12px;
     }
 }

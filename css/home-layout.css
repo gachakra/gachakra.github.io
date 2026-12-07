@@ -192,3 +192,18 @@ html {
         text-align: center;
     }
 }
+
+/* The colophon's two destinations are separate lines, aligned with its
+   prose on both desktop and mobile. */
+.about-website-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .about-website-links {
+        align-items: center;
+    }
+}

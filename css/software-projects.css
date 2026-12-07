@@ -534,3 +534,18 @@ body.sample-dialog-scroll-frozen {
         border-top: 1px solid var(--theme-border);
     }
 }
+
+/* Keep category boundaries recognizable in the single-column layout.
+   Move the intra-category separator down by reducing only the space
+   below it, preserving the pause before the next library. */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .project-category-title {
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--theme-border);
+    }
+
+    .software-project + .software-project {
+        margin-top: 50px;
+        padding-top: 14px;
+    }
+}
