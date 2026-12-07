@@ -22,3 +22,120 @@
 .zoomable {
     cursor: pointer;
 }
+
+/* The detailed artwork viewer is separate from the simple image overlay
+   used by business cards and touch devices. The native dialog owns focus
+   and Escape dismissal; the viewport owns the enlarged image's scrolling. */
+.artwork-viewer {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #202124;
+    color: #f1f3f5;
+    overflow: hidden;
+}
+
+.artwork-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+.artwork-viewer::backdrop {
+    background: #202124;
+}
+
+.artwork-viewer-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-bottom: 1px solid #55585c;
+}
+
+.artwork-viewer-title {
+    margin: 0 auto 0 0;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.artwork-viewer-toolbar button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 3px;
+    padding: 4px 8px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.artwork-viewer-toolbar button:hover:not(:disabled) {
+    background: #42454a;
+}
+
+.artwork-viewer-toolbar button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.artwork-viewer-toolbar button:focus-visible,
+.artwork-viewer-viewport:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+.artwork-viewer-toolbar svg {
+    width: 22px;
+    height: 22px;
+}
+
+.artwork-viewer-scale {
+    min-width: 52px;
+    text-align: center;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.artwork-viewer-viewport {
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-width: 0;
+    min-height: 0;
+}
+
+.artwork-viewer-stage {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 100%;
+    min-height: 100%;
+    padding: 24px;
+}
+
+.artwork-viewer-stage img {
+    display: block;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    user-select: none;
+    cursor: zoom-in;
+}
+
+.artwork-viewer-stage img.at-max-zoom {
+    cursor: grab;
+}
+
+.artwork-viewer-stage img.is-dragging {
+    cursor: grabbing;
+}
