@@ -11,7 +11,7 @@
     --theme-border: #b5ad9e;
     --theme-monochrome-icon-filter: none;
     --theme-social-monochrome: #000;
-    --theme-facebook-plate: #879198;
+    --theme-facebook-plate: #395951;
     --theme-facebook-plate-extension: 3px;
 }
 
@@ -25,7 +25,7 @@
     --theme-accent: #68405b;
     --theme-border: #a98585;
     --theme-monochrome-icon-filter: none;
-    --theme-facebook-plate: #879198;
+    --theme-facebook-plate: #395951;
 }
 
 :root[data-theme="seiji-a"] {
@@ -36,8 +36,7 @@
     --theme-accent: #1c413a;
     --theme-border: #77998c;
     --theme-monochrome-icon-filter: none;
-    --theme-facebook-plate: transparent;
-    --theme-facebook-plate-extension: 0px;
+    --theme-facebook-plate: #395951;
 }
 
 :root[data-theme="aitetsu"] {
