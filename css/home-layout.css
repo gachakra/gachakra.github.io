@@ -253,7 +253,10 @@ html {
     line-height: calc(1.6em - 2px);
 }
 
-.footer-policy-link {
+.site-footer .footer-policy-link {
+    /* At 12px, the Latin link is approximately as wide as the
+       six Japanese characters and period of the copyright name. */
+    font-size: 12px;
     margin: 0 0 8px;
 }
 
