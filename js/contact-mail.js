@@ -115,7 +115,7 @@
             const isOpen = mobileEnvelope.classList.contains('is-envelope-open');
             mobileEnvelope.classList.toggle(
                 'is-envelope-open',
-                rect.top <= top + (isOpen ? 36 : 24)
+                rect.top <= top + (isOpen ? 48 : 36)
             );
         }
         if (mobilePlane) {
