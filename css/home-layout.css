@@ -247,3 +247,27 @@ html {
 .site-footer p {
     font-size: 12px;
 }
+
+/* Center the publisher name independently of the unequal lengths of
+   the surrounding text. Equal side tracks and column gaps keep the
+   year and rights notice at the same distance from the central name. */
+.copyright {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    column-gap: .6em;
+    align-items: baseline;
+}
+
+.copyright-year {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.copyright-name {
+    white-space: nowrap;
+}
+
+.copyright-rights {
+    text-align: left;
+    overflow-wrap: anywhere;
+}
