@@ -9,7 +9,7 @@
     const desktop = window.matchMedia('(min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine)');
     const halfTarget = 22;
     const bottomInset = 12;
-    const footerOpticalOffset = 2;
+    const footerOpticalOffset = 3;
     const footerHorizontalInset = 1;
     let frame = 0;
     let footerExtension = 0;

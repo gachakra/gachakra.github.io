@@ -57,8 +57,7 @@
     }
 
     .contact-mail-mark--plane {
-        /* Balance the square diagonal silhouette against the envelope. */
-        width: min(23px, 100%);
+        width: min(25px, 100%);
         opacity: 0;
     }
 
