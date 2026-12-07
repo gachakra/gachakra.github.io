@@ -27,73 +27,91 @@
         mark.classList.add('qr-particle');
     }
 
-    // Short touches retain normal native link activation. A deliberate
-    // hold consumes its ensuing click, but never intercepts scrolling.
+    // The entire anchor (QR, signature and intervening space) is the
+    // stable hit area. Touch begins the effect immediately; a valid release
+    // activates the destination regardless of the duration of the press.
+    // Scrolling, pinching and canceled gestures must not navigate.
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const holdDuration = 450;
     const movementTolerance = 10;
     let press = null;
     let suppressClick = false;
 
     function finishPress() {
-        if (press) clearTimeout(press.timer);
         press = null;
         link.classList.remove('is-qr-pressed');
     }
 
     link.addEventListener('pointerdown', event => {
+        if (!event.isPrimary) return;
         finishPress();
-        suppressClick = false;
-        link.classList.toggle('is-touch-input', event.pointerType === 'touch');
-        if (event.pointerType !== 'touch' || !event.isPrimary || reducedMotion.matches) return;
-        const candidate = { id: event.pointerId, x: event.clientX, y: event.clientY, timer: 0 };
-        press = candidate;
-        candidate.timer = window.setTimeout(() => {
-            if (press !== candidate) return;
-            suppressClick = true;
-            link.classList.add('is-qr-pressed');
-        }, holdDuration);
+        const isTouch = event.pointerType === 'touch';
+        link.classList.toggle('is-touch-input', isTouch);
+        suppressClick = isTouch;
+        if (!isTouch) return;
+        press = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        if (!reducedMotion.matches) link.classList.add('is-qr-pressed');
     }, { passive: true });
 
-    // A second contact or movement belongs to the browser's native
-    // scrolling/zooming gesture, not to the long-press interaction.
+    // Do not intercept the browser's scroll or pinch gestures.
     window.addEventListener('pointerdown', event => {
         if (press && event.pointerId !== press.id) finishPress();
     }, { capture: true, passive: true });
 
-    window.addEventListener('pointermove', event => {
-        if (!press || event.pointerId !== press.id) return;
-        if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > movementTolerance) {
-            finishPress();
-        }
-    }, { passive: true });
-
-    for (const type of ['pointerup', 'pointercancel']) {
-        window.addEventListener(type, event => {
-            if (press && event.pointerId === press.id) finishPress();
-        }, { passive: true });
+    function exceedsTolerance(event) {
+        return Math.hypot(event.clientX - press.x, event.clientY - press.y) > movementTolerance;
     }
 
-    link.addEventListener('lostpointercapture', finishPress);
+    window.addEventListener('pointermove', event => {
+        if (press && event.pointerId === press.id && exceedsTolerance(event)) finishPress();
+    }, { passive: true });
+
+    window.addEventListener('pointerup', event => {
+        if (!press || event.pointerId !== press.id) return;
+        const bounds = link.getBoundingClientRect();
+        const inside = event.clientX >= bounds.left && event.clientX <= bounds.right &&
+            event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+        const activate = inside && !exceedsTolerance(event);
+        finishPress();
+        if (activate) window.location.assign(link.href);
+    }, { passive: true });
+
+    window.addEventListener('pointercancel', event => {
+        if (press && event.pointerId === press.id) finishPress();
+    }, { passive: true });
+    link.addEventListener('lostpointercapture', event => {
+        if (press && event.pointerId === press.id) finishPress();
+    });
     window.addEventListener('scroll', finishPress, { capture: true, passive: true });
     window.addEventListener('blur', finishPress);
+    window.addEventListener('pagehide', finishPress);
+    window.addEventListener('pageshow', () => {
+        finishPress();
+        suppressClick = false;
+    });
     document.addEventListener('visibilitychange', finishPress);
     reducedMotion.addEventListener('change', finishPress);
 
-    // Avoid sticky hover after a touch interaction on hybrid hardware.
+    // Restore keyboard and mouse behavior after using touch on hybrids.
     link.addEventListener('pointermove', event => {
         if (event.pointerType === 'mouse') link.classList.remove('is-touch-input');
     }, { passive: true });
+    document.addEventListener('keydown', () => {
+        link.classList.remove('is-touch-input');
+        suppressClick = false;
+    });
 
     link.addEventListener('contextmenu', event => {
-        if (press || suppressClick) event.preventDefault();
+        if (link.classList.contains('is-touch-input') && (press || suppressClick)) {
+            event.preventDefault();
+        }
     });
-    link.addEventListener('keydown', event => {
-        if (event.key === 'Enter') suppressClick = false;
-    });
+
+    // A touch release is already handled above. Suppress its synthesized
+    // click (also after cancellation); keyboard activation stays native.
     link.addEventListener('click', event => {
-        if (!suppressClick) return;
-        suppressClick = false;
-        event.preventDefault();
+        if (suppressClick && event.detail !== 0) {
+            suppressClick = false;
+            event.preventDefault();
+        }
     });
 })();

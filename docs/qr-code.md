@@ -17,13 +17,14 @@ out over 650ms and return over 850ms, staying inside the transparent SVG
 viewBox. The signature lifts 4px without fading or dispersing; the link hit
 area stays fixed. The resting QR geometry and palette are unchanged.
 
-On touch devices, a 450ms hold activates the same effect; release restores
-the code and consumes the hold's click. Short taps retain native home-link
-navigation. Movement beyond 10px, scrolling, a second pointer, cancellation,
-or loss of visibility cancels the hold. Reduced motion disables particle
-movement and touch-hold activation. Scanning is intended for the resting
-code; dispersed states cannot be relied on for scanning. Browser/device
-gesture testing remains open.
+On touch devices, pressing anywhere on the shared QR/signature link,
+including the gap, immediately starts the same effect. Holding keeps the
+dispersed state; releasing within the link without a canceled gesture opens
+the home page regardless of press duration. Movement beyond 10px, scrolling,
+a second pointer, cancellation, or loss of visibility cancels the press
+without navigation. Reduced motion skips the animation but retains release
+activation. Scanning is intended for the resting code; dispersed states
+cannot be relied on for scanning. Browser/device gesture testing remains open.
 
 The five theme palettes are defined in css/qr.css. Dark themes use inverted
 polarity to keep the background transparent. Some readers do not support

@@ -87,15 +87,14 @@
         opacity: 1;
     }
 
-    .qr-code-link:not(.is-touch-input):hover,
-    .qr-code-link:focus-visible {
+    .qr-code-link:not(.is-touch-input):is(:hover, :focus-visible) {
         --qr-interaction: 1;
     }
 }
 
-/* A touch hold is an intentional visual interaction on this link only.
-   Keep scrolling and pinch zoom available. */
-@media (any-pointer: coarse) and (prefers-reduced-motion: no-preference) {
+/* A touch press activates this link on release, rather than opening a
+   long-press link preview. Keep scrolling and pinch zoom available. */
+@media (any-pointer: coarse) {
     .qr-code-link {
         -webkit-touch-callout: none;
         -webkit-user-select: none;
