@@ -23,6 +23,11 @@
     cursor: pointer;
 }
 
+/* Prevent page scrolling behind the full-screen desktop dialog. */
+html:has(.artwork-viewer[open]) {
+    overflow: hidden;
+}
+
 /* The detailed artwork viewer is separate from the simple image overlay
    used by business cards and touch devices. The native dialog owns focus
    and Escape dismissal; the viewport owns the enlarged image's scrolling. */

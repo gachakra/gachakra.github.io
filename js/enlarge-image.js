@@ -182,8 +182,14 @@ document.addEventListener('DOMContentLoaded', function() {
             if (event.target === stage && !dragged && zoom === 1) dialog.close();
         });
 
-        image.addEventListener('pointerdown', event => {
+        // Reset gesture bookkeeping before a new click, including clicks in
+        // the empty stage after a previous drag.
+        stage.addEventListener('pointerdown', () => {
             dragged = false;
+            drag = null;
+        }, { capture: true });
+
+        image.addEventListener('pointerdown', event => {
             if (event.button !== 0 || zoom <= 1) return;
             drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
         });
