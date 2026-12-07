@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     zoomableImages.forEach(image => {
         const isArtwork = image.classList.contains('mm-columns__img');
         function openImage() {
-            if (isArtwork && window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches) {
+            if (isArtwork) {
                 openArtworkViewer(image);
             } else {
                 toggleImageZoom(image);
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     /**
-     * A desktop artwork viewer with fit-relative zoom, click-to-zoom at the
+     * An artwork viewer with fit-relative zoom, click-to-zoom at the
      * selected point, and drag/scroll panning. The full-resolution variant
      * replaces the preview only after decoding, without resetting zoom.
      */
@@ -110,6 +110,9 @@ document.addEventListener('DOMContentLoaded', function() {
         dialog.append(toolbar, viewport);
         document.body.appendChild(dialog);
 
+        const touchFirst = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        const pageScroll = { x: window.scrollX, y: window.scrollY };
+        let stageInset = 48;
         let zoom = 1;
         let fitWidth = 0;
         let fitHeight = 0;
@@ -133,8 +136,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const height = fitHeight * zoom;
             image.style.width = width + 'px';
             image.style.height = height + 'px';
-            stage.style.width = Math.max(viewport.clientWidth, width + 48) + 'px';
-            stage.style.height = Math.max(viewport.clientHeight, height + 48) + 'px';
+            stage.style.width = Math.max(viewport.clientWidth, width + stageInset) + 'px';
+            stage.style.height = Math.max(viewport.clientHeight, height + stageInset) + 'px';
             const after = image.getBoundingClientRect();
             viewport.scrollLeft += after.left + x * after.width - point.x;
             viewport.scrollTop += after.top + y * after.height - point.y;
@@ -151,9 +154,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         function recalculateFit() {
             if (!image.naturalWidth || !image.naturalHeight) return;
+            stageInset = 2 * (parseFloat(getComputedStyle(stage).paddingLeft) || 0);
             const ratio = Math.min(
-                Math.max(1, viewport.clientWidth - 48) / image.naturalWidth,
-                Math.max(1, viewport.clientHeight - 48) / image.naturalHeight,
+                Math.max(1, viewport.clientWidth - stageInset) / image.naturalWidth,
+                Math.max(1, viewport.clientHeight - stageInset) / image.naturalHeight,
                 1
             );
             fitWidth = image.naturalWidth * ratio;
@@ -190,7 +194,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }, { capture: true });
 
         image.addEventListener('pointerdown', event => {
-            if (event.button !== 0 || zoom <= 1) return;
+            // Let the scrollable viewport handle touch panning natively.
+            if (event.pointerType !== 'mouse' || event.button !== 0 || zoom <= 1) return;
             drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
         });
         image.addEventListener('pointermove', event => {
@@ -236,9 +241,25 @@ document.addEventListener('DOMContentLoaded', function() {
         dialog.addEventListener('close', () => {
             observer.disconnect();
             dialog.remove();
+            document.documentElement.classList.remove('artwork-viewer-scroll-locked');
+            if (touchFirst) {
+                document.body.classList.remove('artwork-viewer-scroll-frozen');
+                document.body.style.removeProperty('--artwork-scroll-top');
+                document.body.style.removeProperty('--artwork-scroll-left');
+                window.scrollTo({ left: pageScroll.x, top: pageScroll.y, behavior: 'instant' });
+            }
             source.focus({ preventScroll: true });
         }, { once: true });
         dialog.showModal();
+        // Like the code-sample dialog, avoid root-overflow changes on touch
+        // browsers where they can destabilize the sticky header/viewport.
+        if (touchFirst) {
+            document.body.style.setProperty('--artwork-scroll-top', `${-pageScroll.y}px`);
+            document.body.style.setProperty('--artwork-scroll-left', `${-pageScroll.x}px`);
+            document.body.classList.add('artwork-viewer-scroll-frozen');
+        } else {
+            document.documentElement.classList.add('artwork-viewer-scroll-locked');
+        }
         observer.observe(viewport);
         image.src = source.currentSrc || source.src;
         if (image.complete) recalculateFit();

@@ -23,20 +23,28 @@
     cursor: pointer;
 }
 
-/* Prevent page scrolling behind the full-screen desktop dialog. */
-html:has(.artwork-viewer[open]) {
+/* Keep the page behind the dialog at its original scroll position. */
+html.artwork-viewer-scroll-locked {
     overflow: hidden;
 }
 
+body.artwork-viewer-scroll-frozen {
+    position: fixed;
+    top: var(--artwork-scroll-top);
+    left: var(--artwork-scroll-left);
+    width: 100%;
+}
+
 /* The detailed artwork viewer is separate from the simple image overlay
-   used by business cards and touch devices. The native dialog owns focus
-   and Escape dismissal; the viewport owns the enlarged image's scrolling. */
+   used by business cards. The native dialog owns focus and Escape dismissal;
+   the viewport owns the enlarged image's scrolling on all input devices. */
 .artwork-viewer {
     position: fixed;
     inset: 0;
     box-sizing: border-box;
     width: 100%;
     height: 100%;
+    height: 100dvh;
     max-width: none;
     max-height: none;
     margin: 0;
@@ -143,4 +151,30 @@ html:has(.artwork-viewer[open]) {
 
 .artwork-viewer-stage img.is-dragging {
     cursor: grabbing;
+}
+
+/* Keep every viewer control reachable on narrow touch screens, without
+   shrinking its hit area. The viewport uses native two-axis touch scrolling. */
+@media (max-width: 540px), (hover: none) and (pointer: coarse) {
+    .artwork-viewer-toolbar {
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px 8px;
+        padding-top: max(4px, env(safe-area-inset-top));
+    }
+
+    .artwork-viewer-title {
+        flex-basis: 100%;
+        margin: 0;
+        padding: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .artwork-viewer-scale {
+        min-width: 48px;
+    }
+
+    .artwork-viewer-stage {
+        padding: 12px;
+    }
 }
