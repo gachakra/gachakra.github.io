@@ -55,8 +55,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     /**
-     * An artwork viewer with fit-relative zoom, click-to-zoom at the
-     * selected point, and drag/scroll panning. The full-resolution variant
+     * A minimal image lightbox with fit-relative magnification, Shift-click
+     * to shrink and drag/scroll panning. The full-resolution variant
      * replaces the preview only after decoding, without resetting zoom.
      */
     function openArtworkViewer(source) {
@@ -64,16 +64,10 @@ document.addEventListener('DOMContentLoaded', function() {
         const label = (en, jp) => ja ? jp : en;
         const dialog = document.createElement('dialog');
         dialog.className = 'artwork-viewer';
-        dialog.setAttribute('aria-labelledby', 'artwork-viewer-title');
+        dialog.setAttribute('aria-label', source.alt);
 
         const toolbar = document.createElement('div');
         toolbar.className = 'artwork-viewer-toolbar';
-        const title = document.createElement('h2');
-        title.className = 'artwork-viewer-title';
-        title.id = 'artwork-viewer-title';
-        title.textContent = source.alt;
-        toolbar.appendChild(title);
-
         function iconButton(name, path) {
             const button = document.createElement('button');
             button.type = 'button';
@@ -94,12 +88,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const plus = iconButton(label('Zoom in', '拡大'), lens + '<path d="M7 10h6m-3-3v6"/>');
         const fit = iconButton(label('Fit entire image', '全体表示'), '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><rect x="8" y="8" width="8" height="8"/>');
         const close = iconButton(label('Close', '閉じる'), '<path d="m6 6 12 12M18 6 6 18"/>');
-        close.autofocus = true;
 
         const viewport = document.createElement('div');
         viewport.className = 'artwork-viewer-viewport';
         viewport.tabIndex = 0;
-        viewport.setAttribute('aria-label', label('Artwork, scroll to pan', 'イラスト、スクロールで移動'));
+        viewport.autofocus = true;
+        viewport.setAttribute('aria-label', label('Artwork. Click to zoom in, Shift-click to zoom out, drag or scroll to pan, Escape to close.', 'イラスト。クリックで拡大、Shift＋クリックで縮小、ドラッグまたはスクロールで移動、Escで閉じる。'));
         const stage = document.createElement('div');
         stage.className = 'artwork-viewer-stage';
         const image = new Image();
@@ -107,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function() {
         image.draggable = false;
         stage.appendChild(image);
         viewport.appendChild(stage);
-        dialog.append(toolbar, viewport);
+        dialog.append(viewport, toolbar);
         document.body.appendChild(dialog);
 
         const touchFirst = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -180,10 +174,13 @@ document.addEventListener('DOMContentLoaded', function() {
         image.addEventListener('load', recalculateFit);
         image.addEventListener('click', event => {
             if (dragged) return;
-            applyZoom(zoom * step, { x: event.clientX, y: event.clientY });
+            applyZoom(event.shiftKey ? zoom / step : zoom * step, {
+                x: event.clientX,
+                y: event.clientY
+            });
         });
         stage.addEventListener('click', event => {
-            if (event.target === stage && !dragged && zoom === 1) dialog.close();
+            if (event.target === stage && !dragged) dialog.close();
         });
 
         // Reset gesture bookkeeping before a new click, including clicks in
@@ -224,7 +221,23 @@ document.addEventListener('DOMContentLoaded', function() {
         image.addEventListener('pointercancel', finishDrag);
         image.addEventListener('lostpointercapture', finishDrag);
 
+        function setZoomOutCursor(shift) {
+            dialog.classList.toggle('is-zooming-out', shift);
+        }
+
+        function resetZoomOutCursor() {
+            setZoomOutCursor(false);
+        }
+
+        // Update the cursor even when Shift changes while the mouse is
+        // stationary. A pointer event's modifier state decides the action.
+        dialog.addEventListener('pointermove', event => setZoomOutCursor(event.shiftKey));
+        window.addEventListener('blur', resetZoomOutCursor);
+        dialog.addEventListener('keyup', event => setZoomOutCursor(event.shiftKey));
+
         dialog.addEventListener('keydown', event => {
+            setZoomOutCursor(event.shiftKey);
+            if (event.ctrlKey || event.metaKey || event.altKey) return;
             if (event.key === '+' || event.key === '=') {
                 event.preventDefault();
                 applyZoom(zoom * step);
@@ -240,6 +253,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const observer = new ResizeObserver(recalculateFit);
         dialog.addEventListener('close', () => {
             observer.disconnect();
+            window.removeEventListener('blur', resetZoomOutCursor);
             dialog.remove();
             document.documentElement.classList.remove('artwork-viewer-scroll-locked');
             if (touchFirst) {
@@ -251,6 +265,7 @@ document.addEventListener('DOMContentLoaded', function() {
             source.focus({ preventScroll: true });
         }, { once: true });
         dialog.showModal();
+        viewport.focus({ preventScroll: true });
         // Like the code-sample dialog, avoid root-overflow changes on touch
         // browsers where they can destabilize the sticky header/viewport.
         if (touchFirst) {

@@ -50,33 +50,40 @@ body.artwork-viewer-scroll-frozen {
     margin: 0;
     padding: 0;
     border: 0;
-    background: #202124;
+    background: transparent;
     color: #f1f3f5;
     overflow: hidden;
 }
 
 .artwork-viewer[open] {
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
 }
 
 .artwork-viewer::backdrop {
-    background: #202124;
+    background: rgba(0, 0, 0, 0.8);
 }
 
+/* The desktop lightbox has no permanent chrome. Keyboard users can still
+   reach its controls; touch users need visible controls without Shift. */
 .artwork-viewer-toolbar {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    border-bottom: 1px solid #55585c;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
 }
 
-.artwork-viewer-title {
-    margin: 0 auto 0 0;
-    font-size: 14px;
-    font-weight: normal;
+.artwork-viewer-toolbar:focus-within {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .artwork-viewer-toolbar button {
@@ -149,27 +156,32 @@ body.artwork-viewer-scroll-frozen {
     cursor: grab;
 }
 
-.artwork-viewer-stage img.is-dragging {
+.artwork-viewer.is-zooming-out .artwork-viewer-stage img {
+    cursor: zoom-out;
+}
+
+.artwork-viewer .artwork-viewer-stage img.is-dragging {
     cursor: grabbing;
 }
 
-/* Keep every viewer control reachable on narrow touch screens, without
-   shrinking its hit area. The viewport uses native two-axis touch scrolling. */
-@media (max-width: 540px), (hover: none) and (pointer: coarse) {
+/* Touch input has no Shift modifier; use a compact row of magnifiers
+   below the lightbox image. Keep native two-axis touch scrolling. */
+@media (hover: none), (pointer: coarse) {
+    .artwork-viewer[open] {
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
     .artwork-viewer-toolbar {
-        flex-wrap: wrap;
-        gap: 4px;
-        padding: 4px 8px;
-        padding-top: max(4px, env(safe-area-inset-top));
+        position: static;
+        justify-self: center;
+        gap: 2px;
+        margin-bottom: max(4px, env(safe-area-inset-bottom));
+        opacity: 1;
+        pointer-events: auto;
     }
+}
 
-    .artwork-viewer-title {
-        flex-basis: 100%;
-        margin: 0;
-        padding: 4px;
-        overflow-wrap: anywhere;
-    }
-
+@media (max-width: 540px), (hover: none) and (pointer: coarse) {
     .artwork-viewer-scale {
         min-width: 48px;
     }
