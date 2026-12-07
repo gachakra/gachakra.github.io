@@ -36,7 +36,7 @@
         color: var(--theme-contact-envelope);
         text-decoration: none;
         cursor: pointer;
-        --contact-mail-duration: 300ms;
+        --contact-mail-duration: 360ms;
         --contact-mail-address-delay: 60ms;
         --contact-mail-easing: cubic-bezier(0.16, 1, 0.3, 1);
         /* Stay at the viewport bottom until the footer row reaches the mark. */
@@ -135,12 +135,12 @@
    hover target, optical X offset and footer docking coordinates stay fixed. */
 @keyframes contact-plane-drift {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
+    50% { transform: translateY(-7px); }
 }
 
 @media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane > svg {
-        animation: contact-plane-drift 2.4s ease-in-out var(--contact-mail-duration) infinite;
+        animation: contact-plane-drift 3.8s ease-in-out var(--contact-mail-duration) infinite;
     }
 }
 
@@ -209,7 +209,7 @@
 
 @media (max-width: 768px), (hover: none), (pointer: coarse) {
     .contact-mail-mobile--plane.is-in-view > svg {
-        animation: contact-plane-drift 2.4s ease-in-out infinite;
+        animation: contact-plane-drift 3.8s ease-in-out infinite;
     }
 }
 
