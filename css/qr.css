@@ -3,7 +3,7 @@
 :root,
 :root[data-theme="gofun"] {
     --qr-primary: #39352d;
-    --qr-accent: #a13d31;
+    --qr-accent: #b85f54;
 }
 
 :root[data-theme="sakura"] {
@@ -29,7 +29,7 @@
 .qr-code-link {
     display: grid;
     justify-items: center;
-    width: min(333px, 100%);
+    width: min(280px, 100%);
     row-gap: 16px;
     text-decoration: none;
 }
@@ -51,11 +51,10 @@
 }
 
 .qr-signature {
-    font-family: 'IBM Plex Sans JP', sans-serif;
+    display: block;
+    width: 36px;
+    height: auto;
     color: var(--qr-accent);
-    font-size: 36px;
-    font-weight: 700;
-    line-height: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
