@@ -479,3 +479,58 @@ body.sample-dialog-scroll-frozen {
         min-height: 44px;
     }
 }
+
+/* Preserve the heading hierarchy without changing the mobile composition. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .project-description h4 {
+        font-size: 17px;
+    }
+}
+
+/* Make room on the right without recentering the section or narrowing the
+   code gallery. The original 12:13 split still determines the gallery's
+   width; the entire reduction comes from the description column. */
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+    .software-projects.inner-container {
+        --project-description-reduction: 80px;
+        max-width: calc(1160px - var(--project-description-reduction));
+        padding-right: calc(20px + var(--project-description-reduction));
+    }
+
+    .software-project {
+        grid-template-columns: minmax(0, 1fr)
+            minmax(0, calc((100% + var(--project-description-reduction) - 28px) * 0.52));
+    }
+}
+
+/* Use a full-width rule for category boundaries and a description-width
+   rule for the next project within a category. The different lengths
+   express different levels of the editorial hierarchy. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .project-category + .project-category {
+        margin-top: 84px;
+    }
+
+    .project-category-title {
+        padding-bottom: 6px;
+        /* Keep the first project's start position while lifting only the rule. */
+        margin-bottom: 36px;
+        border-bottom: 1px solid var(--theme-border);
+    }
+
+    .software-project + .software-project {
+        border-top: 0;
+    }
+
+    .software-project + .software-project .project-description {
+        position: relative;
+    }
+
+    .software-project + .software-project .project-description::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        top: -10px;
+        border-top: 1px solid var(--theme-border);
+    }
+}

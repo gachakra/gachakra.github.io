@@ -28,6 +28,9 @@
    evenly spaced group of four characters and a small optical right inset. */
 .site-title-name {
     display: inline-block;
+    font-family: "helvetica-neue-world", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-style: normal;
 }
 
 .site-title-reading {
@@ -39,7 +42,7 @@
     font-weight: 400;
     line-height: 1.2;
     position: relative;
-    top: 0.7em;
+    top: 2.6em;
 }
 
 /* Optically align the Japanese title and tighten the gap to the Latin wordmark. */
@@ -74,6 +77,10 @@ html {
     .site-header h1 {
         font-size: 26px;
         line-height: 1.2;
+    }
+
+    .site-title-reading {
+        top: 1.4em;
     }
 }
 
@@ -111,13 +118,6 @@ html {
         margin-left: auto;
         margin-right: max(0px, calc((100% - 640px) / 2 - var(--profile-offset)));
     }
-
-    /* Align only the heading with the left profile column; keep the
-       full-width illustration gallery centered on the original axis. */
-    .some-doodle-works > .description {
-        position: relative;
-        left: calc(-1 * var(--profile-offset));
-    }
 }
 
 @media (max-width: 768px) {
@@ -131,5 +131,64 @@ html {
 
     .container > .some-doodle-works {
         margin-top: 48px;
+    }
+}
+
+/* Stagger the two left-hand columns independently, keeping their measure.
+   Technical Stack retains its original offset. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .about-me {
+        --profile-offset: 150px;
+    }
+
+    .professional-experience {
+        --profile-offset: 120px;
+    }
+}
+
+/* Align the artwork heading with the actual 90vw gallery, rather than the
+   profile column. Keep the heading's existing touch layout. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .some-doodle-works > .description {
+        position: relative;
+        width: 90vw;
+        left: calc(50% - 45vw);
+    }
+}
+
+/* Preserve the earlier profile-relative artwork heading on wide touch
+   devices, where this desktop editorial adjustment does not apply. */
+@media (min-width: 900px) and (hover: none), (min-width: 900px) and (pointer: coarse) {
+    .some-doodle-works > .description {
+        position: relative;
+        left: calc(-1 * var(--profile-offset));
+    }
+}
+
+/* Close the page with a centered colophon on desktop and a right-aligned
+   one on narrow/touch layouts. Preserve its readable measure and copy. */
+.about-website {
+    margin-top: 48px;
+    text-align: right;
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .container {
+        /* The footer remains slightly narrower than the artwork gallery.
+           Both use viewport-relative axes rather than the content width. */
+        --editorial-half-width: 44vw;
+        --editorial-end-extension: 6px;
+    }
+
+    .site-header > .site-preferences {
+        position: relative;
+        /* Optically inset the visible Sumi swatch 2px from the
+           right edge of the 90vw artwork gallery. */
+        left: calc(45vw + 2px - 50%);
+    }
+
+    .about-website {
+        margin-top: 64px;
+        text-align: center;
     }
 }

@@ -3,7 +3,7 @@
 /* Styles for SNS Icon Section */
 .sns-icons {
     text-align: center;
-    margin: 100px 0 40px;
+    margin: 52px 0 40px;
 }
 
 .icon-list {
@@ -45,5 +45,212 @@
         width: 40px;
         max-width: 100%;
         height: auto;
+    }
+}
+
+/* A marginal navigation, not another preferences group. Anchoring it to
+   the sticky header keeps its top edge below the actual header height.
+   Follow the business-card two-column breakpoint (769px). On narrower
+   desktops, use the available side margin for the link targets without
+   covering the artwork or the project sample gallery. */
+.social-rail {
+    display: none;
+}
+
+@media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) {
+    .social-rail {
+        display: flex;
+        position: absolute;
+        top: calc(100% - 12px);
+        right: calc((100% - 100vw) / 2 + 12px);
+        flex-direction: column;
+        align-items: center;
+        width: min(44px, calc(5vw - 12px));
+        color: var(--theme-page-text);
+    }
+
+    .social-rail::before {
+        content: "";
+        width: 1px;
+        /* Extend upward without moving the label and link centers. */
+        height: 64px;
+        margin-bottom: 12px;
+        background: currentColor;
+    }
+
+    .social-rail-title {
+        writing-mode: vertical-rl;
+        text-orientation: sideways;
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.2em;
+        margin-bottom: 12px;
+    }
+
+    .social-rail a {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 44px;
+        color: inherit;
+    }
+
+    .social-rail a:hover {
+        color: var(--theme-accent);
+    }
+
+    .social-rail a:focus-visible {
+        outline-offset: -2px;
+    }
+
+    .social-rail-icon {
+        display: block;
+        width: 22px;
+        height: 22px;
+    }
+
+    .social-rail-icon:not(.social-rail-icon--instagram) {
+        background: currentColor;
+        -webkit-mask: var(--social-icon-image) center / contain no-repeat;
+        mask: var(--social-icon-image) center / contain no-repeat;
+    }
+
+    .social-rail-icon--github {
+        --social-icon-image: url('../image/github-mark.png');
+    }
+
+    .social-rail-icon--facebook {
+        --social-icon-image: url('../image/Facebook_Logo_Secondary.png');
+    }
+
+    .social-rail-icon--x {
+        --social-icon-image: url('../image/x-logo.svg');
+    }
+
+    .social-rail-icon--instagram {
+        background: url('../image/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
+        filter: var(--theme-social-instagram-filter, none);
+    }
+}
+
+/* Before the description column narrows at 1100px, the project gallery
+   ends 40px from the content viewport edge. Keep the rail in that gutter.
+   The visible marks remain 22px; targets are still 44px tall and at least
+   26.45px wide at the 769px breakpoint. */
+@media (min-width: 769px) and (width < 1100px) and (min-height: 480px) and (hover: hover) and (pointer: fine) {
+    .social-rail {
+        width: min(28px, calc(5vw - 12px));
+    }
+}
+
+/* Preserve the established full-size rail on wide desktops. */
+@media (min-width: 1280px) and (min-height: 480px) and (hover: hover) and (pointer: fine) {
+    .social-rail {
+        right: calc((100% - 100vw) / 2 + 16px);
+        width: 44px;
+    }
+}
+
+/* The footer label belongs to the desktop horizontal composition only. */
+.footer-social-title {
+    display: none;
+}
+
+/* End the page with a horizontal counterpart to the marginal navigation.
+   The former footer rule runs into the right-aligned social links; the
+   copyright keeps its own line. Touch layouts keep their existing footer. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .sns-icons {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        /* Preserve the previous left edge and GitHub position. Expanding
+           each of the three inter-icon gaps by 2px extends X by 6px. */
+        position: relative;
+        width: calc(2 * var(--editorial-half-width) + var(--editorial-end-extension));
+        left: calc(50% - var(--editorial-half-width));
+        margin: 36px 0 0;
+    }
+
+    .sns-icons::before {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--theme-border);
+        transform: translateY(3px);
+    }
+
+    .footer-social-title {
+        display: block;
+        flex-shrink: 0;
+        color: var(--theme-page-text);
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.2em;
+        /* Optical alignment slightly below the icon centers. */
+        transform: translateY(3px);
+    }
+
+    .sns-icons .icon-list {
+        display: flex;
+        align-items: center;
+        /* Keep the established icon-center positions and hit areas while
+           reducing only the visible marks. */
+        gap: 14px;
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .sns-icons .footer-social-link {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        color: var(--theme-page-text);
+    }
+
+    .sns-icons .footer-social-link:hover {
+        color: var(--theme-accent);
+    }
+
+    .sns-icons .footer-social-link img {
+        width: 27px;
+        max-width: none;
+        height: auto;
+        margin: 0;
+    }
+
+    .footer-social-link:not(.footer-social-link--facebook) img {
+        display: none;
+    }
+
+    .footer-social-link:not(.footer-social-link--facebook)::before {
+        content: "";
+        width: 27px;
+        height: 27px;
+        background: currentColor;
+        -webkit-mask: var(--footer-icon-image) center / contain no-repeat;
+        mask: var(--footer-icon-image) center / contain no-repeat;
+    }
+
+    .footer-social-link--github {
+        --footer-icon-image: url('../image/github-mark.png');
+    }
+
+    .footer-social-link--instagram {
+        --footer-icon-image: url('../image/Instagram_Glyph_Gradient-160.png');
+    }
+
+    .footer-social-link--x {
+        --footer-icon-image: url('../image/x-logo.svg');
+    }
+
+    .site-footer {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 16px;
     }
 }
