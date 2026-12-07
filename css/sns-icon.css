@@ -139,6 +139,10 @@
         display: flex;
         align-items: center;
         gap: 16px;
+        /* Slightly narrower than the 90vw artwork gallery, on the same axis. */
+        position: relative;
+        width: 88vw;
+        left: calc(50% - 44vw);
         margin: 100px 0 0;
     }
 
@@ -152,7 +156,8 @@
     .sns-icons .icon-list {
         display: flex;
         align-items: center;
-        gap: 0;
+        gap: 4px;
+        flex-shrink: 0;
         margin: 0;
     }
 
