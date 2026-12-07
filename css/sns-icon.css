@@ -126,7 +126,7 @@
         width: calc(20px + var(--theme-facebook-plate-extension));
         height: calc(20px + var(--theme-facebook-plate-extension));
         border-radius: 3px;
-        background-color: var(--theme-facebook-plate);
+        background-color: var(--theme-accent-background);
         background-image: url('../image/Facebook_Logo_Secondary.png');
         background-position: center;
         background-size: 20px 20px;
@@ -336,7 +336,7 @@
         height: calc(28px + var(--theme-facebook-plate-extension));
         padding: calc(var(--theme-facebook-plate-extension) / 2);
         border-radius: 3px;
-        background-color: var(--theme-facebook-plate);
+        background-color: var(--theme-accent-background);
         object-fit: contain;
     }
 
