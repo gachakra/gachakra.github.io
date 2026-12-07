@@ -156,9 +156,10 @@
     .sns-icons .icon-list {
         display: flex;
         align-items: center;
-        /* Match the rail's nominal 22px space between visible marks:
-           44px target + 6px gap - 28px mark. */
-        gap: 6px;
+        /* Match the rail's mark-to-space ratio (22px : 22px).
+           The 28px footer marks therefore need 28px visible gaps.
+           Keep the final X at the existing right edge. */
+        gap: 12px;
         flex-shrink: 0;
         margin: 0;
     }

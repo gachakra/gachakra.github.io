@@ -28,6 +28,7 @@
    evenly spaced group of four characters and a small optical right inset. */
 .site-title-name {
     display: inline-block;
+    font-weight: 800;
 }
 
 .site-title-reading {

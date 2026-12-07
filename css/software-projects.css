@@ -502,3 +502,10 @@ body.sample-dialog-scroll-frozen {
             minmax(0, calc((100% + var(--project-description-reduction) - 28px) * 0.52));
     }
 }
+
+/* Give the two different categories a clearer editorial pause on desktop. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .project-category + .project-category {
+        margin-top: 64px;
+    }
+}
