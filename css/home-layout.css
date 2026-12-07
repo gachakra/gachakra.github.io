@@ -256,8 +256,14 @@ html {
     grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
     column-gap: .6em;
     align-items: baseline;
-    position: relative;
-    left: 1em;
+}
+
+/* Keep mobile centered; optically align the desktop center with ん. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .copyright {
+        position: relative;
+        left: calc(1em + 2px);
+    }
 }
 
 .copyright-year {
