@@ -264,6 +264,11 @@ html {
         position: relative;
         left: calc(1em + 2px);
     }
+
+    .copyright-year {
+        position: relative;
+        right: 4px;
+    }
 }
 
 .copyright-year {
