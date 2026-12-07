@@ -5,7 +5,7 @@
     const container = document.querySelector('.container');
     const header = container?.querySelector('.site-header');
     const name = header?.querySelector('.site-title-name');
-    const suffix = header?.querySelector('h1 > span:last-child');
+    const suffix = header?.querySelector('.site-title-link > span:last-child');
     const characters = suffix?.firstChild;
     const latin = name?.lastChild;
 
