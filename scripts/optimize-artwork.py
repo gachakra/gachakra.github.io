@@ -38,7 +38,7 @@ def encode_lossless(image, icc_profile):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--width", type=int, default=1500, help="Maximum preview width in pixels")
+    parser.add_argument("--width", type=int, default=1500, help="Maximum width of the resized candidate in pixels")
     args = parser.parse_args()
     if args.width <= 0:
         parser.error("--width must be positive")
@@ -47,8 +47,9 @@ def main():
     index = ROOT / "index.html"
     html = index.read_text(encoding="utf-8")
     outputs = {}
+    unused_previews = []
     totals = [0, 0, 0]
-    print(f'{"Image":<10} {"Original":>12} {"Full WebP":>12} {"Preview":>12}  Dimensions')
+    print(f'{"Image":<10} {"Original":>12} {"Full WebP":>12} {"List WebP":>12}  Dimensions')
     for name, alt in ARTWORK.items():
         original = ROOT / "image" / f"{name}.png"
         with Image.open(original) as source:
@@ -76,22 +77,37 @@ def main():
         full_path = f"image/{name}-full.webp"
         preview_path = f"image/{name}-preview.webp"
         outputs[ROOT / full_path] = full
-        outputs[ROOT / preview_path] = small
+        # Resampling can introduce colors that compress poorly. Prefer the
+        # original resolution whenever it is no larger than the resized variant.
+        if len(full) <= len(small):
+            preview = rgba
+            small = full
+            selected_path = full_path
+            full_attribute = ""
+            unused_previews.append(ROOT / preview_path)
+        else:
+            selected_path = preview_path
+            full_attribute = f'data-full-src="{full_path}" '
+            outputs[ROOT / preview_path] = small
         tag = (
-            f'<img class="mm-columns__img zoomable" src="{preview_path}" '
-            f'data-full-src="{full_path}" width="{preview.width}" height="{preview.height}" '
+            f'<img class="mm-columns__img zoomable" src="{selected_path}" '
+            f'{full_attribute}width="{preview.width}" height="{preview.height}" '
             f'decoding="async" alt="{alt}"/>'
         )
-        pattern = rf'<img class="mm-columns__img zoomable" src="image/{name}(?:\.png|-preview\.webp)"[^>]*>'
+        pattern = rf'<img class="mm-columns__img zoomable" src="image/{name}(?:\.png|-(?:preview|full)\.webp)"[^>]*>'
         html, count = re.subn(pattern, lambda _: tag, html)
         if count != 1:
             raise ValueError(f"{name}: expected one gallery image tag, found {count}")
         sizes = (original.stat().st_size, len(full), len(small))
         totals = [a + b for a, b in zip(totals, sizes)]
-        print(f"{name:<10} {sizes[0]:>12,} {sizes[1]:>12,} {sizes[2]:>12,}  {rgba.width}x{rgba.height} -> {preview.width}x{preview.height}")
+        print(f"{name:<10} {sizes[0]:>12,} {sizes[1]:>12,} {sizes[2]:>12,}  {rgba.width}x{rgba.height} -> {preview.width}x{preview.height}  ({selected_path})")
     for path, data in outputs.items():
         path.write_bytes(data)
     index.write_text(html, encoding="utf-8")
+    # Only remove obsolete generator-owned preview files after validation
+    # and writing the new HTML. Never remove the source PNGs.
+    for path in unused_previews:
+        path.unlink(missing_ok=True)
     print(f'{"Total":<10} {totals[0]:>12,} {totals[1]:>12,} {totals[2]:>12,}')
     print("Validated lossless RGBA pixels and ICC profiles; original PNGs untouched.")
     print("Inspect the generated images and page locally before committing them.")
