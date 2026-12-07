@@ -15,7 +15,7 @@
         place-items: center;
         width: var(--contact-mail-target-width, 44px);
         height: 44px;
-        color: var(--theme-page-text);
+        color: var(--theme-social-monochrome);
         text-decoration: none;
         /* Stationary in the viewport; recompute only on layout changes. */
     }
@@ -29,8 +29,8 @@
         grid-area: 1 / 1;
         display: grid;
         place-items: center;
-        width: min(32px, 100%);
-        height: 32px;
+        width: min(26px, 100%);
+        height: 26px;
         pointer-events: none;
         transition: opacity 150ms ease;
     }
@@ -40,18 +40,14 @@
         display: block;
         width: 100%;
         height: auto;
-        max-height: 32px;
+        max-height: 26px;
         object-fit: contain;
         margin: 0;
     }
 
-    .contact-mail-face { fill: var(--theme-contact-mail-face); }
-    .contact-mail-fold { fill: var(--theme-contact-mail-fold); }
-    .contact-mail-flap { fill: var(--theme-contact-mail-flap); }
-
     .contact-mail-mark--plane {
         /* Balance the square diagonal silhouette against the envelope. */
-        width: min(28px, 100%);
+        width: min(22px, 100%);
         opacity: 0;
     }
 
