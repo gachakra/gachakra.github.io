@@ -479,3 +479,26 @@ body.sample-dialog-scroll-frozen {
         min-height: 44px;
     }
 }
+
+/* Preserve the heading hierarchy without changing the mobile composition. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .project-description h4 {
+        font-size: 17px;
+    }
+}
+
+/* Make room on the right without recentering the section or narrowing the
+   code gallery. The original 12:13 split still determines the gallery's
+   width; the entire reduction comes from the description column. */
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+    .software-projects.inner-container {
+        --project-description-reduction: 80px;
+        max-width: calc(1160px - var(--project-description-reduction));
+        padding-right: calc(20px + var(--project-description-reduction));
+    }
+
+    .software-project {
+        grid-template-columns: minmax(0, 1fr)
+            minmax(0, calc((100% + var(--project-description-reduction) - 28px) * 0.52));
+    }
+}

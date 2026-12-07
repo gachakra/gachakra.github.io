@@ -133,3 +133,12 @@ html {
         margin-top: 48px;
     }
 }
+
+/* The About Me column alone moves farther left on pointer-driven desktops.
+   Professional Experience, Technical Stack and the artwork heading retain
+   their existing alignment and readable measure. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .about-me {
+        --profile-offset: 150px;
+    }
+}
