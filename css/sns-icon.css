@@ -187,10 +187,11 @@
         display: flex;
         align-items: center;
         gap: 16px;
-        /* Preserve the previous left edge and GitHub position. Expanding
-           each of the three inter-icon gaps by 2px extends X by 6px. */
+        /* Preserve the editorial left edge. Extend the rule and move
+           EXTERNAL and the four marks together to match the contact pitch
+           when the desktop contact is available. */
         position: relative;
-        width: calc(2 * var(--editorial-half-width) + var(--editorial-end-extension));
+        width: calc(2 * var(--editorial-half-width) + var(--editorial-end-extension) + var(--contact-footer-extension, 0px));
         left: calc(50% - var(--editorial-half-width));
         margin: 36px 0 0;
     }
@@ -430,5 +431,25 @@
         border-top: 0;
         padding-top: 0;
         margin-top: 28px;
+    }
+}
+
+/* Lift only the visible mark, never the hit target. Keep brand colors,
+   the rail axis and footer measurements intact. Touch remains static. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .social-rail a > .social-rail-icon,
+    .card-social .icon-list a > img,
+    .sns-icons .icon-list a > img,
+    .card-social .icon-list a::before,
+    .sns-icons .icon-list a::before {
+        transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .social-rail a:is(:hover, :focus-visible) > .social-rail-icon,
+    .card-social .icon-list a:is(:hover, :focus-visible) > img,
+    .sns-icons .icon-list a:is(:hover, :focus-visible) > img,
+    .card-social .icon-list a:is(:hover, :focus-visible)::before,
+    .sns-icons .icon-list a:is(:hover, :focus-visible)::before {
+        transform: translateY(-2px);
     }
 }

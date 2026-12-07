@@ -6,3 +6,20 @@ You can see the website pages below
 
 https://notonza.dev/<br>
 https://notonza.dev/business-card.html
+
+## Shared page shell
+
+The home page (`index.html`) is the canonical source for the shared header,
+preferences, desktop contact link, mobile ELSEWHERE navigation, EXTERNAL footer
+and their asset references. The QR page (`qr.html`) retains its own content and
+uses the same CSS and JavaScript. Its marked shell regions are synchronized as
+static HTML; no runtime fetch or build step is required to serve either page.
+
+After changing shared markup or asset versions on the home page:
+
+```sh
+python3 scripts/sync-qr-shell.py
+python3 scripts/sync-qr-shell.py --check
+```
+
+Commit the updated QR page with the home-page change.

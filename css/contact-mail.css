@@ -1,0 +1,233 @@
+/* Independent contact action: share the editorial rail's axis without
+   changing the layout or order of the existing social links. */
+.contact-mail,
+.contact-mail-mobile {
+    display: none;
+}
+
+/* The two mobile links and the desktop link use the same theme palette. */
+.contact-mail-envelope-bottom {
+    fill: var(--theme-contact-envelope-bottom);
+}
+
+.contact-mail-plane-left {
+    fill: var(--theme-contact-plane-left);
+}
+
+.contact-mail-plane-right {
+    fill: var(--theme-contact-plane-right);
+}
+
+.contact-mail-plane-fold {
+    fill: var(--theme-contact-plane-fold);
+}
+
+@media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) {
+    .contact-mail.is-positioned {
+        position: fixed;
+        left: var(--contact-mail-x);
+        top: var(--contact-mail-y);
+        transform: translate(-50%, -50%);
+        z-index: 9;
+        display: grid;
+        place-items: center;
+        width: var(--contact-mail-target-width, 44px);
+        height: 44px;
+        color: var(--theme-contact-envelope);
+        text-decoration: none;
+        cursor: pointer;
+        --contact-mail-duration: 360ms;
+        --contact-mail-address-delay: 60ms;
+        --contact-mail-easing: cubic-bezier(0.16, 1, 0.3, 1);
+        /* Stay at the viewport bottom until the footer row reaches the mark. */
+    }
+
+    .contact-mail:focus-visible {
+        outline: 2px solid var(--theme-accent);
+        outline-offset: -2px;
+    }
+
+    /* Match ELSEWHERE's rotated horizontal lettering. The 12px bottom
+       padding bridges the gap to the icon, keeping the same link hovered
+       as the pointer travels upward. Enable this hit area only on reveal. */
+    .contact-mail-address {
+        position: absolute;
+        bottom: 100%;
+        left: calc(50% + 0.5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        padding-bottom: 12px;
+        writing-mode: vertical-rl;
+        text-orientation: sideways;
+        white-space: nowrap;
+        font-size: 11.5px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.2em;
+        text-transform: none;
+        color: var(--theme-page-text);
+        pointer-events: none;
+        visibility: hidden;
+        opacity: 0;
+        transform: translate(-50%, 6px);
+        transition: opacity var(--contact-mail-duration) var(--contact-mail-easing),
+                    transform var(--contact-mail-duration) var(--contact-mail-easing);
+    }
+
+    .contact-mail.has-address-space .contact-mail-address {
+        visibility: visible;
+    }
+
+    .contact-mail.has-address-space.is-address-active .contact-mail-address {
+        pointer-events: auto;
+        opacity: 1;
+        transform: translate(-50%, 0);
+        transition-delay: var(--contact-mail-address-delay);
+    }
+
+    .contact-mail-mark {
+        grid-area: 1 / 1;
+        display: grid;
+        place-items: center;
+        width: min(25px, 100%);
+        height: 25px;
+        transform: translateX(0.5px);
+        pointer-events: none;
+        transition: opacity var(--contact-mail-duration) var(--contact-mail-easing),
+                    transform var(--contact-mail-duration) var(--contact-mail-easing);
+    }
+
+    .contact-mail-mark > svg {
+        grid-area: 1 / 1;
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 25px;
+        object-fit: contain;
+        margin: 0;
+    }
+
+    .contact-mail-mark--plane {
+        width: min(32.5px, 100%);
+        height: 32.5px;
+        transform: translate(0.5px, 0);
+        opacity: 0;
+    }
+
+    .contact-mail-mark--plane > svg {
+        max-height: 32.5px;
+    }
+
+    .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--envelope {
+        opacity: 0;
+    }
+
+    .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane {
+        transform: translate(0.5px, -3px);
+        opacity: 1;
+    }
+}
+
+/* Animate the inner SVG separately from the entrance transform, so the
+   hover target, optical X offset and footer docking coordinates stay fixed. */
+/* Keep the 1.9s ascent and stretch only the descent to 3.1s. */
+@keyframes contact-plane-drift {
+    0%, 100% { transform: translateY(0); }
+    38% { transform: translateY(-7px); }
+}
+
+@media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane > svg {
+        animation: contact-plane-drift 5s ease-in-out var(--contact-mail-duration) infinite;
+    }
+}
+
+/* On mobile/touch layouts the contact actions occupy their own rows.
+   Preserve the social icon centers and let the following content move down
+   in normal flow, rather than overlaying the profile or footer. */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .contact-mail-mobile {
+        display: grid;
+        place-items: center;
+        box-sizing: border-box;
+        flex: 0 0 auto;
+        width: 52px;
+        height: 52px;
+        margin-inline: auto;
+        color: var(--theme-contact-envelope);
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .contact-mail-mobile:focus-visible {
+        outline: 2px solid var(--theme-accent);
+        outline-offset: -2px;
+    }
+
+    .contact-mail-mobile > svg {
+        display: block;
+        width: 30px;
+        height: auto;
+        margin: 0;
+        pointer-events: none;
+    }
+
+    .contact-mail-mobile--envelope {
+        margin-top: 8px;
+    }
+
+    .contact-mail-mobile--envelope > svg {
+        grid-area: 1 / 1;
+        transition: opacity 260ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .contact-mail-mobile-envelope-open {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+
+    .contact-mail-mobile--envelope.is-envelope-open > .contact-mail-mobile-envelope-closed {
+        opacity: 0;
+        transform: translateY(-1px);
+    }
+
+    .contact-mail-mobile--envelope.is-envelope-open > .contact-mail-mobile-envelope-open {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .contact-mail-mobile--plane {
+        margin-bottom: 8px;
+    }
+
+    .contact-mail-mobile--plane > svg {
+        width: 38px;
+    }
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .contact-mail-mobile--plane.is-in-view > svg {
+        animation: contact-plane-drift 5s ease-in-out infinite;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-mail-mobile > svg {
+        animation: none !important;
+        transition: none;
+        transform: none !important;
+    }
+
+    .contact-mail-address,
+    .contact-mail-mark {
+        transition: none;
+    }
+
+    .contact-mail-mark--plane,
+    .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane {
+        transform: translateX(0.5px);
+    }
+}
