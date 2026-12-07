@@ -10,6 +10,7 @@
     const halfTarget = 22;
     const bottomInset = 12;
     const footerOpticalOffset = 2;
+    const footerHorizontalInset = 1;
     let frame = 0;
     let footerExtension = 0;
 
@@ -57,7 +58,7 @@
         // icon sizes, internal gaps, or the rule's left edge. Subtract the
         // already-applied extension from the measurement to avoid drift.
         const baseXCenter = footerXCenter - footerExtension;
-        const desiredXCenter = railCenter - footerPitch;
+        const desiredXCenter = railCenter - footerPitch - footerHorizontalInset;
         setFooterExtension(Math.round((desiredXCenter - baseXCenter) * 10) / 10);
 
         contact.style.setProperty('--contact-mail-x', `${railCenter}px`);

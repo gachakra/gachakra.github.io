@@ -52,9 +52,13 @@
         margin: 0;
     }
 
+    .contact-mail-mark--envelope {
+        transform: translateY(-1px);
+    }
+
     .contact-mail-mark--plane {
         /* Balance the square diagonal silhouette against the envelope. */
-        width: min(22px, 100%);
+        width: min(23px, 100%);
         opacity: 0;
     }
 
