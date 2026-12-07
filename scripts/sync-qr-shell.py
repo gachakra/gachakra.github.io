@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Keep the QR page's static shared shell in sync with index.html.
+"""Keep the QR and privacy pages' static shared shell in sync with index.html.
 
 No runtime includes, framework, or build step is required to serve the site.
 Update the canonical markup and asset references in index.html, then run this
-script and commit qr.html with the changes. --check reports stale shared regions.
-The QR-specific content, title, and navigation back to the home page are preserved.
+script and commit the updated pages. --check reports stale shared regions.
+Page-specific content, titles, and navigation back to the home page are preserved.
 """
 
 import argparse
@@ -50,7 +50,7 @@ def asset_lines(source: str, paths: tuple[str, ...]) -> str:
     return "\n".join(line for _, line in selected)
 
 
-def sync_qr(index: str, qr: str) -> str:
+def sync_page(index: str, page: str) -> str:
     head, body = index.split("</head>", 1)
     regions = {
         "head": asset_lines(head, HEAD_ASSETS),
@@ -73,33 +73,36 @@ def sync_qr(index: str, qr: str) -> str:
         start = f"<!-- shared:{name}:start -->"
         end = f"<!-- shared:{name}:end -->"
         pattern = rf"^([ \t]*{re.escape(start)}\n).*?^([ \t]*{re.escape(end)})"
-        qr, count = re.subn(
+        page, count = re.subn(
             pattern,
             lambda match: match[1] + content + "\n" + match[2],
-            qr,
+            page,
             flags=re.MULTILINE | re.DOTALL,
         )
         if count != 1:
-            raise ValueError(f"Expected exactly one QR region: {name}")
-    return qr
+            raise ValueError(f"Expected exactly one shared page region: {name}")
+    return page
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Fail if QR is stale")
+    parser.add_argument("--check", action="store_true", help="Fail if a shared page is stale")
     args = parser.parse_args()
-    path = ROOT / "qr.html"
-    original = path.read_text(encoding="utf-8")
-    updated = sync_qr((ROOT / "index.html").read_text(encoding="utf-8"), original)
-    if updated == original:
-        print("QR shared shell is in sync.")
-        return 0
-    if args.check:
-        print("QR shared shell is stale. Run scripts/sync-qr-shell.py.")
-        return 1
-    path.write_text(updated, encoding="utf-8")
-    print("Updated QR shared shell.")
-    return 0
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    stale = False
+    for name in ("qr.html", "privacy.html"):
+        path = ROOT / name
+        original = path.read_text(encoding="utf-8")
+        updated = sync_page(index, original)
+        if updated == original:
+            print(f"{name}: shared shell is in sync.")
+        elif args.check:
+            print(f"{name}: shared shell is stale. Run scripts/sync-qr-shell.py.")
+            stale = True
+        else:
+            path.write_text(updated, encoding="utf-8")
+            print(f"{name}: updated shared shell.")
+    return int(stale)
 
 
 if __name__ == "__main__":

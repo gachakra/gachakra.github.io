@@ -243,6 +243,20 @@ html {
     }
 }
 
+/* The privacy link belongs to the same editorial link vocabulary as QR code,
+   not to the smaller, bold copyright type. */
+.about-website-links,
+.site-footer .footer-policy-link {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: calc(1.6em - 2px);
+}
+
+.footer-policy-link {
+    margin: 0 0 8px;
+}
+
 /* The copyright is part of the masthead's typographic vocabulary.
    Its characters are included in the Google Fonts text subset. */
 .site-footer {
@@ -266,9 +280,11 @@ html {
 
 /* Keep mobile centered; optically align the desktop center with ん. */
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
-    .copyright {
+    .copyright,
+    .footer-policy-link {
         position: relative;
-        left: calc(1em + 2px);
+        /* Both rows share the original 12px copyright's optical offset. */
+        left: 14px;
     }
 
     .copyright-year {
