@@ -27,6 +27,7 @@
 /* Align the reading to the right edge of Notonza, with a compact,
    evenly spaced group of four characters and a small optical right inset. */
 .site-title-name {
+    font-family: Helvetica, Arial, sans-serif;
     display: inline-block;
 }
 
@@ -134,11 +135,14 @@ html {
     }
 }
 
-/* The About Me column alone moves farther left on pointer-driven desktops.
-   Professional Experience, Technical Stack and the artwork heading retain
-   their existing alignment and readable measure. */
+/* Stagger the two left-hand columns independently, keeping their measure.
+   Technical Stack and the artwork heading retain their original offset. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
     .about-me {
         --profile-offset: 150px;
+    }
+
+    .professional-experience {
+        --profile-offset: 120px;
     }
 }

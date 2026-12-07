@@ -130,3 +130,80 @@
         filter: var(--theme-social-instagram-filter, none);
     }
 }
+
+/* End the page with a horizontal counterpart to the marginal navigation.
+   The former footer rule runs into the right-aligned social links; the
+   copyright keeps its own line. Touch layouts keep their existing footer. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .sns-icons {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 100px 0 0;
+    }
+
+    .sns-icons::before {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--theme-border);
+    }
+
+    .sns-icons .icon-list {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin: 0;
+    }
+
+    .sns-icons .footer-social-link {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        color: var(--theme-page-text);
+    }
+
+    .sns-icons .footer-social-link:hover {
+        color: var(--theme-accent);
+    }
+
+    .sns-icons .footer-social-link img {
+        width: 28px;
+        max-width: none;
+        height: auto;
+        margin: 0;
+    }
+
+    .footer-social-link:not(.footer-social-link--facebook) img {
+        display: none;
+    }
+
+    .footer-social-link:not(.footer-social-link--facebook)::before {
+        content: "";
+        width: 28px;
+        height: 28px;
+        background: currentColor;
+        -webkit-mask: var(--footer-icon-image) center / contain no-repeat;
+        mask: var(--footer-icon-image) center / contain no-repeat;
+    }
+
+    .footer-social-link--github {
+        --footer-icon-image: url('../image/github-mark.png');
+    }
+
+    .footer-social-link--instagram {
+        --footer-icon-image: url('../image/Instagram_Glyph_Gradient-160.png');
+    }
+
+    .footer-social-link--x {
+        --footer-icon-image: url('../image/x-logo.svg');
+    }
+
+    .site-footer {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 16px;
+    }
+}
