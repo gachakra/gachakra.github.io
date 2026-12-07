@@ -157,6 +157,7 @@
         flex: 1;
         height: 1px;
         background: var(--theme-border);
+        transform: translateY(2px);
     }
 
     .footer-social-title {
@@ -167,13 +168,15 @@
         font-weight: 400;
         line-height: 1;
         letter-spacing: 0.2em;
+        /* Optical alignment slightly below the icon centers. */
+        transform: translateY(2px);
     }
 
     .sns-icons .icon-list {
         display: flex;
         align-items: center;
-        /* A slightly looser rhythm than the proportional 28px mark/gap
-           pairing. The leftmost mark is kept at its previous coordinate. */
+        /* Keep the established icon-center positions and hit areas while
+           reducing only the visible marks. */
         gap: 14px;
         flex-shrink: 0;
         margin: 0;
@@ -193,7 +196,7 @@
     }
 
     .sns-icons .footer-social-link img {
-        width: 28px;
+        width: 27px;
         max-width: none;
         height: auto;
         margin: 0;
@@ -205,8 +208,8 @@
 
     .footer-social-link:not(.footer-social-link--facebook)::before {
         content: "";
-        width: 28px;
-        height: 28px;
+        width: 27px;
+        height: 27px;
         background: currentColor;
         -webkit-mask: var(--footer-icon-image) center / contain no-repeat;
         mask: var(--footer-icon-image) center / contain no-repeat;

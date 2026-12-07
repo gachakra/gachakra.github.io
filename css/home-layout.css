@@ -42,7 +42,7 @@
     font-weight: 400;
     line-height: 1.2;
     position: relative;
-    top: 0.7em;
+    top: 2.6em;
 }
 
 /* Optically align the Japanese title and tighten the gap to the Latin wordmark. */
@@ -77,6 +77,10 @@ html {
     .site-header h1 {
         font-size: 26px;
         line-height: 1.2;
+    }
+
+    .site-title-reading {
+        top: 1.4em;
     }
 }
 
