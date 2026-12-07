@@ -60,3 +60,16 @@ header {
         min-width: 42px;
     }
 }
+
+/* Japanese prose is optically denser than the Latin body type at 16px.
+   Keep the original reading rhythm and do not resize headings, controls,
+   code samples, or the wordmark's reading. */
+.container section p[data-language="ja"],
+.container section [data-language="ja"] p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.container section ul[data-language="ja"] {
+    font-size: 15px;
+}

@@ -1,0 +1,116 @@
+/* Transparent, two-tone QR code. Keep the four-module quiet zone
+   clear; dark themes intentionally use light-on-dark (inverted) polarity. */
+:root,
+:root[data-theme="gofun"] {
+    --qr-primary: #39352d;
+    --qr-accent: #b85f54;
+}
+
+:root[data-theme="sakura"] {
+    --qr-primary: #523d3b;
+    --qr-accent: #97345f;
+}
+
+:root[data-theme="seiji-a"] {
+    --qr-primary: #1c413a;
+    --qr-accent: #174a67;
+}
+
+:root[data-theme="aitetsu"] {
+    --qr-primary: #e4e9eb;
+    --qr-accent: #b1f2ea;
+}
+
+:root[data-theme="sumi"] {
+    --qr-primary: #e5e3de;
+    --qr-accent: #b9ead1;
+}
+
+.qr-code-link {
+    display: grid;
+    justify-items: center;
+    width: min(280px, 100%);
+    row-gap: 16px;
+    text-decoration: none;
+    --qr-interaction: 0;
+}
+
+.qr-code-link > .qr-code-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: var(--qr-primary);
+    pointer-events: none;
+    transform: translateY(calc(-2px * var(--qr-interaction)));
+    opacity: calc(1 - .16 * var(--qr-interaction));
+    transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 230ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qr-code-img .qr-accent {
+    fill: var(--qr-accent);
+}
+
+.qr-code-img .qr-finder {
+    fill: none;
+    stroke: var(--qr-primary);
+}
+
+.qr-signature {
+    display: block;
+    width: 36px;
+    height: auto;
+    color: var(--qr-accent);
+    pointer-events: none;
+    transform: translateY(calc(-4px * var(--qr-interaction)));
+    transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* All offsets are in the QR's original SVG coordinate system.
+   The link box never moves; at rest every module has its original geometry. */
+.qr-code-img .qr-particle {
+    transform: translate(
+        calc(var(--qr-dx) * var(--qr-interaction)),
+        calc(var(--qr-dy) * var(--qr-interaction))
+    );
+    opacity: calc(1 - var(--qr-particle-fade) * var(--qr-interaction));
+    transition: transform calc(850ms - 200ms * var(--qr-interaction)) cubic-bezier(.2, .7, .2, 1),
+                opacity 650ms ease;
+}
+
+.qr-code-link.is-qr-pressed {
+    --qr-interaction: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .qr-page-content .qr-code-link[href]:is(:hover, :focus-visible) {
+        opacity: 1;
+    }
+
+    .qr-code-link:not(.is-touch-input):is(:hover, :focus-visible) {
+        --qr-interaction: 1;
+    }
+}
+
+/* Touch is decorative: suppress callouts on the artwork, while retaining
+   scrolling and pinch zoom. The separate home text link stays native. */
+@media (any-pointer: coarse) {
+    .qr-code-link {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qr-code-link > .qr-code-img,
+    .qr-code-img .qr-particle,
+    .qr-signature {
+        transition: none;
+        transform: none;
+    }
+
+    .qr-code-img .qr-particle {
+        opacity: 1;
+    }
+}

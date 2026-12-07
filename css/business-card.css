@@ -12,15 +12,13 @@
     }
 
     .business-card img {
-        max-width: min(80%, 300px); /* Keep stacked cards compact in narrow windows. */
-        margin-bottom: 20px; /* Add space between images on smaller screens */
+        max-width: min(76%, 290px); /* Leave more breathing room around stacked cards. */
+        margin-bottom: 20px; /* Preserve the existing space below the cards. */
     }
-}
 
-/* Preserve the existing card sizing on touch-first screens. */
-@media (max-width: 768px) and (hover: none) and (pointer: coarse) {
-    .business-card img {
-        max-width: 80%;
+    /* A small, explicit increase in the gap between the stacked cards. */
+    .business-card .images > img:first-child {
+        margin-bottom: 48px;
     }
 }
 
@@ -43,3 +41,4 @@
     justify-content: space-between;
     margin-top: 20px;
 }
+

@@ -22,3 +22,197 @@
 .zoomable {
     cursor: pointer;
 }
+
+/* Keep the page behind the dialog at its original scroll position. */
+html.artwork-viewer-scroll-locked {
+    overflow: hidden;
+}
+
+body.artwork-viewer-scroll-frozen {
+    position: fixed;
+    top: var(--artwork-scroll-top);
+    left: var(--artwork-scroll-left);
+    width: 100%;
+}
+
+/* The detailed artwork viewer is separate from the simple image overlay
+   used by business cards. The native dialog owns focus and Escape dismissal;
+   the viewport owns the enlarged image's scrolling on all input devices. */
+.artwork-viewer {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f1f3f5;
+    overflow: hidden;
+}
+
+.artwork-viewer[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.artwork-viewer::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* The desktop lightbox has no permanent chrome. Keyboard users can still
+   reach its controls; touch users need visible controls without Shift. */
+.artwork-viewer-toolbar {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.artwork-viewer-toolbar:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.artwork-viewer-toolbar button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 3px;
+    padding: 4px 8px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.artwork-viewer-toolbar button:hover:not(:disabled) {
+    background: #42454a;
+}
+
+.artwork-viewer-toolbar button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.artwork-viewer-toolbar button:focus-visible,
+.artwork-viewer-viewport:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+.artwork-viewer-toolbar svg {
+    width: 22px;
+    height: 22px;
+}
+
+.artwork-viewer-scale {
+    min-width: 52px;
+    text-align: center;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.artwork-viewer-viewport {
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-width: 0;
+    min-height: 0;
+}
+
+.artwork-viewer-stage {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 100%;
+    min-height: 100%;
+    padding: 24px;
+}
+
+.artwork-viewer-stage img {
+    display: block;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    user-select: none;
+    cursor: zoom-in;
+}
+
+.artwork-viewer-stage img.at-max-zoom {
+    cursor: grab;
+}
+
+.artwork-viewer.is-zooming-out .artwork-viewer-stage img {
+    cursor: zoom-out;
+}
+
+.artwork-viewer .artwork-viewer-stage img.is-dragging {
+    cursor: grabbing;
+}
+
+/* The hint appears only after magnification, never in the initial fit
+   view. It does not intercept clicks or compete with keyboard controls. */
+.artwork-viewer-zoom-hint {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .artwork-viewer-zoom-hint:not([hidden]) {
+        display: block;
+        position: absolute;
+        right: 24px;
+        bottom: 24px;
+        padding: 4px 8px;
+        background: rgba(0, 0, 0, 0.65);
+        color: #f1f3f5;
+        border-radius: 2px;
+        font-size: 11px;
+        line-height: 1.4;
+        pointer-events: none;
+    }
+
+    .artwork-viewer-toolbar:focus-within ~ .artwork-viewer-zoom-hint {
+        display: none;
+    }
+}
+
+/* Touch input has no Shift modifier; use a compact row of magnifiers
+   below the lightbox image. Keep native two-axis touch scrolling. */
+@media (hover: none), (pointer: coarse) {
+    .artwork-viewer[open] {
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .artwork-viewer-toolbar {
+        position: static;
+        justify-self: center;
+        gap: 2px;
+        margin-bottom: max(4px, env(safe-area-inset-bottom));
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+@media (max-width: 540px), (hover: none) and (pointer: coarse) {
+    .artwork-viewer-scale {
+        min-width: 48px;
+    }
+
+    .artwork-viewer-stage {
+        padding: 12px;
+    }
+}
