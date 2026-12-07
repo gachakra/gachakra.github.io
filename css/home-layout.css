@@ -168,23 +168,27 @@ html {
 /* Close the page with a centered colophon on desktop and a right-aligned
    one on narrow/touch layouts. Preserve its readable measure and copy. */
 .about-website {
+    margin-top: 48px;
     text-align: right;
 }
 
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
     .container {
-        /* Shared viewport-relative axis for the masthead preferences and
-           footer social links, independent of the centered content width. */
+        /* The footer remains slightly narrower than the artwork gallery.
+           Both use viewport-relative axes rather than the content width. */
         --editorial-half-width: 44vw;
         --editorial-end-extension: 6px;
     }
 
     .site-header > .site-preferences {
         position: relative;
-        left: calc(var(--editorial-half-width) + var(--editorial-end-extension) - 50%);
+        /* Align the visible Sumi swatch edge (4px inside its button)
+           with the right edge of the 90vw artwork gallery. */
+        left: calc(45vw + 4px - 50%);
     }
 
     .about-website {
+        margin-top: 64px;
         text-align: center;
     }
 }
