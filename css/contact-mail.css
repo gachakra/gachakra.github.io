@@ -25,6 +25,37 @@
         outline-offset: -2px;
     }
 
+    /* Match ELSEWHERE's rotated horizontal lettering and its 12px gap
+       to the link target. The label is visual feedback, not a new target. */
+    .contact-mail-address {
+        position: absolute;
+        bottom: calc(100% + 12px);
+        left: 50%;
+        writing-mode: vertical-rl;
+        text-orientation: sideways;
+        white-space: nowrap;
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.2em;
+        text-transform: none;
+        color: var(--theme-page-text);
+        pointer-events: none;
+        visibility: hidden;
+        opacity: 0;
+        transform: translate(-50%, 4px);
+        transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .contact-mail.has-address-space .contact-mail-address {
+        visibility: visible;
+    }
+
+    .contact-mail.has-address-space:is(:hover, :focus-visible) .contact-mail-address {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
     .contact-mail-mark {
         grid-area: 1 / 1;
         display: grid;
@@ -82,6 +113,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .contact-mail-address,
     .contact-mail-mark {
         transition: none;
     }

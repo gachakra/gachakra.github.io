@@ -1,10 +1,11 @@
 (() => {
     const contact = document.querySelector('.contact-mail');
+    const address = contact?.querySelector('.contact-mail-address');
     const railX = document.querySelector('.social-rail a[aria-label="X"]');
     const footerX = document.querySelector('.footer-social-link--x');
     const footerFacebook = document.querySelector('.footer-social-link--facebook');
     const footerRow = footerX?.closest('.sns-icons');
-    if (!contact || !railX || !footerX || !footerFacebook || !footerRow) return;
+    if (!contact || !address || !railX || !footerX || !footerFacebook || !footerRow) return;
 
     const desktop = window.matchMedia('(min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine)');
     const halfTarget = 22;
@@ -25,7 +26,7 @@
         frame = 0;
         if (!desktop.matches) {
             setFooterExtension(0);
-            contact.classList.remove('is-positioned');
+            contact.classList.remove('is-positioned', 'has-address-space');
             return;
         }
 
@@ -39,7 +40,7 @@
         const footerCenter = footer.top + footer.height / 2;
         if (rail.width <= 0 || upper > lower) {
             setFooterExtension(0);
-            contact.classList.remove('is-positioned');
+            contact.classList.remove('is-positioned', 'has-address-space');
             return;
         }
 
@@ -65,6 +66,12 @@
         contact.style.setProperty('--contact-mail-y', `${y}px`);
         contact.style.setProperty('--contact-mail-target-width', `${rail.width}px`);
         contact.classList.add('is-positioned');
+
+        // The address is positioned above the target without changing its
+        // hit area. offsetTop measures the final layout, not the animation.
+        // Suppress the label rather than overlap the last social link.
+        const addressTop = y - halfTarget + address.offsetTop;
+        contact.classList.toggle('has-address-space', addressTop >= rail.bottom + 8);
     }
 
     function schedulePosition() {
@@ -80,7 +87,7 @@
     // Language switches and asynchronously loaded artwork can change the
     // document height and the footer's position without a scroll event.
     const observer = new ResizeObserver(schedulePosition);
-    for (const element of [document.body, railX.closest('.site-header'), footerX.closest('.sns-icons')]) {
+    for (const element of [document.body, railX.closest('.site-header'), footerX.closest('.sns-icons'), address]) {
         if (element) observer.observe(element);
     }
 
