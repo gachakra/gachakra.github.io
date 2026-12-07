@@ -131,6 +131,19 @@
     }
 }
 
+/* Animate the inner SVG separately from the entrance transform, so the
+   hover target, optical X offset and footer docking coordinates stay fixed. */
+@keyframes contact-plane-drift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+@media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane > svg {
+        animation: contact-plane-drift 2.4s ease-in-out var(--contact-mail-duration) infinite;
+    }
+}
+
 /* On mobile/touch layouts the contact actions occupy their own rows.
    Preserve the social icon centers and let the following content move down
    in normal flow, rather than overlaying the profile or footer. */
@@ -165,6 +178,26 @@
         margin-top: 8px;
     }
 
+    .contact-mail-mobile--envelope > svg {
+        grid-area: 1 / 1;
+        transition: opacity 260ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .contact-mail-mobile-envelope-open {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+
+    .contact-mail-mobile--envelope.is-envelope-open > .contact-mail-mobile-envelope-closed {
+        opacity: 0;
+        transform: translateY(-1px);
+    }
+
+    .contact-mail-mobile--envelope.is-envelope-open > .contact-mail-mobile-envelope-open {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
     .contact-mail-mobile--plane {
         margin-bottom: 8px;
     }
@@ -174,7 +207,19 @@
     }
 }
 
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .contact-mail-mobile--plane.is-in-view > svg {
+        animation: contact-plane-drift 2.4s ease-in-out infinite;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .contact-mail-mobile > svg {
+        animation: none !important;
+        transition: none;
+        transform: none !important;
+    }
+
     .contact-mail-address,
     .contact-mail-mark {
         transition: none;

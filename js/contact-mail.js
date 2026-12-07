@@ -5,6 +5,10 @@
     const footerX = document.querySelector('.footer-social-link--x');
     const footerFacebook = document.querySelector('.footer-social-link--facebook');
     const footerRow = footerX?.closest('.sns-icons');
+    const mobileEnvelope = document.querySelector('.contact-mail-mobile--envelope');
+    const mobilePlane = document.querySelector('.contact-mail-mobile--plane');
+    const header = document.querySelector('.site-header');
+    const mobile = window.matchMedia('(max-width: 768px), (hover: none), (pointer: coarse)');
     if (!contact || !address || !railX || !footerX || !footerFacebook || !footerRow) return;
 
     const desktop = window.matchMedia('(min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine)');
@@ -77,7 +81,7 @@
         if (event.key === 'Enter' && !event.repeat) openMail(event);
     });
 
-    // Touch layouts have two static visual marks. Both activate the same
+    // Touch layouts have two separate visual marks. Both activate the same
     // on-demand destination without placing the complete address in the DOM.
     for (const link of document.querySelectorAll('.contact-mail-mobile')) {
         link.addEventListener('click', openMail);
@@ -93,8 +97,36 @@
         else footerRow.style.setProperty('--contact-footer-extension', `${value}px`);
     }
 
+    // Use the unanimated link rectangles, not the moving SVGs. The sticky
+    // masthead is the visible top edge for content passing behind it.
+    function updateMobileMarks() {
+        if (!mobile.matches) {
+            mobileEnvelope?.classList.remove('is-envelope-open');
+            mobilePlane?.classList.remove('is-in-view');
+            return;
+        }
+
+        const top = Math.max(0, header?.getBoundingClientRect().bottom ?? 0);
+        const bottom = document.documentElement.clientHeight;
+        if (mobileEnvelope) {
+            const rect = mobileEnvelope.getBoundingClientRect();
+            // Open shortly before crossing the masthead, then close on
+            // return. A 12px hysteresis band avoids threshold flicker.
+            const isOpen = mobileEnvelope.classList.contains('is-envelope-open');
+            mobileEnvelope.classList.toggle(
+                'is-envelope-open',
+                rect.top <= top + (isOpen ? 36 : 24)
+            );
+        }
+        if (mobilePlane) {
+            const rect = mobilePlane.getBoundingClientRect();
+            mobilePlane.classList.toggle('is-in-view', rect.bottom > top && rect.top < bottom);
+        }
+    }
+
     function updatePosition() {
         frame = 0;
+        updateMobileMarks();
         if (!desktop.matches) {
             setFooterExtension(0);
             contact.classList.remove('is-positioned', 'has-address-space');
@@ -155,12 +187,13 @@
     window.addEventListener('resize', schedulePosition);
     window.addEventListener('pageshow', schedulePosition);
     desktop.addEventListener('change', schedulePosition);
+    mobile.addEventListener('change', schedulePosition);
     if (document.fonts) document.fonts.ready.then(schedulePosition);
 
     // Language switches and asynchronously loaded artwork can change the
     // document height and the footer's position without a scroll event.
     const observer = new ResizeObserver(schedulePosition);
-    for (const element of [document.body, railX.closest('.site-header'), footerX.closest('.sns-icons'), address]) {
+    for (const element of [document.body, railX.closest('.site-header'), footerX.closest('.sns-icons'), address, mobileEnvelope, mobilePlane]) {
         if (element) observer.observe(element);
     }
 
