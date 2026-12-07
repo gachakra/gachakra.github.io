@@ -15,6 +15,8 @@
 :root[data-theme="sakura"] {
     color-scheme: light;
     --theme-page-background: #fbe9ec;
+    /* Keep the Instagram gradient, with a quieter tone against Sakura. */
+    --theme-social-instagram-filter: saturate(0.78) brightness(0.78);
     --theme-page-text: #523d3b;
     --theme-link: #68405b;
     --theme-accent: #68405b;
