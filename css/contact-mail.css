@@ -15,9 +15,16 @@
         place-items: center;
         width: var(--contact-mail-target-width, 44px);
         height: 44px;
-        color: var(--theme-accent);
+        color: var(--contact-mail-color, var(--theme-accent));
         text-decoration: none;
         /* Stay at the viewport bottom until the footer row reaches the mark. */
+    }
+
+    /* Gofun needs a deeper, ink-like contact mark; do not change the
+       shared accent used by other controls. */
+    :root:not([data-theme]) .contact-mail,
+    :root[data-theme="gofun"] .contact-mail {
+        --contact-mail-color: #283b44;
     }
 
     .contact-mail:focus-visible {

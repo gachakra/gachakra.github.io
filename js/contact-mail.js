@@ -6,6 +6,7 @@
 
     const desktop = window.matchMedia('(min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine)');
     const halfTarget = 22;
+    const bottomInset = 12;
     let frame = 0;
 
     function updatePosition() {
@@ -29,7 +30,10 @@
         }
 
         // Keep the contact outside the rail even in a short viewport.
-        const y = Math.max(upper, Math.min(lower, footerCenter));
+        // Raise the resting position slightly, without sacrificing the
+        // existing clearance when the viewport is too short.
+        const restingY = Math.max(upper, lower - bottomInset);
+        const y = Math.max(upper, Math.min(restingY, footerCenter));
 
         contact.style.setProperty('--contact-mail-x', `${rail.left + rail.width / 2}px`);
         contact.style.setProperty('--contact-mail-y', `${y}px`);

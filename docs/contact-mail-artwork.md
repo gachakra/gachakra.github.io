@@ -1,6 +1,6 @@
 # Contact mail artwork
 
-The desktop contact link uses the public address printed on the existing business card. The current trial uses the original single-color Bootstrap Icons SVG paths. Both marks use the existing theme accent token. The envelope uses a 24px SVG box and the plane uses a 20px SVG box, reduced further only if the rail is narrower. The contact stays at the bottom of the viewport on the ELSEWHERE axis until the EXTERNAL X link reaches that height, then stays aligned with that link as it moves into view. It never interpolates over the whole scroll range. Short viewports prioritize avoiding overlap with the rail. Mobile remains deferred.
+The desktop contact link uses the public address printed on the existing business card. The current trial uses the original single-color Bootstrap Icons SVG paths. Both marks use the existing theme accent token, except Gofun, which uses Aitetsu's page background color (#283b44) for a deeper contact mark without changing the shared accent. The envelope uses a 24px SVG box and the plane uses a 20px SVG box, reduced further only if the rail is narrower. The contact rests 12px above its previous viewport-bottom position on the ELSEWHERE axis until the EXTERNAL X link reaches that height, then stays aligned with that link as it moves into view. It never interpolates over the whole scroll range. Short viewports prioritize avoiding overlap with the rail. Mobile remains deferred.
 
 ## Bootstrap Icons
 
