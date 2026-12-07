@@ -17,7 +17,7 @@
         height: 44px;
         color: var(--theme-page-text);
         text-decoration: none;
-        /* No transition on position: it follows scroll directly. */
+        /* Stationary in the viewport; recompute only on layout changes. */
     }
 
     .contact-mail:focus-visible {

@@ -5,7 +5,6 @@
     if (!contact || !railX || !footerX) return;
 
     const desktop = window.matchMedia('(min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const halfTarget = 22;
     let frame = 0;
     let artworkRequested = false;
@@ -30,8 +29,6 @@
         const footer = footerX.getBoundingClientRect();
         const viewportHeight = document.documentElement.clientHeight;
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewportHeight);
-        const scroll = Math.min(maxScroll, Math.max(0, window.scrollY));
-        const progress = maxScroll > 0 ? scroll / maxScroll : 0;
 
         // One viewport-relative axis, measured from the existing X link.
         // The final Y is the footer X center at the document's scroll end,
@@ -46,8 +43,7 @@
 
         // When a short viewport leaves insufficient room, avoid the rail
         // and viewport edges rather than forcing an overlapping alignment.
-        const finalY = Math.max(start, Math.min(lower, end));
-        const y = reducedMotion.matches ? finalY : start + (finalY - start) * progress;
+        const y = Math.max(start, Math.min(lower, end));
 
         contact.style.setProperty('--contact-mail-x', `${rail.left + rail.width / 2}px`);
         contact.style.setProperty('--contact-mail-y', `${y}px`);
@@ -60,11 +56,9 @@
         if (!frame) frame = requestAnimationFrame(updatePosition);
     }
 
-    window.addEventListener('scroll', schedulePosition, { passive: true });
     window.addEventListener('resize', schedulePosition);
     window.addEventListener('pageshow', schedulePosition);
     desktop.addEventListener('change', schedulePosition);
-    reducedMotion.addEventListener('change', schedulePosition);
     if (document.fonts) document.fonts.ready.then(schedulePosition);
 
     // Language switches and asynchronously loaded artwork can change the
