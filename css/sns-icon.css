@@ -140,6 +140,8 @@
     }
 
     .social-rail-icon--instagram {
+        width: 24px;
+        height: 24px;
         background: url('../image/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
         filter: var(--theme-social-instagram-filter, none);
     }
@@ -271,6 +273,11 @@
         --footer-icon-image: url('../image/Instagram_Glyph_Gradient-160.png');
     }
 
+    .footer-social-link--instagram:not(.footer-social-link--facebook)::before {
+        width: 29px;
+        height: 29px;
+    }
+
     .footer-social-link--x {
         --footer-icon-image: url('../image/x-logo.svg');
     }
@@ -372,7 +379,14 @@
         --mobile-social-image: url('../image/Instagram_Glyph_Gradient-160.png');
     }
 
+    .sns-icons .footer-social-link--instagram:not(.footer-social-link--facebook)::before {
+        width: 32px;
+        height: 32px;
+    }
+
     .card-social-link--instagram:not(.card-social-link--facebook)::before {
+        width: 32px;
+        height: 32px;
         background: url('../image/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
         -webkit-mask: none;
         mask: none;
