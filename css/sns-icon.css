@@ -118,30 +118,28 @@
 
     .social-rail-icon--github {
         --social-icon-image: url('../image/github-mark.png');
-        width: 24px;
-        height: 24px;
     }
 
     /* A quiet background plane, slightly larger than the adjacent mark
        on light themes. The original white asset stays unmodified. */
     .social-rail-icon--facebook {
-        width: calc(22px + var(--theme-facebook-plate-extension));
-        height: calc(22px + var(--theme-facebook-plate-extension));
+        width: calc(20px + var(--theme-facebook-plate-extension));
+        height: calc(20px + var(--theme-facebook-plate-extension));
         border-radius: 3px;
         background-color: var(--theme-facebook-plate);
         background-image: url('../image/Facebook_Logo_Secondary.png');
         background-position: center;
-        background-size: 22px 22px;
+        background-size: 20px 20px;
         background-repeat: no-repeat;
     }
 
     .social-rail-icon--x {
         --social-icon-image: url('../image/x-logo.svg');
+        width: 20px;
+        height: 20px;
     }
 
     .social-rail-icon--instagram {
-        width: 24px;
-        height: 24px;
         background: url('../image/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
         filter: var(--theme-social-instagram-filter, none);
     }
@@ -247,6 +245,10 @@
         margin: 0;
     }
 
+    .sns-icons .footer-social-link--facebook img {
+        width: 25px;
+    }
+
     .footer-social-link:not(.footer-social-link--facebook) img {
         display: none;
     }
@@ -264,22 +266,17 @@
         --footer-icon-image: url('../image/github-mark.png');
     }
 
-    .footer-social-link--github:not(.footer-social-link--facebook)::before {
-        width: 29px;
-        height: 29px;
-    }
-
     .footer-social-link--instagram {
         --footer-icon-image: url('../image/Instagram_Glyph_Gradient-160.png');
     }
 
-    .footer-social-link--instagram:not(.footer-social-link--facebook)::before {
-        width: 29px;
-        height: 29px;
-    }
-
     .footer-social-link--x {
         --footer-icon-image: url('../image/x-logo.svg');
+    }
+
+    .footer-social-link--x:not(.footer-social-link--facebook)::before {
+        width: 25px;
+        height: 25px;
     }
 
     .site-footer {
@@ -335,12 +332,16 @@
        upper Facebook background plane on light themes. */
     .card-social .card-social-link--facebook img {
         box-sizing: border-box;
-        width: calc(30px + var(--theme-facebook-plate-extension));
-        height: calc(30px + var(--theme-facebook-plate-extension));
+        width: calc(28px + var(--theme-facebook-plate-extension));
+        height: calc(28px + var(--theme-facebook-plate-extension));
         padding: calc(var(--theme-facebook-plate-extension) / 2);
         border-radius: 3px;
         background-color: var(--theme-facebook-plate);
         object-fit: contain;
+    }
+
+    .sns-icons .footer-social-link--facebook img {
+        width: 28px;
     }
 
     /* Mirror the desktop rail and footer color treatments. */
@@ -364,29 +365,22 @@
         --mobile-social-image: url('../image/github-mark.png');
     }
 
-    .card-social-link--github:not(.card-social-link--facebook)::before,
-    .sns-icons .footer-social-link--github:not(.footer-social-link--facebook)::before {
-        width: 32px;
-        height: 32px;
-    }
-
     .card-social-link--x,
     .footer-social-link--x {
         --mobile-social-image: url('../image/x-logo.svg');
+    }
+
+    .card-social-link--x:not(.card-social-link--facebook)::before,
+    .sns-icons .footer-social-link--x:not(.footer-social-link--facebook)::before {
+        width: 28px;
+        height: 28px;
     }
 
     .footer-social-link--instagram {
         --mobile-social-image: url('../image/Instagram_Glyph_Gradient-160.png');
     }
 
-    .sns-icons .footer-social-link--instagram:not(.footer-social-link--facebook)::before {
-        width: 32px;
-        height: 32px;
-    }
-
     .card-social-link--instagram:not(.card-social-link--facebook)::before {
-        width: 32px;
-        height: 32px;
         background: url('../image/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
         -webkit-mask: none;
         mask: none;
