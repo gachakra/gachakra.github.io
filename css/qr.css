@@ -92,8 +92,8 @@
     }
 }
 
-/* A touch press activates this link on release, rather than opening a
-   long-press link preview. Keep scrolling and pinch zoom available. */
+/* Touch is decorative: suppress callouts on the artwork, while retaining
+   scrolling and pinch zoom. The separate home text link stays native. */
 @media (any-pointer: coarse) {
     .qr-code-link {
         -webkit-touch-callout: none;
