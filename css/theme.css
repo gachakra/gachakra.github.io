@@ -11,8 +11,9 @@
     --theme-border: #b5ad9e;
     --theme-monochrome-icon-filter: none;
     --theme-social-monochrome: #000;
-    --theme-facebook-plate: var(--theme-page-text);
-    --theme-facebook-mark-scale: .6666667;
+    --theme-facebook-plate: color-mix(in srgb, var(--theme-page-background) 82%, var(--theme-page-text));
+    --theme-facebook-mark-scale: .75;
+    --theme-facebook-plate-extension: 2px;
 }
 
 :root[data-theme="sakura"] {
@@ -25,7 +26,7 @@
     --theme-accent: #68405b;
     --theme-border: #a98585;
     --theme-monochrome-icon-filter: none;
-    --theme-facebook-plate: var(--theme-page-text);
+    --theme-facebook-plate: color-mix(in srgb, var(--theme-page-background) 82%, var(--theme-page-text));
 }
 
 :root[data-theme="seiji-a"] {
@@ -36,7 +37,7 @@
     --theme-accent: #1c413a;
     --theme-border: #77998c;
     --theme-monochrome-icon-filter: none;
-    --theme-facebook-plate: var(--theme-page-text);
+    --theme-facebook-plate: color-mix(in srgb, var(--theme-page-background) 82%, var(--theme-page-text));
 }
 
 :root[data-theme="aitetsu"] {
@@ -50,6 +51,7 @@
     --theme-social-monochrome: #fff;
     --theme-facebook-plate: transparent;
     --theme-facebook-mark-scale: 1;
+    --theme-facebook-plate-extension: 0px;
 }
 
 :root[data-theme="sumi"] {
@@ -63,6 +65,7 @@
     --theme-social-monochrome: #fff;
     --theme-facebook-plate: transparent;
     --theme-facebook-mark-scale: 1;
+    --theme-facebook-plate-extension: 0px;
 }
 
 /* Gallery palettes shared by related page themes. */

@@ -120,9 +120,11 @@
         --social-icon-image: url('../image/github-mark.png');
     }
 
-    /* The square is a UI background, not a recolored Facebook mark.
-       Its outer dimensions match the adjacent Instagram glyph. */
+    /* A quiet background plane, slightly larger than the adjacent mark
+       on light themes. The original white asset stays unmodified. */
     .social-rail-icon--facebook {
+        width: calc(22px + var(--theme-facebook-plate-extension));
+        height: calc(22px + var(--theme-facebook-plate-extension));
         background-color: var(--theme-facebook-plate);
         background-image: url('../image/Facebook_Logo_Secondary.png');
         background-position: center;
@@ -314,13 +316,13 @@
         margin: 0;
     }
 
-    /* Match the upper Facebook plate to the adjacent 30px Instagram
-       glyph, with the original white logo inset on light themes. */
+    /* Preserve the icon centers and hit areas while enlarging only the
+       upper Facebook background plane on light themes. */
     .card-social .card-social-link--facebook img {
         box-sizing: border-box;
-        width: 30px;
-        height: 30px;
-        padding: calc(15px * (1 - var(--theme-facebook-mark-scale)));
+        width: calc(30px + var(--theme-facebook-plate-extension));
+        height: calc(30px + var(--theme-facebook-plate-extension));
+        padding: calc((30px + var(--theme-facebook-plate-extension)) * (1 - var(--theme-facebook-mark-scale)) / 2);
         background-color: var(--theme-facebook-plate);
         object-fit: contain;
     }
