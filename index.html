@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="js/theme.js"></script>
-    <link href="css/theme.css?v=14" rel="stylesheet" type="text/css"/>
+    <link href="css/theme.css?v=15" rel="stylesheet" type="text/css"/>
     <link href="css/base.css?v=2" rel="stylesheet" type="text/css"/>
     <link href="css/business-card.css?v=4" rel="stylesheet" type="text/css"/>
     <link href="css/home-layout.css?v=8" rel="stylesheet" type="text/css"/>
@@ -16,7 +16,7 @@
     <link href="css/software-projects.css" rel="stylesheet" type="text/css"/>
     <link href="css/language.css" rel="stylesheet" type="text/css"/>
     <link href="css/sns-icon.css?v=16" rel="stylesheet" type="text/css"/>
-    <link href="css/contact-mail.css?v=11" rel="stylesheet" type="text/css"/>
+    <link href="css/contact-mail.css?v=12" rel="stylesheet" type="text/css"/>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;700&amp;display=swap&amp;text=%E3%81%AE%E3%81%A8%E3%82%93%E3%81%96%E5%95%86%E6%9C%83%C2%A9%20203%E2%80%936.Alrightsevd" rel="stylesheet">
     <link rel="stylesheet" href="https://use.typekit.net/jic7qdw.css">
 </head>
@@ -68,15 +68,26 @@
     </header>
 
     <a class="contact-mail" href="mailto:gachakra.kangin@notonza.dev" aria-label="Email / メール" title="Email / メール">
-        <!-- Bootstrap Icons: Envelope Fill and Send Fill (MIT). -->
+        <!-- Envelope Fill and custom Send Fill study, adapted from Bootstrap Icons (MIT). -->
         <span class="contact-mail-mark contact-mail-mark--envelope" aria-hidden="true">
-            <svg focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope-fill" viewBox="0 0 16 16">
-                <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/>
+            <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM10.197 8.244 16 11.801V4.697z"/>
+                <path class="contact-mail-envelope-bottom" d="M6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586z"/>
             </svg>
         </span>
         <span class="contact-mail-mark contact-mail-mark--plane" aria-hidden="true">
-            <svg focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-send-fill" viewBox="0 0 16 16">
-                <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471z"/>
+            <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <defs>
+                    <mask id="contact-mail-plane-crease" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" style="mask-type:luminance">
+                        <rect width="24" height="24" fill="white"/>
+                        <path d="M7.9 15.18 L21.85 4.656" fill="none" stroke="black" stroke-width="0.9" stroke-linecap="round"/>
+                    </mask>
+                </defs>
+                <g mask="url(#contact-mail-plane-crease)">
+                    <path class="contact-mail-plane-left" d="M.75 11.1 23.25 3.6 8.2 14.95.75 11.65Q.2 11.35.75 11.1Z"/>
+                    <path class="contact-mail-plane-fold" d="M23.25 3.6 8.2 14.95 8.9 19.65Q8.96 20.0 9.25 19.7L11.15 17.75 12.0 14.7Z"/>
+                    <path class="contact-mail-plane-right" d="M23.25 3.6 12 14.7 11.15 17.75 17.1 20.25Q17.45 20.45 17.58 20.03Z"/>
+                </g>
             </svg>
         </span>
     </a>

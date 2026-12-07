@@ -15,16 +15,9 @@
         place-items: center;
         width: var(--contact-mail-target-width, 44px);
         height: 44px;
-        color: var(--contact-mail-color, var(--theme-accent));
+        color: var(--theme-contact-envelope);
         text-decoration: none;
         /* Stay at the viewport bottom until the footer row reaches the mark. */
-    }
-
-    /* Gofun needs a deeper, ink-like contact mark; do not change the
-       shared accent used by other controls. */
-    :root:not([data-theme]) .contact-mail,
-    :root[data-theme="gofun"] .contact-mail {
-        --contact-mail-color: #354b50;
     }
 
     .contact-mail:focus-visible {
@@ -56,9 +49,27 @@
         transform: translateY(-1px);
     }
 
+    .contact-mail-envelope-bottom,
+    .contact-mail-plane-left {
+        fill: var(--theme-contact-plane-left);
+    }
+
+    .contact-mail-plane-right {
+        fill: var(--theme-contact-plane-right);
+    }
+
+    .contact-mail-plane-fold {
+        fill: var(--theme-contact-plane-fold);
+    }
+
     .contact-mail-mark--plane {
-        width: min(25px, 100%);
+        width: min(30px, 100%);
+        height: 30px;
         opacity: 0;
+    }
+
+    .contact-mail-mark--plane > svg {
+        max-height: 30px;
     }
 
     .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--envelope {
