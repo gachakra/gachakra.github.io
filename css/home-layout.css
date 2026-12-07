@@ -213,9 +213,10 @@ html {
         width: max-content;
         margin-inline: auto;
         column-gap: .3em;
-        /* Keep the shared word boundary slightly left of the colophon axis. */
+        /* Keep the shared word boundary slightly left of the colophon axis,
+           with a further 2px optical adjustment toward the right. */
         position: relative;
-        left: -.5em;
+        left: calc(-.5em + 2px);
     }
 
     .about-website-links a {
