@@ -122,7 +122,8 @@ html {
 
 @media (max-width: 768px) {
     .container > .site-header {
-        margin-bottom: 24px;
+        /* Tighten the masthead-to-card gap without negative margins. */
+        margin-bottom: 18px;
     }
 
     .container > .business-card {

@@ -13,7 +13,12 @@
 
     .business-card img {
         max-width: min(68%, 260px); /* Leave more breathing room around stacked cards. */
-        margin-bottom: 20px; /* Add space between images on smaller screens */
+        margin-bottom: 20px; /* Preserve the existing space below the cards. */
+    }
+
+    /* A small, explicit increase in the gap between the stacked cards. */
+    .business-card .images > img:first-child {
+        margin-bottom: 32px;
     }
 }
 
@@ -37,14 +42,3 @@
     margin-top: 20px;
 }
 
-/* Bring the front card closer to the masthead and open the gap
-   between the cards without changing their displayed sizes. */
-@media (max-width: 768px) {
-    .business-card .images {
-        margin-top: -4px;
-    }
-
-    .business-card .images > img:first-child {
-        margin-bottom: 56px;
-    }
-}
