@@ -31,15 +31,11 @@
             }
         }
 
-        // Put About Me between the final Latin a and 商, while keeping
+        // Align About Me with the final Latin a, while keeping
         // Professional Experience on the unchanged 會 axis.
         range.setStart(latin, latin.length - 1);
         range.setEnd(latin, latin.length);
-        const lastLetter = range.getBoundingClientRect();
-        range.setStart(characters, 0);
-        range.setEnd(characters, 1);
-        const sho = range.getBoundingClientRect();
-        const offset = (lastLetter.left + sho.left) / 2 - origin;
+        const offset = range.getBoundingClientRect().left - origin;
         if (Number.isFinite(offset)) {
             container.style.setProperty('--wordmark-about-offset', offset + 'px');
         }

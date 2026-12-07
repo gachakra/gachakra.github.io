@@ -549,3 +549,11 @@ body.sample-dialog-scroll-frozen {
         padding-top: 13px;
     }
 }
+
+/* Prefer the platform's color emoji face for the northeast arrow.
+   U+FE0F in the markup requests emoji presentation. */
+.sample-open,
+.sample-source .external-link-mark {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-weight: normal;
+}
