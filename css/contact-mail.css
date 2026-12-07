@@ -17,6 +17,9 @@
         height: 44px;
         color: var(--theme-contact-envelope);
         text-decoration: none;
+        cursor: pointer;
+        --contact-mail-duration: 230ms;
+        --contact-mail-easing: cubic-bezier(0.22, 1, 0.36, 1);
         /* Stay at the viewport bottom until the footer row reaches the mark. */
     }
 
@@ -25,16 +28,23 @@
         outline-offset: -2px;
     }
 
-    /* Match ELSEWHERE's rotated horizontal lettering and its 12px gap
-       to the link target. The label is visual feedback, not a new target. */
+    /* Match ELSEWHERE's rotated horizontal lettering. The 12px bottom
+       padding bridges the gap to the icon, keeping the same link hovered
+       as the pointer travels upward. Enable this hit area only on reveal. */
     .contact-mail-address {
         position: absolute;
-        bottom: calc(100% + 12px);
+        bottom: 100%;
         left: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        padding-bottom: 12px;
         writing-mode: vertical-rl;
         text-orientation: sideways;
         white-space: nowrap;
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 400;
         line-height: 1;
         letter-spacing: 0.2em;
@@ -44,14 +54,16 @@
         visibility: hidden;
         opacity: 0;
         transform: translate(-50%, 4px);
-        transition: opacity 150ms ease, transform 150ms ease;
+        transition: opacity var(--contact-mail-duration) var(--contact-mail-easing),
+                    transform var(--contact-mail-duration) var(--contact-mail-easing);
     }
 
     .contact-mail.has-address-space .contact-mail-address {
         visibility: visible;
     }
 
-    .contact-mail.has-address-space:is(:hover, :focus-visible) .contact-mail-address {
+    .contact-mail.has-address-space.is-address-active .contact-mail-address {
+        pointer-events: auto;
         opacity: 1;
         transform: translate(-50%, 0);
     }
@@ -64,7 +76,7 @@
         height: 25px;
         transform: translateX(0.5px);
         pointer-events: none;
-        transition: opacity 150ms ease;
+        transition: opacity var(--contact-mail-duration) var(--contact-mail-easing);
     }
 
     .contact-mail-mark > svg {

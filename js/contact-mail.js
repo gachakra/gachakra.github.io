@@ -14,6 +14,68 @@
     const footerHorizontalInset = 1;
     let frame = 0;
     let footerExtension = 0;
+    let clearAddressTimer = 0;
+
+    function getAddress() {
+        return [
+            'gachakra',
+            '.',
+            'kangin',
+            '@',
+            'notonza',
+            '.dev'
+        ].join('');
+    }
+
+    function clearAddress() {
+        clearTimeout(clearAddressTimer);
+        contact.classList.remove('is-address-active');
+        contact.removeAttribute('href');
+        address.textContent = '';
+    }
+
+    // Assemble the address on interaction only. The label and icon are
+    // descendants of one anchor, so crossing the padded label gap does
+    // not end hover or remove the native mailto destination.
+    function syncAddress() {
+        clearTimeout(clearAddressTimer);
+        if (contact.classList.contains('is-positioned') && contact.matches(':hover, :focus-visible')) {
+            const value = getAddress();
+            if (address.textContent !== value) address.textContent = value;
+            contact.setAttribute('href', `mailto:${value}`);
+            contact.classList.add('is-address-active');
+            schedulePosition();
+        } else {
+            contact.classList.remove('is-address-active');
+            contact.removeAttribute('href');
+
+            // Retain the label until the fade-out ends; re-entry cancels
+            // cleanup. Respect the computed reduced-motion duration.
+            const duration = getComputedStyle(address).transitionDuration.split(',')[0].trim();
+            const durationMs = parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000);
+            clearAddressTimer = window.setTimeout(() => {
+                if (!contact.classList.contains('is-address-active')) address.textContent = '';
+            }, (Number.isFinite(durationMs) ? durationMs : 0) + 20);
+        }
+    }
+
+    // An anchor without an href still exposes a focusable link role.
+    // Normal hover/focus enables native link activation; this fallback
+    // covers direct activation before a destination has been assigned.
+    function openMail(event) {
+        if (contact.hasAttribute('href')) return;
+        event.preventDefault();
+        window.location.href = `mailto:${getAddress()}`;
+    }
+
+    contact.addEventListener('pointerenter', syncAddress);
+    contact.addEventListener('pointerleave', syncAddress);
+    contact.addEventListener('focus', syncAddress);
+    contact.addEventListener('blur', syncAddress);
+    contact.addEventListener('click', openMail);
+    contact.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.repeat) openMail(event);
+    });
 
     function setFooterExtension(value) {
         if (Math.abs(value - footerExtension) < 0.1) return;
@@ -27,6 +89,7 @@
         if (!desktop.matches) {
             setFooterExtension(0);
             contact.classList.remove('is-positioned', 'has-address-space');
+            clearAddress();
             return;
         }
 
@@ -41,6 +104,7 @@
         if (rail.width <= 0 || upper > lower) {
             setFooterExtension(0);
             contact.classList.remove('is-positioned', 'has-address-space');
+            clearAddress();
             return;
         }
 
@@ -67,11 +131,11 @@
         contact.style.setProperty('--contact-mail-target-width', `${rail.width}px`);
         contact.classList.add('is-positioned');
 
-        // The address is positioned above the target without changing its
-        // hit area. offsetTop measures the final layout, not the animation.
-        // Suppress the label rather than overlap the last social link.
+        // The label's padded hit area extends above the original icon
+        // target only when there is room. offsetTop excludes animation.
+        // Suppress it rather than overlap the last social link.
         const addressTop = y - halfTarget + address.offsetTop;
-        contact.classList.toggle('has-address-space', addressTop >= rail.bottom + 8);
+        contact.classList.toggle('has-address-space', Boolean(address.textContent) && addressTop >= rail.bottom + 8);
     }
 
     function schedulePosition() {
