@@ -156,7 +156,9 @@
     .sns-icons .icon-list {
         display: flex;
         align-items: center;
-        gap: 4px;
+        /* Match the rail's nominal 22px space between visible marks:
+           44px target + 6px gap - 28px mark. */
+        gap: 6px;
         flex-shrink: 0;
         margin: 0;
     }
