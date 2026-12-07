@@ -256,6 +256,8 @@ html {
     grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
     column-gap: .6em;
     align-items: baseline;
+    position: relative;
+    left: 1em;
 }
 
 .copyright-year {
