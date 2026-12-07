@@ -503,9 +503,32 @@ body.sample-dialog-scroll-frozen {
     }
 }
 
-/* Give the two different categories a clearer editorial pause on desktop. */
+/* Use a full-width rule for category boundaries and a description-width
+   rule for the next project within a category. The different lengths
+   express different levels of the editorial hierarchy. */
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
     .project-category + .project-category {
-        margin-top: 64px;
+        margin-top: 84px;
+    }
+
+    .project-category-title {
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--theme-border);
+    }
+
+    .software-project + .software-project {
+        border-top: 0;
+    }
+
+    .software-project + .software-project .project-description {
+        position: relative;
+    }
+
+    .software-project + .software-project .project-description::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        top: -32px;
+        border-top: 1px solid var(--theme-border);
     }
 }

@@ -28,7 +28,9 @@
    evenly spaced group of four characters and a small optical right inset. */
 .site-title-name {
     display: inline-block;
-    font-weight: 800;
+    font-family: "helvetica-neue-world", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-style: normal;
 }
 
 .site-title-reading {
