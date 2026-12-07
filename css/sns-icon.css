@@ -111,7 +111,7 @@
     }
 
     .social-rail-icon:not(.social-rail-icon--instagram):not(.social-rail-icon--facebook) {
-        background: currentColor;
+        background: var(--theme-social-monochrome);
         -webkit-mask: var(--social-icon-image) center / contain no-repeat;
         mask: var(--social-icon-image) center / contain no-repeat;
     }
@@ -120,9 +120,14 @@
         --social-icon-image: url('../image/github-mark.png');
     }
 
-    /* Trial the original white mark without a theme-color mask. */
+    /* The square is a UI background, not a recolored Facebook mark.
+       Its outer dimensions match the adjacent Instagram glyph. */
     .social-rail-icon--facebook {
-        background: url('../image/Facebook_Logo_Secondary.png') center / contain no-repeat;
+        background-color: var(--theme-facebook-plate);
+        background-image: url('../image/Facebook_Logo_Secondary.png');
+        background-position: center;
+        background-size: calc(100% * var(--theme-facebook-mark-scale));
+        background-repeat: no-repeat;
     }
 
     .social-rail-icon--x {
@@ -151,6 +156,15 @@
         right: calc((100% - 100vw) / 2 + 16px);
         width: 44px;
     }
+}
+
+/* Keep GitHub and X black or white even on hover; the surrounding
+   navigation and Instagram retain their own color treatments. */
+.card-social-link--github,
+.card-social-link--x,
+.footer-social-link--github,
+.footer-social-link--x {
+    --social-mark-color: var(--theme-social-monochrome);
 }
 
 /* The business-card navigation is the mobile counterpart of the rail. */
@@ -234,7 +248,7 @@
         content: "";
         width: 27px;
         height: 27px;
-        background: currentColor;
+        background: var(--social-mark-color, currentColor);
         -webkit-mask: var(--footer-icon-image) center / contain no-repeat;
         mask: var(--footer-icon-image) center / contain no-repeat;
     }
@@ -300,8 +314,18 @@
         margin: 0;
     }
 
-    /* Temporarily mirror the desktop rail and footer color treatments,
-       pending the brand-asset review. */
+    /* Match the upper Facebook plate to the adjacent 30px Instagram
+       glyph, with the original white logo inset on light themes. */
+    .card-social .card-social-link--facebook img {
+        box-sizing: border-box;
+        width: 30px;
+        height: 30px;
+        padding: calc(15px * (1 - var(--theme-facebook-mark-scale)));
+        background-color: var(--theme-facebook-plate);
+        object-fit: contain;
+    }
+
+    /* Mirror the desktop rail and footer color treatments. */
     .card-social-link:not(.card-social-link--facebook) img,
     .sns-icons .footer-social-link:not(.footer-social-link--facebook) img {
         display: none;
@@ -312,7 +336,7 @@
         content: "";
         width: 30px;
         height: 30px;
-        background: currentColor;
+        background: var(--social-mark-color, currentColor);
         -webkit-mask: var(--mobile-social-image) center / contain no-repeat;
         mask: var(--mobile-social-image) center / contain no-repeat;
     }
