@@ -120,12 +120,17 @@
         --social-icon-image: url('../image/github-mark.png');
     }
 
-    /* Trial the same monochrome treatment as GitHub and X.
-       Preserve the transparent f-shaped cutout of the source asset. */
+    /* A quiet background plane, slightly larger than the adjacent mark
+       on light themes. The original white asset stays unmodified. */
     .social-rail-icon--facebook {
-        background: var(--theme-social-monochrome);
-        -webkit-mask: url('../image/Facebook_Logo_Secondary.png') center / contain no-repeat;
-        mask: url('../image/Facebook_Logo_Secondary.png') center / contain no-repeat;
+        width: calc(22px + var(--theme-facebook-plate-extension));
+        height: calc(22px + var(--theme-facebook-plate-extension));
+        border-radius: 2px;
+        background-color: var(--theme-facebook-plate);
+        background-image: url('../image/Facebook_Logo_Secondary.png');
+        background-position: center;
+        background-size: 22px 22px;
+        background-repeat: no-repeat;
     }
 
     .social-rail-icon--x {
@@ -312,18 +317,16 @@
         margin: 0;
     }
 
-    /* Match the desktop monochrome trial without a background plate. */
+    /* Preserve the icon centers and hit areas while enlarging only the
+       upper Facebook background plane on light themes. */
     .card-social .card-social-link--facebook img {
-        display: none;
-    }
-
-    .card-social .card-social-link--facebook::before {
-        content: "";
-        width: 30px;
-        height: 30px;
-        background: var(--theme-social-monochrome);
-        -webkit-mask: url('../image/Facebook_Logo_Secondary.png') center / contain no-repeat;
-        mask: url('../image/Facebook_Logo_Secondary.png') center / contain no-repeat;
+        box-sizing: border-box;
+        width: calc(30px + var(--theme-facebook-plate-extension));
+        height: calc(30px + var(--theme-facebook-plate-extension));
+        padding: calc(var(--theme-facebook-plate-extension) / 2);
+        border-radius: 2px;
+        background-color: var(--theme-facebook-plate);
+        object-fit: contain;
     }
 
     /* Mirror the desktop rail and footer color treatments. */
