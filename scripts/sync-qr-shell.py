@@ -16,6 +16,7 @@ HEAD_ASSETS = (
     "https://fonts.googleapis.com",
     "https://fonts.gstatic.com",
     "js/theme.js",
+    "js/analytics.js",
     "css/theme.css",
     "css/base.css",
     "css/home-layout.css",
