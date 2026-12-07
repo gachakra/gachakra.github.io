@@ -25,7 +25,8 @@
     --theme-accent: #68405b;
     --theme-border: #a98585;
     --theme-monochrome-icon-filter: none;
-    --theme-facebook-plate: #283b44;
+    --theme-facebook-plate: transparent;
+    --theme-facebook-plate-extension: 0px;
 }
 
 :root[data-theme="seiji-a"] {
