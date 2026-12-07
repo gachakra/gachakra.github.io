@@ -12,13 +12,13 @@
     }
 
     .business-card img {
-        max-width: min(72%, 275px); /* Leave more breathing room around stacked cards. */
+        max-width: min(76%, 290px); /* Leave more breathing room around stacked cards. */
         margin-bottom: 20px; /* Preserve the existing space below the cards. */
     }
 
     /* A small, explicit increase in the gap between the stacked cards. */
     .business-card .images > img:first-child {
-        margin-bottom: 40px;
+        margin-bottom: 48px;
     }
 }
 
