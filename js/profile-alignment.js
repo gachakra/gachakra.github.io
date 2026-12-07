@@ -7,9 +7,11 @@
     const name = header?.querySelector('.site-title-name');
     const suffix = header?.querySelector('h1 > span:last-child');
     const characters = suffix?.firstChild;
+    const latin = name?.lastChild;
 
     if (!container || !header || !name || characters?.nodeType !== Node.TEXT_NODE
-        || characters.textContent !== '商會') {
+        || characters.textContent !== '商會'
+        || latin?.nodeType !== Node.TEXT_NODE || latin.textContent !== 'Notonza') {
         return;
     }
 
@@ -27,6 +29,19 @@
             if (Number.isFinite(offset)) {
                 container.style.setProperty(property, offset + 'px');
             }
+        }
+
+        // Put About Me between the final Latin a and 商, while keeping
+        // Professional Experience on the unchanged 會 axis.
+        range.setStart(latin, latin.length - 1);
+        range.setEnd(latin, latin.length);
+        const lastLetter = range.getBoundingClientRect();
+        range.setStart(characters, 0);
+        range.setEnd(characters, 1);
+        const sho = range.getBoundingClientRect();
+        const offset = (lastLetter.left + sho.left) / 2 - origin;
+        if (Number.isFinite(offset)) {
+            container.style.setProperty('--wordmark-about-offset', offset + 'px');
         }
     }
 

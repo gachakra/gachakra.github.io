@@ -114,7 +114,6 @@ footer {
 
     .repository-link-emoji {
         display: inline;
-        margin-inline-start: .25em;
         font-size: .9em;
     }
 }

@@ -36,3 +36,15 @@
     justify-content: space-between;
     margin-top: 20px;
 }
+
+/* Lift the front card without moving the back card: transfer 12px
+   from the space above the pair into the gap between the cards. */
+@media (max-width: 768px) {
+    .business-card .images {
+        margin-top: 8px;
+    }
+
+    .business-card .images > img:first-child {
+        margin-bottom: 32px;
+    }
+}

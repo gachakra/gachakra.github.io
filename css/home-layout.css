@@ -140,7 +140,7 @@ html {
    on its existing right-hand axis. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
     .about-me {
-        margin-left: max(0px, calc(var(--wordmark-sho-offset, 128px) - 20px));
+        margin-left: max(0px, calc(var(--wordmark-about-offset, 120px) - 20px));
     }
 
     .professional-experience {
@@ -192,6 +192,8 @@ html {
     .about-website {
         margin-top: 64px;
         text-align: center;
+        position: relative;
+        left: 6px;
     }
 }
 
@@ -201,7 +203,7 @@ html {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 4px;
+    gap: 0;
 }
 
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
