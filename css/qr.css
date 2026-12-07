@@ -32,6 +32,7 @@
     width: min(280px, 100%);
     row-gap: 16px;
     text-decoration: none;
+    --qr-interaction: 0;
 }
 
 .qr-code-link > .qr-code-img {
@@ -39,6 +40,11 @@
     width: 100%;
     height: auto;
     fill: var(--qr-primary);
+    pointer-events: none;
+    transform: translateY(calc(-2px * var(--qr-interaction)));
+    opacity: calc(1 - .16 * var(--qr-interaction));
+    transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 230ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .qr-code-img .qr-accent {
@@ -55,44 +61,57 @@
     width: 36px;
     height: auto;
     color: var(--qr-accent);
+    pointer-events: none;
+    transform: translateY(calc(-4px * var(--qr-interaction)));
+    transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* All offsets are in the QR's original SVG coordinate system.
+   The link box never moves; at rest every module has its original geometry. */
+.qr-code-img .qr-particle {
+    transform: translate(
+        calc(var(--qr-dx) * var(--qr-interaction)),
+        calc(var(--qr-dy) * var(--qr-interaction))
+    );
+    opacity: calc(1 - var(--qr-particle-fade) * var(--qr-interaction));
+    transition: transform calc(850ms - 200ms * var(--qr-interaction)) cubic-bezier(.2, .7, .2, 1),
+                opacity 650ms ease;
+}
+
+.qr-code-link.is-qr-pressed {
+    --qr-interaction: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    /* Keep the link itself opaque; animate the QR and signature separately. */
     .qr-page-content .qr-code-link[href]:is(:hover, :focus-visible) {
         opacity: 1;
     }
 
-    .qr-code-link > .qr-code-img {
-        transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1),
-                    opacity 230ms cubic-bezier(0.16, 1, 0.3, 1);
+    .qr-code-link:not(.is-touch-input):hover,
+    .qr-code-link:focus-visible {
+        --qr-interaction: 1;
     }
+}
 
-    .qr-code-link:is(:hover, :focus-visible) > .qr-code-img {
-        transform: translateY(-2px);
-        opacity: .96;
-    }
-
-    .qr-signature {
-        transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .qr-code-link:is(:hover, :focus-visible) .qr-signature {
-        transform: translateY(-2px);
+/* A touch hold is an intentional visual interaction on this link only.
+   Keep scrolling and pinch zoom available. */
+@media (any-pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    .qr-code-link {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .qr-code-link > .qr-code-img {
-        transition: none;
-    }
-
-    .qr-code-link:is(:hover, :focus-visible) > .qr-code-img {
-        transform: none;
-    }
-
-    .qr-code-link:is(:hover, :focus-visible) .qr-signature {
+    .qr-code-link > .qr-code-img,
+    .qr-code-img .qr-particle,
+    .qr-signature {
         transition: none;
         transform: none;
+    }
+
+    .qr-code-img .qr-particle {
+        opacity: 1;
     }
 }

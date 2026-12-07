@@ -10,11 +10,20 @@ modules retain their square geometry. The three finder rings have a rounded
 outer outline and two-tone centers. Sparse data modules use the accent color.
 The QR SVG is displayed at up to 280px wide. The signature の is a 36px-wide vector trace of the approved reference artwork, outside the quiet zone with 16px additional spacing. Its fill follows the theme accent; Gofun uses the softer #b85f54 accent for both the QR and signature.
 
-On fine-pointer devices, hover or keyboard focus lifts the QR artwork by 2px
-and reduces its opacity to 0.96 over 230ms, matching the existing signature
-lift without fading the signature or moving the link hit area. Reduced motion
-removes the QR movement and transition. The slight hover contrast change
-has not been scan-tested.
+On fine-pointer devices, hover or keyboard focus lifts the QR by 2px,
+fades it to opacity 0.84, and disperses its individual marks with deterministic
+particle offsets. Finder rings and their centers move together. Marks drift
+out over 650ms and return over 850ms, staying inside the transparent SVG
+viewBox. The signature lifts 4px without fading or dispersing; the link hit
+area stays fixed. The resting QR geometry and palette are unchanged.
+
+On touch devices, a 450ms hold activates the same effect; release restores
+the code and consumes the hold's click. Short taps retain native home-link
+navigation. Movement beyond 10px, scrolling, a second pointer, cancellation,
+or loss of visibility cancels the hold. Reduced motion disables particle
+movement and touch-hold activation. Scanning is intended for the resting
+code; dispersed states cannot be relied on for scanning. Browser/device
+gesture testing remains open.
 
 The five theme palettes are defined in css/qr.css. Dark themes use inverted
 polarity to keep the background transparent. Some readers do not support
