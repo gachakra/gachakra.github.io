@@ -24,6 +24,13 @@
     pointer-events: none;
 }
 
+/* Keep the linked wordmark's existing color and typography. */
+.site-title-link {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+}
+
 /* Align the reading to the right edge of Notonza, with a compact,
    evenly spaced group of four characters and a small optical right inset. */
 .site-title-name {
@@ -46,7 +53,7 @@
 }
 
 /* Optically align the Japanese title and tighten the gap to the Latin wordmark. */
-.site-header h1 > span:last-child {
+.site-title-link > span:last-child {
     font-family: 'IBM Plex Sans JP', sans-serif;
     font-size: 0.94em;
     display: inline-block;
@@ -243,6 +250,24 @@ html {
     }
 }
 
+/* The privacy link belongs to the same editorial link vocabulary as QR code,
+   not to the smaller, bold copyright type. */
+.about-website-links,
+.site-footer .footer-policy-link {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: calc(1.6em - 2px);
+}
+
+.site-footer .footer-policy-link {
+    /* Match the six Japanese characters of the copyright name,
+       excluding the trailing period. */
+    font-size: 11.5px;
+    margin: 0 0 8px;
+    transform: translateX(-2px);
+}
+
 /* The copyright is part of the masthead's typographic vocabulary.
    Its characters are included in the Google Fonts text subset. */
 .site-footer {
@@ -266,9 +291,11 @@ html {
 
 /* Keep mobile centered; optically align the desktop center with ん. */
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
-    .copyright {
+    .copyright,
+    .footer-policy-link {
         position: relative;
-        left: calc(1em + 2px);
+        /* Both rows share the original 12px copyright's optical offset. */
+        left: 14px;
     }
 
     .copyright-year {
@@ -280,6 +307,8 @@ html {
 .copyright-year {
     text-align: right;
     overflow-wrap: anywhere;
+    /* Increase only the gap before the publisher name. */
+    transform: translateX(-3px);
 }
 
 .copyright-name {

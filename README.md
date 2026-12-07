@@ -11,8 +11,9 @@ https://notonza.dev/business-card.html
 
 The home page (`index.html`) is the canonical source for the shared header,
 preferences, desktop contact link, mobile ELSEWHERE navigation, EXTERNAL footer
-and their asset references. The QR page (`qr.html`) retains its own content and
-uses the same CSS and JavaScript. Its marked shell regions are synchronized as
+and their asset references. The QR page (`qr.html`) and privacy policy
+(`privacy.html`) retain their own content and use the same shared CSS and
+JavaScript. Their marked shell regions are synchronized as
 static HTML; no runtime fetch or build step is required to serve either page.
 
 After changing shared markup or asset versions on the home page:
@@ -22,4 +23,4 @@ python3 scripts/sync-qr-shell.py
 python3 scripts/sync-qr-shell.py --check
 ```
 
-Commit the updated QR page with the home-page change.
+Commit the updated QR and privacy pages with the home-page change.
