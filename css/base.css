@@ -90,7 +90,7 @@ footer {
 }
 
 .repository-link-mark--github {
-    background: var(--theme-page-text);
+    background: var(--theme-social-monochrome);
     -webkit-mask: url('../image/github-mark.png') center / contain no-repeat;
     mask: url('../image/github-mark.png') center / contain no-repeat;
 }
