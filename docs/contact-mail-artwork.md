@@ -1,6 +1,6 @@
 # Contact mail artwork
 
-The desktop contact link uses the public address printed on the existing business card. The current trial uses the original single-color Bootstrap Icons SVG paths. The marks share the existing social monochrome token (black on light themes, white on dark themes). The envelope uses a 26px SVG box and the plane uses a 22px SVG box, reduced further only if the rail is narrower. The contact is fixed in the viewport on the ELSEWHERE axis at the footer alignment when space permits; it no longer follows scroll progress. Mobile remains deferred.
+The desktop contact link uses the public address printed on the existing business card. The current trial uses the original single-color Bootstrap Icons SVG paths. Both marks use the existing theme accent token. The envelope uses a 24px SVG box and the plane uses a 20px SVG box, reduced further only if the rail is narrower. The contact stays at the bottom of the viewport on the ELSEWHERE axis until the EXTERNAL X link reaches that height, then stays aligned with that link as it moves into view. It never interpolates over the whole scroll range. Short viewports prioritize avoiding overlap with the rail. Mobile remains deferred.
 
 ## Bootstrap Icons
 

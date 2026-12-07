@@ -15,9 +15,9 @@
         place-items: center;
         width: var(--contact-mail-target-width, 44px);
         height: 44px;
-        color: var(--theme-social-monochrome);
+        color: var(--theme-accent);
         text-decoration: none;
-        /* Stationary in the viewport; recompute only on layout changes. */
+        /* Stay at the viewport bottom until the footer row reaches the mark. */
     }
 
     .contact-mail:focus-visible {
@@ -29,8 +29,8 @@
         grid-area: 1 / 1;
         display: grid;
         place-items: center;
-        width: min(26px, 100%);
-        height: 26px;
+        width: min(24px, 100%);
+        height: 24px;
         pointer-events: none;
         transition: opacity 150ms ease;
     }
@@ -40,14 +40,14 @@
         display: block;
         width: 100%;
         height: auto;
-        max-height: 26px;
+        max-height: 24px;
         object-fit: contain;
         margin: 0;
     }
 
     .contact-mail-mark--plane {
         /* Balance the square diagonal silhouette against the envelope. */
-        width: min(22px, 100%);
+        width: min(20px, 100%);
         opacity: 0;
     }
 

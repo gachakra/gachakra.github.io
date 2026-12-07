@@ -18,22 +18,18 @@
         const rail = railX.getBoundingClientRect();
         const footer = footerX.getBoundingClientRect();
         const viewportHeight = document.documentElement.clientHeight;
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewportHeight);
-
-        // One viewport-relative axis, measured from the existing X link.
-        // The final Y is the footer X center at the document's scroll end,
-        // not its current (usually off-screen) viewport position.
-        const start = rail.bottom + halfTarget;
-        const end = footer.top + footer.height / 2 + window.scrollY - maxScroll;
+        // Stay at the viewport bottom until EXTERNAL reaches that height.
+        // Then dock to its actual X-link center, not page scroll progress.
+        const upper = rail.bottom + halfTarget;
         const lower = viewportHeight - halfTarget;
-        if (rail.width <= 0 || start > lower) {
+        const footerCenter = footer.top + footer.height / 2;
+        if (rail.width <= 0 || upper > lower) {
             contact.classList.remove('is-positioned');
             return;
         }
 
-        // When a short viewport leaves insufficient room, avoid the rail
-        // and viewport edges rather than forcing an overlapping alignment.
-        const y = Math.max(start, Math.min(lower, end));
+        // Keep the contact outside the rail even in a short viewport.
+        const y = Math.max(upper, Math.min(lower, footerCenter));
 
         contact.style.setProperty('--contact-mail-x', `${rail.left + rail.width / 2}px`);
         contact.style.setProperty('--contact-mail-y', `${y}px`);
@@ -45,6 +41,7 @@
         if (!frame) frame = requestAnimationFrame(updatePosition);
     }
 
+    window.addEventListener('scroll', schedulePosition, { passive: true });
     window.addEventListener('resize', schedulePosition);
     window.addEventListener('pageshow', schedulePosition);
     desktop.addEventListener('change', schedulePosition);
