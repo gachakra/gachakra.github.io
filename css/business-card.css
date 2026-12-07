@@ -37,15 +37,14 @@
     margin-top: 20px;
 }
 
-/* Bring the front card closer to the masthead while giving the back
-   card a little more space: lift the front 6px and lower the back 6px
-   relative to the preceding layout. */
+/* Bring the front card closer to the masthead and open the gap
+   between the cards without changing their displayed sizes. */
 @media (max-width: 768px) {
     .business-card .images {
-        margin-top: 2px;
+        margin-top: -4px;
     }
 
     .business-card .images > img:first-child {
-        margin-bottom: 44px;
+        margin-bottom: 56px;
     }
 }
