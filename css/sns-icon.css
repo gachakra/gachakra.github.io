@@ -110,7 +110,7 @@
         height: 22px;
     }
 
-    .social-rail-icon:not(.social-rail-icon--instagram) {
+    .social-rail-icon:not(.social-rail-icon--instagram):not(.social-rail-icon--facebook) {
         background: currentColor;
         -webkit-mask: var(--social-icon-image) center / contain no-repeat;
         mask: var(--social-icon-image) center / contain no-repeat;
@@ -120,8 +120,9 @@
         --social-icon-image: url('../image/github-mark.png');
     }
 
+    /* Trial the original white mark without a theme-color mask. */
     .social-rail-icon--facebook {
-        --social-icon-image: url('../image/Facebook_Logo_Secondary.png');
+        background: url('../image/Facebook_Logo_Secondary.png') center / contain no-repeat;
     }
 
     .social-rail-icon--x {
@@ -301,12 +302,12 @@
 
     /* Temporarily mirror the desktop rail and footer color treatments,
        pending the brand-asset review. */
-    .card-social-link img,
+    .card-social-link:not(.card-social-link--facebook) img,
     .sns-icons .footer-social-link:not(.footer-social-link--facebook) img {
         display: none;
     }
 
-    .card-social-link::before,
+    .card-social-link:not(.card-social-link--facebook)::before,
     .sns-icons .footer-social-link:not(.footer-social-link--facebook)::before {
         content: "";
         width: 30px;
@@ -321,10 +322,6 @@
         --mobile-social-image: url('../image/github-mark.png');
     }
 
-    .card-social-link--facebook {
-        --mobile-social-image: url('../image/Facebook_Logo_Secondary.png');
-    }
-
     .card-social-link--x,
     .footer-social-link--x {
         --mobile-social-image: url('../image/x-logo.svg');
@@ -334,7 +331,7 @@
         --mobile-social-image: url('../image/Instagram_Glyph_Gradient-160.png');
     }
 
-    .card-social-link--instagram::before {
+    .card-social-link--instagram:not(.card-social-link--facebook)::before {
         background: url('../image/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
         -webkit-mask: none;
         mask: none;
