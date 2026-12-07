@@ -273,7 +273,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        /* Maintain the previous 208px outer glyph-to-glyph span:
+           30px + 3 * (52px + 7.3333px). */
+        gap: 7.3333px;
         margin: 0;
     }
 
@@ -291,7 +293,7 @@
 
     .card-social .icon-list img,
     .sns-icons .icon-list img {
-        width: 34px;
+        width: 30px;
         max-width: none;
         height: auto;
         margin: 0;
@@ -307,8 +309,8 @@
     .card-social-link::before,
     .sns-icons .footer-social-link:not(.footer-social-link--facebook)::before {
         content: "";
-        width: 34px;
-        height: 34px;
+        width: 30px;
+        height: 30px;
         background: currentColor;
         -webkit-mask: var(--mobile-social-image) center / contain no-repeat;
         mask: var(--mobile-social-image) center / contain no-repeat;
