@@ -10,6 +10,12 @@ modules retain their square geometry. The three finder rings have a rounded
 outer outline and two-tone centers. Sparse data modules use the accent color.
 The QR SVG is displayed at up to 280px wide. The signature の is a 36px-wide vector trace of the approved reference artwork, outside the quiet zone with 16px additional spacing. Its fill follows the theme accent; Gofun uses the softer #b85f54 accent for both the QR and signature.
 
+On fine-pointer devices, hover or keyboard focus lifts the QR artwork by 2px
+and reduces its opacity to 0.96 over 230ms, matching the existing signature
+lift without fading the signature or moving the link hit area. Reduced motion
+removes the QR movement and transition. The slight hover contrast change
+has not been scan-tested.
+
 The five theme palettes are defined in css/qr.css. Dark themes use inverted
 polarity to keep the background transparent. Some readers do not support
 inverted QR; switch to a light theme if scanning fails.

@@ -58,9 +58,19 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-    /* Keep the QR contrast stable on hover; animate the signature instead. */
+    /* Keep the link itself opaque; animate the QR and signature separately. */
     .qr-page-content .qr-code-link[href]:is(:hover, :focus-visible) {
         opacity: 1;
+    }
+
+    .qr-code-link > .qr-code-img {
+        transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1),
+                    opacity 230ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .qr-code-link:is(:hover, :focus-visible) > .qr-code-img {
+        transform: translateY(-2px);
+        opacity: .96;
     }
 
     .qr-signature {
@@ -73,6 +83,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .qr-code-link > .qr-code-img {
+        transition: none;
+    }
+
+    .qr-code-link:is(:hover, :focus-visible) > .qr-code-img {
+        transform: none;
+    }
+
     .qr-code-link:is(:hover, :focus-visible) .qr-signature {
         transition: none;
         transform: none;
