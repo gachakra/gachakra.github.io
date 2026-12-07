@@ -164,3 +164,27 @@ html {
         left: calc(-1 * var(--profile-offset));
     }
 }
+
+/* Close the page with a centered colophon on desktop and a right-aligned
+   one on narrow/touch layouts. Preserve its readable measure and copy. */
+.about-website {
+    text-align: right;
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .container {
+        /* Shared viewport-relative axis for the masthead preferences and
+           footer social links, independent of the centered content width. */
+        --editorial-half-width: 44vw;
+        --editorial-end-extension: 6px;
+    }
+
+    .site-header > .site-preferences {
+        position: relative;
+        left: calc(var(--editorial-half-width) + var(--editorial-end-extension) - 50%);
+    }
+
+    .about-website {
+        text-align: center;
+    }
+}

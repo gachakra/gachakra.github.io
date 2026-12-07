@@ -512,7 +512,9 @@ body.sample-dialog-scroll-frozen {
     }
 
     .project-category-title {
-        padding-bottom: 12px;
+        padding-bottom: 6px;
+        /* Keep the first project's start position while lifting only the rule. */
+        margin-bottom: 36px;
         border-bottom: 1px solid var(--theme-border);
     }
 
@@ -528,7 +530,7 @@ body.sample-dialog-scroll-frozen {
         content: "";
         position: absolute;
         inset-inline: 0;
-        top: -24px;
+        top: -16px;
         border-top: 1px solid var(--theme-border);
     }
 }
