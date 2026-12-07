@@ -13,12 +13,12 @@
     --theme-social-monochrome: #000;
     --theme-accent-background: #395951;
     --theme-facebook-plate-extension: 3px;
-    /* Preserve the envelope while trialing plane palette B2. */
-    --theme-contact-envelope: #354b50;
-    --theme-contact-envelope-bottom: #278c91;
+    /* Contact palette B2: the envelope reuses two of the plane colors. */
     --theme-contact-plane-fold: #354b50;
     --theme-contact-plane-left: #234f70;
     --theme-contact-plane-right: #25909d;
+    --theme-contact-envelope: var(--theme-contact-plane-fold);
+    --theme-contact-envelope-bottom: var(--theme-contact-plane-right);
 }
 
 :root[data-theme="sakura"] {
@@ -32,12 +32,12 @@
     --theme-border: #a98585;
     --theme-monochrome-icon-filter: none;
     --theme-accent-background: #395951;
-    /* Preserve the envelope while trialing plane palette B1. */
-    --theme-contact-envelope: #68405b;
-    --theme-contact-envelope-bottom: #b6527c;
+    /* Contact palette B1: the envelope reuses two of the plane colors. */
     --theme-contact-plane-fold: #68405b;
     --theme-contact-plane-left: #97345f;
     --theme-contact-plane-right: #c14f85;
+    --theme-contact-envelope: var(--theme-contact-plane-fold);
+    --theme-contact-envelope-bottom: var(--theme-contact-plane-right);
 }
 
 :root[data-theme="seiji-a"] {
@@ -49,12 +49,12 @@
     --theme-border: #77998c;
     --theme-monochrome-icon-filter: none;
     --theme-accent-background: #395951;
-    /* Preserve the envelope while trialing plane palette B2. */
-    --theme-contact-envelope: #1c413a;
-    --theme-contact-envelope-bottom: #168b76;
+    /* Contact palette B2: the envelope reuses two of the plane colors. */
     --theme-contact-plane-fold: #1c413a;
     --theme-contact-plane-left: #174a67;
     --theme-contact-plane-right: #16756d;
+    --theme-contact-envelope: var(--theme-contact-plane-fold);
+    --theme-contact-envelope-bottom: var(--theme-contact-plane-right);
 }
 
 :root[data-theme="aitetsu"] {
@@ -68,12 +68,12 @@
     --theme-social-monochrome: #fff;
     --theme-accent-background: transparent;
     --theme-facebook-plate-extension: 0px;
-    /* Preserve the envelope while trialing plane palette B1. */
-    --theme-contact-envelope: #a0ebe3;
-    --theme-contact-envelope-bottom: #29b8bc;
+    /* Contact palette B1: the envelope reuses two of the plane colors. */
     --theme-contact-plane-fold: #719ead;
     --theme-contact-plane-left: #45d9de;
     --theme-contact-plane-right: #b1f2ea;
+    --theme-contact-envelope: var(--theme-contact-plane-right);
+    --theme-contact-envelope-bottom: var(--theme-contact-plane-left);
 }
 
 :root[data-theme="sumi"] {
@@ -87,12 +87,12 @@
     --theme-social-monochrome: #fff;
     --theme-accent-background: transparent;
     --theme-facebook-plate-extension: 0px;
-    /* Preserve the envelope while trialing plane palette B0. */
-    --theme-contact-envelope: #b9ead1;
-    --theme-contact-envelope-bottom: #64bfa3;
+    /* Contact palette B0: the envelope reuses two of the plane colors. */
     --theme-contact-plane-fold: #568d7b;
     --theme-contact-plane-left: #64bfa3;
     --theme-contact-plane-right: #b9ead1;
+    --theme-contact-envelope: var(--theme-contact-plane-right);
+    --theme-contact-envelope-bottom: var(--theme-contact-plane-left);
 }
 
 /* Gallery palettes shared by related page themes. */

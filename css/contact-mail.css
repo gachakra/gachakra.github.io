@@ -29,8 +29,8 @@
         grid-area: 1 / 1;
         display: grid;
         place-items: center;
-        width: min(25px, 100%);
-        height: 25px;
+        width: min(26px, 100%);
+        height: 26px;
         pointer-events: none;
         transition: opacity 150ms ease;
     }
@@ -40,7 +40,7 @@
         display: block;
         width: 100%;
         height: auto;
-        max-height: 25px;
+        max-height: 26px;
         object-fit: contain;
         margin: 0;
     }
@@ -66,13 +66,13 @@
     }
 
     .contact-mail-mark--plane {
-        width: min(40px, 100%);
-        height: 40px;
+        width: min(36px, 100%);
+        height: 36px;
         opacity: 0;
     }
 
     .contact-mail-mark--plane > svg {
-        max-height: 40px;
+        max-height: 36px;
     }
 
     .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--envelope {
