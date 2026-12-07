@@ -534,3 +534,26 @@ body.sample-dialog-scroll-frozen {
         border-top: 1px solid var(--theme-border);
     }
 }
+
+/* Keep category boundaries recognizable in the single-column layout.
+   Move the intra-category separator down by reducing only the space
+   below it, preserving the pause before the next library. */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .project-category-title {
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--theme-border);
+    }
+
+    .software-project + .software-project {
+        margin-top: 51px;
+        padding-top: 13px;
+    }
+}
+
+/* Prefer the platform's color emoji face for the northeast arrow.
+   U+FE0F in the markup requests emoji presentation. */
+.sample-open,
+.sample-source .external-link-mark {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-weight: normal;
+}
