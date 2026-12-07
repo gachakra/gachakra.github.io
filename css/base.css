@@ -172,11 +172,6 @@ a,
     }
 
     .zoomable:is(:hover, :focus-visible) {
-        opacity: .86;
-    }
-
-    /* Slightly stronger feedback for illustrations; keep business cards unchanged. */
-    .mm-columns__img.zoomable:is(:hover, :focus-visible) {
         opacity: .82;
     }
 }
