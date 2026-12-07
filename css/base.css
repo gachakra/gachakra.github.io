@@ -101,6 +101,24 @@ footer {
     background: url('../image/packagist-elephant.png') center / contain no-repeat;
 }
 
+/* Keep the desktop service marks; mobile uses the author's animal
+   motifs instead, with the destination text still providing the name. */
+.repository-link-emoji {
+    display: none;
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .repository-link-mark {
+        display: none;
+    }
+
+    .repository-link-emoji {
+        display: inline;
+        margin-inline-start: .25em;
+        font-size: .9em;
+    }
+}
+
 /* Suppress double-tap zoom on interactive targets, but preserve pinch zoom
    and ordinary scrolling. Do not restrict the viewport's zoom range. */
 button,
