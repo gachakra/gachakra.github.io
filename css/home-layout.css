@@ -196,6 +196,12 @@ html {
         position: relative;
         left: 6px;
     }
+
+    /* Fine-tune the heading independently of the centered prose. */
+    .about-website > h2 {
+        position: relative;
+        left: 2px;
+    }
 }
 
 /* The colophon's two destinations are separate lines, aligned with its
@@ -216,9 +222,9 @@ html {
         margin-inline: auto;
         column-gap: .3em;
         /* Keep the shared word boundary slightly left of the colophon axis,
-           with a further 2px optical adjustment toward the right. */
+           with a further 3px optical adjustment toward the right. */
         position: relative;
-        left: calc(-.5em + 2px);
+        left: calc(-.5em + 3px);
     }
 
     .about-website-links a {
