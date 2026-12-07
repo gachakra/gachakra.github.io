@@ -125,7 +125,7 @@
     .social-rail-icon--facebook {
         width: calc(22px + var(--theme-facebook-plate-extension));
         height: calc(22px + var(--theme-facebook-plate-extension));
-        border-radius: 2px;
+        border-radius: 3px;
         background-color: var(--theme-facebook-plate);
         background-image: url('../image/Facebook_Logo_Secondary.png');
         background-position: center;
@@ -324,7 +324,7 @@
         width: calc(30px + var(--theme-facebook-plate-extension));
         height: calc(30px + var(--theme-facebook-plate-extension));
         padding: calc(var(--theme-facebook-plate-extension) / 2);
-        border-radius: 2px;
+        border-radius: 3px;
         background-color: var(--theme-facebook-plate);
         object-fit: contain;
     }
