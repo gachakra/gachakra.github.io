@@ -172,7 +172,7 @@ a,
     }
 
     .zoomable:is(:hover, :focus-visible) {
-        opacity: .86;
+        opacity: .82;
     }
 }
 

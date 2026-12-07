@@ -133,15 +133,16 @@
 
 /* Animate the inner SVG separately from the entrance transform, so the
    hover target, optical X offset and footer docking coordinates stay fixed. */
-/* Keep the 1.9s ascent and stretch only the descent to 3.1s. */
+/* Keep the 1.9s ascent and 3.1s descent. The stronger easing slows
+   the motion near both turning points without inserting a pause. */
 @keyframes contact-plane-drift {
     0%, 100% { transform: translateY(0); }
-    38% { transform: translateY(-7px); }
+    38% { transform: translateY(-9px); }
 }
 
 @media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane > svg {
-        animation: contact-plane-drift 5s ease-in-out var(--contact-mail-duration) infinite;
+        animation: contact-plane-drift 5s cubic-bezier(0.65, 0, 0.35, 1) var(--contact-mail-duration) infinite;
     }
 }
 
@@ -210,7 +211,7 @@
 
 @media (max-width: 768px), (hover: none), (pointer: coarse) {
     .contact-mail-mobile--plane.is-in-view > svg {
-        animation: contact-plane-drift 5s ease-in-out infinite;
+        animation: contact-plane-drift 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
 }
 
