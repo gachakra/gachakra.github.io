@@ -13,10 +13,12 @@
     --theme-social-monochrome: #000;
     --theme-accent-background: #395951;
     --theme-facebook-plate-extension: 3px;
+    /* Preserve the envelope while trialing plane palette B2. */
+    --theme-contact-envelope: #354b50;
+    --theme-contact-envelope-bottom: #278c91;
     --theme-contact-plane-fold: #354b50;
-    --theme-contact-plane-left: #278c91;
-    --theme-contact-plane-right: #68bdb6;
-    --theme-contact-envelope: var(--theme-contact-plane-fold);
+    --theme-contact-plane-left: #234f70;
+    --theme-contact-plane-right: #25909d;
 }
 
 :root[data-theme="sakura"] {
@@ -30,10 +32,12 @@
     --theme-border: #a98585;
     --theme-monochrome-icon-filter: none;
     --theme-accent-background: #395951;
+    /* Preserve the envelope while trialing plane palette B1. */
+    --theme-contact-envelope: #68405b;
+    --theme-contact-envelope-bottom: #b6527c;
     --theme-contact-plane-fold: #68405b;
-    --theme-contact-plane-left: #b6527c;
-    --theme-contact-plane-right: #e79cb7;
-    --theme-contact-envelope: var(--theme-contact-plane-fold);
+    --theme-contact-plane-left: #97345f;
+    --theme-contact-plane-right: #c14f85;
 }
 
 :root[data-theme="seiji-a"] {
@@ -45,10 +49,12 @@
     --theme-border: #77998c;
     --theme-monochrome-icon-filter: none;
     --theme-accent-background: #395951;
+    /* Preserve the envelope while trialing plane palette B2. */
+    --theme-contact-envelope: #1c413a;
+    --theme-contact-envelope-bottom: #168b76;
     --theme-contact-plane-fold: #1c413a;
-    --theme-contact-plane-left: #168b76;
-    --theme-contact-plane-right: #70ceae;
-    --theme-contact-envelope: var(--theme-contact-plane-fold);
+    --theme-contact-plane-left: #174a67;
+    --theme-contact-plane-right: #16756d;
 }
 
 :root[data-theme="aitetsu"] {
@@ -62,10 +68,12 @@
     --theme-social-monochrome: #fff;
     --theme-accent-background: transparent;
     --theme-facebook-plate-extension: 0px;
-    --theme-contact-plane-fold: #527f8a;
-    --theme-contact-plane-left: #29b8bc;
-    --theme-contact-plane-right: #a0ebe3;
-    --theme-contact-envelope: var(--theme-contact-plane-right);
+    /* Preserve the envelope while trialing plane palette B1. */
+    --theme-contact-envelope: #a0ebe3;
+    --theme-contact-envelope-bottom: #29b8bc;
+    --theme-contact-plane-fold: #719ead;
+    --theme-contact-plane-left: #45d9de;
+    --theme-contact-plane-right: #b1f2ea;
 }
 
 :root[data-theme="sumi"] {
@@ -79,10 +87,12 @@
     --theme-social-monochrome: #fff;
     --theme-accent-background: transparent;
     --theme-facebook-plate-extension: 0px;
+    /* Preserve the envelope while trialing plane palette B0. */
+    --theme-contact-envelope: #b9ead1;
+    --theme-contact-envelope-bottom: #64bfa3;
     --theme-contact-plane-fold: #568d7b;
     --theme-contact-plane-left: #64bfa3;
     --theme-contact-plane-right: #b9ead1;
-    --theme-contact-envelope: var(--theme-contact-plane-right);
 }
 
 /* Gallery palettes shared by related page themes. */

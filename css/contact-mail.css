@@ -49,7 +49,10 @@
         transform: translateY(-1px);
     }
 
-    .contact-mail-envelope-bottom,
+    .contact-mail-envelope-bottom {
+        fill: var(--theme-contact-envelope-bottom);
+    }
+
     .contact-mail-plane-left {
         fill: var(--theme-contact-plane-left);
     }
@@ -63,13 +66,13 @@
     }
 
     .contact-mail-mark--plane {
-        width: min(30px, 100%);
-        height: 30px;
+        width: min(40px, 100%);
+        height: 40px;
         opacity: 0;
     }
 
     .contact-mail-mark--plane > svg {
-        max-height: 30px;
+        max-height: 40px;
     }
 
     .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--envelope {

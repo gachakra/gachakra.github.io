@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="js/theme.js"></script>
-    <link href="css/theme.css?v=15" rel="stylesheet" type="text/css"/>
+    <link href="css/theme.css?v=16" rel="stylesheet" type="text/css"/>
     <link href="css/base.css?v=2" rel="stylesheet" type="text/css"/>
     <link href="css/business-card.css?v=4" rel="stylesheet" type="text/css"/>
     <link href="css/home-layout.css?v=8" rel="stylesheet" type="text/css"/>
@@ -16,7 +16,7 @@
     <link href="css/software-projects.css" rel="stylesheet" type="text/css"/>
     <link href="css/language.css" rel="stylesheet" type="text/css"/>
     <link href="css/sns-icon.css?v=16" rel="stylesheet" type="text/css"/>
-    <link href="css/contact-mail.css?v=12" rel="stylesheet" type="text/css"/>
+    <link href="css/contact-mail.css?v=13" rel="stylesheet" type="text/css"/>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;700&amp;display=swap&amp;text=%E3%81%AE%E3%81%A8%E3%82%93%E3%81%96%E5%95%86%E6%9C%83%C2%A9%20203%E2%80%936.Alrightsevd" rel="stylesheet">
     <link rel="stylesheet" href="https://use.typekit.net/jic7qdw.css">
 </head>
@@ -77,17 +77,10 @@
         </span>
         <span class="contact-mail-mark contact-mail-mark--plane" aria-hidden="true">
             <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <defs>
-                    <mask id="contact-mail-plane-crease" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" style="mask-type:luminance">
-                        <rect width="24" height="24" fill="white"/>
-                        <path d="M7.9 15.18 L21.85 4.656" fill="none" stroke="black" stroke-width="0.9" stroke-linecap="round"/>
-                    </mask>
-                </defs>
-                <g mask="url(#contact-mail-plane-crease)">
-                    <path class="contact-mail-plane-left" d="M.75 11.1 23.25 3.6 8.2 14.95.75 11.65Q.2 11.35.75 11.1Z"/>
-                    <path class="contact-mail-plane-fold" d="M23.25 3.6 8.2 14.95 8.9 19.65Q8.96 20.0 9.25 19.7L11.15 17.75 12.0 14.7Z"/>
-                    <path class="contact-mail-plane-right" d="M23.25 3.6 12 14.7 11.15 17.75 17.1 20.25Q17.45 20.45 17.58 20.03Z"/>
-                </g>
+                <!-- The separated wing paths leave a transparent crease through the nose. -->
+                <path class="contact-mail-plane-left" d="M.85 9.75 L22.15 3.97 L8.2 14.5 L.85 10.5 Q.15 10.12 .85 9.75Z"/>
+                <path class="contact-mail-plane-fold" d="M22.95 4.8 L9.1 15.25 L9.65 18.9 Q9.73 19.4 10.08 19.03 L11.35 17.42 L12.1 14.85Z"/>
+                <path class="contact-mail-plane-right" d="M23.1 4.67 L12.1 14.85 L11.35 17.42 L18.9 21.15 Q19.5 21.4 19.65 20.85Z"/>
             </svg>
         </span>
     </a>
