@@ -240,9 +240,9 @@ html {
    Its characters are included in the Google Fonts text subset. */
 .site-footer {
     font-family: 'IBM Plex Sans JP', sans-serif;
-    font-weight: 400;
+    font-weight: 700;
 }
 
 .site-footer p {
-    font-size: 14px;
+    font-size: 12px;
 }
