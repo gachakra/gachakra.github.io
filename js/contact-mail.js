@@ -7,6 +7,7 @@
     const desktop = window.matchMedia('(min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine)');
     const halfTarget = 22;
     const bottomInset = 12;
+    const footerOpticalOffset = 2;
     let frame = 0;
 
     function updatePosition() {
@@ -20,7 +21,7 @@
         const footer = footerX.getBoundingClientRect();
         const viewportHeight = document.documentElement.clientHeight;
         // Stay at the viewport bottom until EXTERNAL reaches that height.
-        // Then dock to its actual X-link center, not page scroll progress.
+        // Then dock just below its X-link center for optical alignment.
         const upper = rail.bottom + halfTarget;
         const lower = viewportHeight - halfTarget;
         const footerCenter = footer.top + footer.height / 2;
@@ -33,7 +34,7 @@
         // Raise the resting position slightly, without sacrificing the
         // existing clearance when the viewport is too short.
         const restingY = Math.max(upper, lower - bottomInset);
-        const y = Math.max(upper, Math.min(restingY, footerCenter));
+        const y = Math.max(upper, Math.min(restingY, footerCenter + footerOpticalOffset));
 
         contact.style.setProperty('--contact-mail-x', `${rail.left + rail.width / 2}px`);
         contact.style.setProperty('--contact-mail-y', `${y}px`);

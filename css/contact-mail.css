@@ -24,7 +24,7 @@
        shared accent used by other controls. */
     :root:not([data-theme]) .contact-mail,
     :root[data-theme="gofun"] .contact-mail {
-        --contact-mail-color: #283b44;
+        --contact-mail-color: #354b50;
     }
 
     .contact-mail:focus-visible {
