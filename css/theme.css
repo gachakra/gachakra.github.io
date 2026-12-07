@@ -13,6 +13,9 @@
     --theme-social-monochrome: #000;
     --theme-accent-background: #395951;
     --theme-facebook-plate-extension: 3px;
+    --theme-contact-mail-flap: #395951;
+    --theme-contact-mail-face: #afc9bf;
+    --theme-contact-mail-fold: #77998c;
 }
 
 :root[data-theme="sakura"] {
@@ -26,6 +29,9 @@
     --theme-border: #a98585;
     --theme-monochrome-icon-filter: none;
     --theme-accent-background: #395951;
+    --theme-contact-mail-flap: #68405b;
+    --theme-contact-mail-face: #cda9b5;
+    --theme-contact-mail-fold: #a98585;
 }
 
 :root[data-theme="seiji-a"] {
@@ -37,6 +43,9 @@
     --theme-border: #77998c;
     --theme-monochrome-icon-filter: none;
     --theme-accent-background: #395951;
+    --theme-contact-mail-flap: #1c413a;
+    --theme-contact-mail-face: #e0eae4;
+    --theme-contact-mail-fold: #77998c;
 }
 
 :root[data-theme="aitetsu"] {
@@ -50,6 +59,9 @@
     --theme-social-monochrome: #fff;
     --theme-accent-background: transparent;
     --theme-facebook-plate-extension: 0px;
+    --theme-contact-mail-flap: #e4e9eb;
+    --theme-contact-mail-face: #526c76;
+    --theme-contact-mail-fold: #92c7c3;
 }
 
 :root[data-theme="sumi"] {
@@ -63,6 +75,9 @@
     --theme-social-monochrome: #fff;
     --theme-accent-background: transparent;
     --theme-facebook-plate-extension: 0px;
+    --theme-contact-mail-flap: #e5e3de;
+    --theme-contact-mail-face: #777773;
+    --theme-contact-mail-fold: #a6c8b5;
 }
 
 /* Gallery palettes shared by related page themes. */
