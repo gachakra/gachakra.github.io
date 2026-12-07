@@ -530,7 +530,7 @@ body.sample-dialog-scroll-frozen {
         content: "";
         position: absolute;
         inset-inline: 0;
-        top: -6px;
+        top: -11px;
         border-top: 1px solid var(--theme-border);
     }
 }
