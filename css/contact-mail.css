@@ -1,7 +1,25 @@
 /* Independent contact action: share the editorial rail's axis without
    changing the layout or order of the existing social links. */
-.contact-mail {
+.contact-mail,
+.contact-mail-mobile {
     display: none;
+}
+
+/* The two mobile links and the desktop link use the same theme palette. */
+.contact-mail-envelope-bottom {
+    fill: var(--theme-contact-envelope-bottom);
+}
+
+.contact-mail-plane-left {
+    fill: var(--theme-contact-plane-left);
+}
+
+.contact-mail-plane-right {
+    fill: var(--theme-contact-plane-right);
+}
+
+.contact-mail-plane-fold {
+    fill: var(--theme-contact-plane-fold);
 }
 
 @media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) {
@@ -34,7 +52,7 @@
     .contact-mail-address {
         position: absolute;
         bottom: 100%;
-        left: 50%;
+        left: calc(50% + 0.5px);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -44,7 +62,7 @@
         writing-mode: vertical-rl;
         text-orientation: sideways;
         white-space: nowrap;
-        font-size: 11px;
+        font-size: 11.5px;
         font-weight: 400;
         line-height: 1;
         letter-spacing: 0.2em;
@@ -89,22 +107,6 @@
         margin: 0;
     }
 
-    .contact-mail-envelope-bottom {
-        fill: var(--theme-contact-envelope-bottom);
-    }
-
-    .contact-mail-plane-left {
-        fill: var(--theme-contact-plane-left);
-    }
-
-    .contact-mail-plane-right {
-        fill: var(--theme-contact-plane-right);
-    }
-
-    .contact-mail-plane-fold {
-        fill: var(--theme-contact-plane-fold);
-    }
-
     .contact-mail-mark--plane {
         width: min(32.5px, 100%);
         height: 32.5px;
@@ -121,6 +123,49 @@
 
     .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane {
         opacity: 1;
+    }
+}
+
+/* On mobile/touch layouts the contact actions occupy their own rows.
+   Preserve the social icon centers and let the following content move down
+   in normal flow, rather than overlaying the profile or footer. */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .contact-mail-mobile {
+        display: grid;
+        place-items: center;
+        box-sizing: border-box;
+        flex: 0 0 auto;
+        width: 52px;
+        height: 52px;
+        margin-inline: auto;
+        color: var(--theme-contact-envelope);
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .contact-mail-mobile:focus-visible {
+        outline: 2px solid var(--theme-accent);
+        outline-offset: -2px;
+    }
+
+    .contact-mail-mobile > svg {
+        display: block;
+        width: 30px;
+        height: auto;
+        margin: 0;
+        pointer-events: none;
+    }
+
+    .contact-mail-mobile--envelope {
+        margin-top: 8px;
+    }
+
+    .contact-mail-mobile--plane {
+        margin-bottom: 8px;
+    }
+
+    .contact-mail-mobile--plane > svg {
+        width: 38px;
     }
 }
 

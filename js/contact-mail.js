@@ -63,7 +63,7 @@
     // Normal hover/focus enables native link activation; this fallback
     // covers direct activation before a destination has been assigned.
     function openMail(event) {
-        if (contact.hasAttribute('href')) return;
+        if (event.currentTarget.hasAttribute('href')) return;
         event.preventDefault();
         window.location.href = `mailto:${getAddress()}`;
     }
@@ -76,6 +76,15 @@
     contact.addEventListener('keydown', event => {
         if (event.key === 'Enter' && !event.repeat) openMail(event);
     });
+
+    // Touch layouts have two static visual marks. Both activate the same
+    // on-demand destination without placing the complete address in the DOM.
+    for (const link of document.querySelectorAll('.contact-mail-mobile')) {
+        link.addEventListener('click', openMail);
+        link.addEventListener('keydown', event => {
+            if (event.key === 'Enter' && !event.repeat) openMail(event);
+        });
+    }
 
     function setFooterExtension(value) {
         if (Math.abs(value - footerExtension) < 0.1) return;
