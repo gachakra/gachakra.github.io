@@ -258,6 +258,7 @@ html {
        excluding the trailing period. */
     font-size: 11.5px;
     margin: 0 0 8px;
+    transform: translateX(-1px);
 }
 
 /* The copyright is part of the masthead's typographic vocabulary.
