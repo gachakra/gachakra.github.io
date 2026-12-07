@@ -16,6 +16,13 @@
         width: var(--contact-mail-target-width, 44px);
         height: 44px;
         color: var(--theme-page-text);
+        --contact-mail-face: var(--theme-border);
+        --contact-mail-fold: var(--theme-accent);
+        --contact-mail-flap: var(--theme-page-text);
+        --contact-mail-seam: var(--theme-page-background);
+        /* Derive the paper tones from the active page palette. */
+        --contact-mail-face: color-mix(in srgb, var(--theme-page-text) 50%, var(--theme-page-background));
+        --contact-mail-fold: color-mix(in srgb, var(--theme-accent) 70%, var(--theme-page-text));
         text-decoration: none;
         /* Stationary in the viewport; recompute only on layout changes. */
     }
@@ -35,8 +42,7 @@
         transition: opacity 150ms ease;
     }
 
-    .contact-mail-mark > svg,
-    .contact-mail-mark > img {
+    .contact-mail-mark > svg {
         grid-area: 1 / 1;
         display: block;
         width: 100%;
@@ -46,15 +52,16 @@
         margin: 0;
     }
 
-    /* The local artwork is optional during the draft; never show broken
-       images or recolor the supplied PNG files. */
-    .contact-mail-mark > img,
-    .contact-mail-mark.has-artwork > svg {
-        visibility: hidden;
-    }
+    .contact-mail-face { fill: var(--contact-mail-face); }
+    .contact-mail-fold { fill: var(--contact-mail-fold); }
+    .contact-mail-flap { fill: var(--contact-mail-flap); }
 
-    .contact-mail-mark.has-artwork > img {
-        visibility: visible;
+    .contact-mail-seam {
+        fill: none;
+        stroke: var(--contact-mail-seam);
+        stroke-width: 0.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
     }
 
     .contact-mail-mark--plane {

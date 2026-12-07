@@ -7,16 +7,6 @@
     const desktop = window.matchMedia('(min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine)');
     const halfTarget = 22;
     let frame = 0;
-    let artworkRequested = false;
-
-    function loadArtwork() {
-        if (artworkRequested) return;
-        artworkRequested = true;
-        for (const img of contact.querySelectorAll('img[data-src]')) {
-            img.addEventListener('load', () => img.parentElement.classList.add('has-artwork'), { once: true });
-            img.src = img.dataset.src;
-        }
-    }
 
     function updatePosition() {
         frame = 0;
@@ -49,7 +39,6 @@
         contact.style.setProperty('--contact-mail-y', `${y}px`);
         contact.style.setProperty('--contact-mail-target-width', `${rail.width}px`);
         contact.classList.add('is-positioned');
-        loadArtwork();
     }
 
     function schedulePosition() {
