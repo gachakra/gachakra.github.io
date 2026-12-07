@@ -79,6 +79,28 @@ footer {
     text-decoration: none;
 }
 
+/* Repository destinations retain their text labels. The small marks
+   identify the service rather than serving as separate touch targets. */
+.repository-link-mark {
+    display: inline-block;
+    width: .9em;
+    height: .9em;
+    margin-inline-start: .3em;
+    vertical-align: -.08em;
+}
+
+.repository-link-mark--github {
+    background: var(--theme-page-text);
+    -webkit-mask: url('../image/github-mark.png') center / contain no-repeat;
+    mask: url('../image/github-mark.png') center / contain no-repeat;
+}
+
+.repository-link-mark--packagist {
+    width: 1em;
+    height: 1em;
+    background: url('../image/packagist-elephant.png') center / contain no-repeat;
+}
+
 /* Suppress double-tap zoom on interactive targets, but preserve pinch zoom
    and ordinary scrolling. Do not restrict the viewport's zoom range. */
 button,
