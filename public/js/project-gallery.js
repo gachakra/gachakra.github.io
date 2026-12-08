@@ -47,22 +47,27 @@
         }
     }
 
-    document.querySelectorAll('[data-sample]').forEach(card => {
-        card.addEventListener('click', () => {
-            const template = document.getElementById(card.dataset.sample);
-            if (!(template instanceof HTMLTemplateElement) || dialog.open) return;
+    // React may replace a preview button during hydration or refresh.
+    // Resolve the current button on click instead of retaining an initial DOM snapshot.
+    document.addEventListener('click', event => {
+        const card = event.target instanceof Element
+            ? event.target.closest('button[data-sample]')
+            : null;
+        if (!(card instanceof HTMLButtonElement) || !card.closest('.sample-gallery') || dialog.open) return;
 
-            opener = card;
-            title.textContent = card.dataset.sampleTitle;
-            content.replaceChildren(template.content.cloneNode(true));
-            localizeSample();
-            copy.hidden = !content.querySelector('pre code');
-            status.textContent = '';
-            const scrollPosition = { x: window.scrollX, y: window.scrollY };
-            dialog.showModal();
-            lockPageScroll(scrollPosition);
-            title.focus({ preventScroll: true });
-        });
+        const template = document.getElementById(card.dataset.sample);
+        if (!(template instanceof HTMLTemplateElement)) return;
+
+        opener = card;
+        title.textContent = card.dataset.sampleTitle;
+        content.replaceChildren(template.content.cloneNode(true));
+        localizeSample();
+        copy.hidden = !content.querySelector('pre code');
+        status.textContent = '';
+        const scrollPosition = { x: window.scrollX, y: window.scrollY };
+        dialog.showModal();
+        lockPageScroll(scrollPosition);
+        title.focus({ preventScroll: true });
     });
 
     close.addEventListener('click', () => dialog.close());
