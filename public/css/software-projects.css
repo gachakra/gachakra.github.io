@@ -169,9 +169,9 @@
   grid-template-columns: minmax(82px, .4fr) minmax(0, 1fr) minmax(82px, .4fr);
   grid-template-areas: "error flow value";
   align-items: stretch;
-  gap: 8px;
+  gap: 20px;
   width: 100%;
-  max-width: 418px;
+  max-width: 442px;
   margin-inline: auto;
 }
 
@@ -230,6 +230,7 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "flow" "error" "value";
     gap: 6px;
+    max-width: 418px;
   }
 
   .architecture-concept .concept-flow {
