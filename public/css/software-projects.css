@@ -152,8 +152,10 @@
 }
 
 /* 3段の実行 Flow と、全段を横断する2つの Semantics を別の軸で表す。 */
+/* 横向きのラベルも切らずに収めるため、この Preview の高さは内容に従う。 */
 .sample-card.sample-card--architecture {
-  min-height: min-content;
+  aspect-ratio: auto;
+  min-height: 0;
 }
 
 .sample-card--architecture .sample-preview {
@@ -164,16 +166,16 @@
 
 .architecture-concept {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(82px, .34fr) minmax(68px, .26fr);
+  grid-template-columns: minmax(0, 1fr) 60px 42px;
   align-items: stretch;
   gap: 8px;
   width: 100%;
-  max-width: 600px;
+  max-width: 418px;
   margin-inline: auto;
 }
 
 .architecture-concept .concept-flow {
-  justify-content: center;
+  justify-content: space-between;
   min-width: 0;
 }
 
@@ -183,7 +185,7 @@
 
 .concept-semantics {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
   min-width: 0;
   padding: 5px 4px;
@@ -193,6 +195,17 @@
   font-size: 11px;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+/* 回転 Transform ではなく縦方向の文字組みで、Layout に文字の長さを反映する。 */
+.concept-semantics-label {
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  white-space: nowrap;
+}
+
+.concept-semantics-label > span {
+  display: block;
 }
 
 .concept-semantics--error {
@@ -219,10 +232,20 @@
 
   .architecture-concept .concept-flow {
     margin-bottom: 4px;
+    justify-content: center;
   }
 
   .concept-semantics {
     display: block;
+  }
+
+  .concept-semantics-label {
+    writing-mode: horizontal-tb;
+    white-space: normal;
+  }
+
+  .concept-semantics-label > span {
+    display: inline;
   }
 }
 

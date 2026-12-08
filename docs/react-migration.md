@@ -21,7 +21,7 @@ Published image assets are organized under `public/image/artworks/`, `public/ima
 
 The existing sample templates and highlighted code previews preserve authored HTML and whitespace; they contain repository-authored content only, not untrusted HTML. Their data/rendering separation can be refined once the interactive sample design is decided.
 
-The Architecture Concept trial shares one authored diagram markup between the preview and legacy dialog. Its three-step CQ flow remains the central process; End-to-End Error Semantics & Traceability and End-to-End Value Semantics are independent cross-cutting principles, based on the Nuxt reference README. The initial desktop arrangement places both bars to the right of the flow; narrow and touch-first layouts place them below. This is a static layout trial, not the final animation or React dialog migration.
+The Architecture Concept trial shares one authored diagram markup between the preview and legacy dialog. Its three-step CQ flow remains the central process; End-to-End Error Semantics & Traceability and End-to-End Value Semantics are independent cross-cutting principles, based on the Nuxt reference README. The desktop arrangement places both bars to the right of the flow with sideways text (Error in two lines, Value in one); narrow and touch-first layouts place them below with horizontal text. The concept preview uses content-driven height so the labels are not constrained by the original fixed aspect ratio. This is a static layout trial, not the final animation or React dialog migration.
 
 ## Local verification
 
