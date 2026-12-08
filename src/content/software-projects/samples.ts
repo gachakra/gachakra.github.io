@@ -1,3 +1,22 @@
+// The concept diagram is shared by the preview and the legacy dialog template.
+export const architectureConceptMarkup = `
+  <span class="architecture-concept">
+    <span class="concept-flow">
+      <span class="concept-node">Imperative CQ UseCases</span>
+      <span class="concept-arrow" aria-hidden="true">↓</span>
+      <span class="concept-node">Reactive Execution State</span>
+      <span class="concept-arrow" aria-hidden="true">↓</span>
+      <span class="concept-node">Declarative UI</span>
+    </span>
+    <span class="concept-semantics concept-semantics--error">
+      <span>End-to-End</span> <span>Error</span> <span>Semantics &amp;</span> <span>Traceability</span>
+    </span>
+    <span class="concept-semantics concept-semantics--value">
+      <span>End-to-End</span> <span>Value</span> <span>Semantics</span>
+    </span>
+  </span>
+`
+
 // Authored static sample markup. Keep whitespace for code display and copying.
 export const samples = [
   {
@@ -22,7 +41,7 @@ export const samples = [
   },
   {
     "id": "sample-architecture",
-    "html": "\n    <div class=\"sample-diagram\"><span class=\"concept-flow\"><span class=\"concept-node\">Imperative CQ UseCases</span><span class=\"concept-arrow\">↓</span><span class=\"concept-node\">Reactive Execution State</span><span class=\"concept-arrow\">↓</span><span class=\"concept-node\">Declarative UI</span></span></div>\n    <p class=\"sample-source\"><a href=\"https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture/blob/main/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">Source on GitHub<span class=\"external-link-mark\" aria-hidden=\"true\">↗️</span></a></p>\n"
+    "html": `\n    <div class="sample-diagram">${architectureConceptMarkup}</div>\n    <p class="sample-source"><a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
   },
   {
     "id": "sample-uri-components",

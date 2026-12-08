@@ -1,3 +1,5 @@
+import { architectureConceptMarkup } from '@/content/software-projects/samples'
+
 export function SoftwareProjects() {
   return (
       <section className="software-projects inner-container" aria-labelledby="software-projects-title">
@@ -65,22 +67,17 @@ export function SoftwareProjects() {
             <div className="sample-gallery" aria-label="Architecture samples">
               <button
                   type="button"
-                  className="sample-card sample-card--wide"
+                  className="sample-card sample-card--wide sample-card--architecture"
                   data-sample="sample-architecture"
                   data-sample-title="Architecture Concept"
                   aria-haspopup="dialog"
               >
                 <span className="sample-kicker">Concept diagram</span>
                 <span className="sample-title">Architecture Concept</span>
-                <span className="sample-preview" aria-hidden="true">
-                  <span className="concept-flow">
-                    <span className="concept-node">Imperative CQ UseCases</span>
-                    <span className="concept-arrow">↓</span>
-                    <span className="concept-node">Reactive Execution State</span>
-                    <span className="concept-arrow">↓</span>
-                    <span className="concept-node">Declarative UI</span>
-                  </span>
-                </span>
+                <span className="sample-preview"
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={{ __html: architectureConceptMarkup }}
+                />
                 <span className="sample-open" aria-hidden="true">↗️</span>
               </button>
 

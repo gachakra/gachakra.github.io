@@ -151,6 +151,81 @@
     line-height: 1;
 }
 
+/* 3段の実行 Flow と、全段を横断する2つの Semantics を別の軸で表す。 */
+.sample-card.sample-card--architecture {
+  min-height: min-content;
+}
+
+.sample-card--architecture .sample-preview {
+  flex: 1 0 auto;
+  min-height: min-content;
+  overflow: visible;
+}
+
+.architecture-concept {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(82px, .34fr) minmax(68px, .26fr);
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.architecture-concept .concept-flow {
+  justify-content: center;
+  min-width: 0;
+}
+
+.architecture-concept .concept-node {
+  overflow-wrap: anywhere;
+}
+
+.concept-semantics {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 5px 4px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.concept-semantics--error {
+  color: var(--theme-syntax-keyword);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.concept-semantics--value {
+  color: var(--theme-syntax-variable);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.sample-diagram .concept-semantics {
+  font-size: 14px;
+  padding: 8px 6px;
+}
+
+/* Touch-first / narrow viewport では横長の Bar とし、全文を必要に応じて折り返す。 */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .architecture-concept {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .architecture-concept .concept-flow {
+    margin-bottom: 4px;
+  }
+
+  .concept-semantics {
+    display: block;
+  }
+}
+
 .enum-abstractions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
