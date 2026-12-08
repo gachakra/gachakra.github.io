@@ -91,14 +91,14 @@ footer {
 
 .repository-link-mark--github {
     background: var(--theme-social-monochrome);
-    -webkit-mask: url('../image/github-mark.png') center / contain no-repeat;
-    mask: url('../image/github-mark.png') center / contain no-repeat;
+    -webkit-mask: url('../image/brands/github-mark.png') center / contain no-repeat;
+    mask: url('../image/brands/github-mark.png') center / contain no-repeat;
 }
 
 .repository-link-mark--packagist {
     width: 1em;
     height: 1em;
-    background: url('../image/packagist-elephant.png') center / contain no-repeat;
+    background: url('../image/brands/packagist-elephant.png') center / contain no-repeat;
 }
 
 /* Keep the desktop service marks; mobile uses the author's animal

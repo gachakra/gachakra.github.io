@@ -10,7 +10,7 @@ export function Elsewhere() {
              target="_blank"
              rel="noopener noreferrer"
           >
-            <img src="/image/github-mark.png"
+            <img src="/image/brands/github-mark.png"
                  loading="lazy"
                  decoding="async"
                  alt="GitHub"
@@ -23,7 +23,7 @@ export function Elsewhere() {
              target="_blank"
              rel="noopener noreferrer"
           >
-            <img src="/image/Instagram_Glyph_Gradient-160.png"
+            <img src="/image/brands/Instagram_Glyph_Gradient-160.png"
                  loading="lazy"
                  decoding="async"
                  alt="Instagram"
@@ -35,7 +35,7 @@ export function Elsewhere() {
              target="_blank"
              rel="noopener noreferrer"
           >
-            <img src="/image/Facebook_Logo_Secondary.png"
+            <img src="/image/brands/Facebook_Logo_Secondary.png"
                  loading="lazy"
                  decoding="async"
                  alt="Facebook"
@@ -47,7 +47,7 @@ export function Elsewhere() {
              target="_blank"
              rel="noopener noreferrer"
           >
-            <img src="/image/x-logo.svg"
+            <img src="/image/brands/x-logo.svg"
                  loading="lazy"
                  decoding="async"
                  alt="X"

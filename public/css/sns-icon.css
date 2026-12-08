@@ -117,7 +117,7 @@
     }
 
     .social-rail-icon--github {
-        --social-icon-image: url('../image/github-mark.png');
+        --social-icon-image: url('../image/brands/github-mark.png');
     }
 
     /* A quiet background plane, slightly larger than the adjacent mark
@@ -127,20 +127,20 @@
         height: calc(20px + var(--theme-facebook-plate-extension));
         border-radius: 3px;
         background-color: var(--theme-accent-background);
-        background-image: url('../image/Facebook_Logo_Secondary.png');
+        background-image: url('../image/brands/Facebook_Logo_Secondary.png');
         background-position: center;
         background-size: 20px 20px;
         background-repeat: no-repeat;
     }
 
     .social-rail-icon--x {
-        --social-icon-image: url('../image/x-logo.svg');
+        --social-icon-image: url('../image/brands/x-logo.svg');
         width: 20px;
         height: 20px;
     }
 
     .social-rail-icon--instagram {
-        background: url('../image/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
+        background: url('../image/brands/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
         filter: var(--theme-social-instagram-filter, none);
     }
 }
@@ -264,15 +264,15 @@
     }
 
     .footer-social-link--github {
-        --footer-icon-image: url('../image/github-mark.png');
+        --footer-icon-image: url('../image/brands/github-mark.png');
     }
 
     .footer-social-link--instagram {
-        --footer-icon-image: url('../image/Instagram_Glyph_Gradient-160.png');
+        --footer-icon-image: url('../image/brands/Instagram_Glyph_Gradient-160.png');
     }
 
     .footer-social-link--x {
-        --footer-icon-image: url('../image/x-logo.svg');
+        --footer-icon-image: url('../image/brands/x-logo.svg');
     }
 
     .footer-social-link--x:not(.footer-social-link--facebook)::before {
@@ -363,12 +363,12 @@
 
     .card-social-link--github,
     .footer-social-link--github {
-        --mobile-social-image: url('../image/github-mark.png');
+        --mobile-social-image: url('../image/brands/github-mark.png');
     }
 
     .card-social-link--x,
     .footer-social-link--x {
-        --mobile-social-image: url('../image/x-logo.svg');
+        --mobile-social-image: url('../image/brands/x-logo.svg');
     }
 
     .card-social-link--x:not(.card-social-link--facebook)::before,
@@ -378,11 +378,11 @@
     }
 
     .footer-social-link--instagram {
-        --mobile-social-image: url('../image/Instagram_Glyph_Gradient-160.png');
+        --mobile-social-image: url('../image/brands/Instagram_Glyph_Gradient-160.png');
     }
 
     .card-social-link--instagram:not(.card-social-link--facebook)::before {
-        background: url('../image/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
+        background: url('../image/brands/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
         -webkit-mask: none;
         mask: none;
         filter: var(--theme-social-instagram-filter, none);

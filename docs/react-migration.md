@@ -17,6 +17,8 @@ No CQ execution framework, repository abstractions, generic hook directory or ex
 
 The existing root HTML/CSS/JS/image tree remains as a temporary reference and unchanged legacy build during migration. Next pages render React components; the public CSS and assets initially reuse the existing blobs, without image conversion. The Theme switch is React-owned; language, contact, QR, viewer, and gallery interactions temporarily retain the legacy document-lifetime scripts behind a client bootstrap. This bridge requires ordinary full-document anchors, and is not the final lifecycle architecture. Do not add new feature code to the bridge. Replace each legacy interaction with its owning React component/hook and remove the corresponding copied script. Do not maintain the two versions indefinitely.
 
+Published image assets are organized under `public/image/artworks/`, `public/image/business-card/`, and `public/image/brands/`. The unidentified existing `2147f5eb606cba20f0da8292934098dfc68ea68e.png` is retained at its previous location until its purpose is established. The old root image tree is unchanged; existing individual image URLs will change when the React export becomes the production site. The page URLs remain unchanged.
+
 The existing sample templates and highlighted code previews preserve authored HTML and whitespace; they contain repository-authored content only, not untrusted HTML. Their data/rendering separation can be refined once the interactive sample design is decided.
 
 ## Local verification
@@ -29,7 +31,7 @@ npm run typecheck
 python3 -m http.server 8081 --bind 127.0.0.1 --directory out
 ```
 
-Stop the development server before starting the static server on the same port. Next dev serves `/qr` and `/privacy`; static export is intended to serve `/qr.html` and `/privacy.html`, plus the existing `/business-card.html` redirect. Confirm actual output and direct loads before release. The dependency lockfile is committed; build/browser verification must be recorded separately. The legacy artwork optimizer still targets the reference HTML and must be adapted to the content manifest/public paths before release; never place original artwork in `public/`.
+Stop the development server before starting the static server on the same port. Next dev serves `/qr` and `/privacy`; static export is intended to serve `/qr.html` and `/privacy.html`, plus the existing `/business-card.html` redirect. Confirm actual output and direct loads before release. The dependency lockfile is committed; build/browser verification must be recorded separately. The artwork optimizer targets the React gallery manifest and `public/image/artworks/`; original PNGs must remain outside the repository. Regeneration with the original artworks is not yet verified. See [Artwork image optimization](artwork-image-optimization.md).
 
 Pages publishing settings and main remain unchanged. The deployment workflow is prepared, but the first production release and publishing-source switch require Owner approval. Verify URL compatibility, original QR matrix, fonts, layouts, five themes, languages, contact, dialog/viewer, reduced motion, keyboard/touch and production-only analytics before promotion. Analytics consent/withdrawal remains unresolved; this migration does not claim legal compliance.
 
