@@ -45,14 +45,14 @@ export function createNuxtExecutionSequence(preview: HTMLElement, code: HTMLElem
     const fresh = blockBounds.filter(block => block.top < end && !revealed.has(block.element))
 
     // Block Reveal と表示範囲の拡張は並行して行う。
-    const revealDuration = Math.max(.48, .48 + (fresh.length - 1) * .28)
+    const revealDuration = Math.max(.72, .72 + (fresh.length - 1) * .42)
     sequence.push([code, { clipPath: [clip(previousEnd), clip(end)] }, {
       at: time, duration: revealDuration, ease: 'easeOut',
     }])
 
     fresh.forEach((block, index) => {
       sequence.push([block.element, { opacity: [0, 1], x: [8, 0] }, {
-        at: time + index * .28, duration: .48, ease: 'easeOut',
+        at: time + index * .42, duration: .72, ease: 'easeOut',
       }])
       revealed.add(block.element)
     })
@@ -67,26 +67,26 @@ export function createNuxtExecutionSequence(preview: HTMLElement, code: HTMLElem
     for (const signal of visibleSignals) {
       sequence.push([signal.element, {
         textShadow: ['0 0 0px currentColor', '0 0 8px currentColor', '0 0 0px currentColor'],
-      }, { at: time, duration: .65, ease: 'easeInOut' }])
+      }, { at: time, duration: .9, ease: 'easeInOut' }])
       highlighted.add(signal.element)
-      time += .42
+      time += .6
     }
     if (visibleSignals.length) {
-      time += .23
+      time += .3
     }
 
-    time += .65
+    time += 1.1
     if (offset >= maxOffset) {
       break
     }
 
     const next = Math.min(offset + pageStep, maxOffset)
-    sequence.push([code, { y: [-offset, -next] }, { at: time, duration: .7, ease: 'easeInOut' }])
-    time += .7
+    sequence.push([code, { y: [-offset, -next] }, { at: time, duration: 1.05, ease: 'easeInOut' }])
+    time += 1.05
   }
 
   // 最終行を表示したまま一呼吸置く。Repeat は呼出側が所有する。
-  sequence.push([code, { y: [-maxOffset, -maxOffset] }, { at: time, duration: .35 }])
+  sequence.push([code, { y: [-maxOffset, -maxOffset] }, { at: time, duration: .55 }])
 
   return sequence
 }
