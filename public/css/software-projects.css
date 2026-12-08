@@ -119,6 +119,12 @@
     tab-size: 4;
 }
 
+/* Code Block は横方向に登場するが、元の改行・空行と Preview の Clipping は維持する。 */
+.execution-block {
+  display: inline-block;
+  vertical-align: top;
+}
+
 .sample-open {
     align-self: flex-end;
     color: var(--theme-sample-muted);

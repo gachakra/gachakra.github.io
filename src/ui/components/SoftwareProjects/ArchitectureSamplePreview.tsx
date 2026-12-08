@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react'
 import { useAnimate, useReducedMotion } from 'motion/react'
-import { steps } from 'motion'
 import { architectureConceptMarkup, nuxtExecutionPreviewMarkup } from '@/content/software-projects/architectureSamples'
 
 type Kind = 'concept' | 'nuxt'
@@ -45,12 +44,23 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
       })
     }
     else {
-      // Code の内容は変えず、9 行の Reveal と 3 行分の移動だけを行う。
+      // Query / Command / Form / State を意味のある単位で現し、関数名へ視線を導く。
+      // Scroll は行わず、既存の Preview 領域を維持する。
+      const enter = { opacity: [0, 1], x: [8, 0] }
+      const signal = { textShadow: ['0 0 0px currentColor', '0 0 8px currentColor', '0 0 0px currentColor'] }
+
       active.current = animate([
-        ['.sample-code', { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'] }, { at: 0, duration: 1.368, ease: steps(9) }],
-        ['.sample-code', { transform: ['translateY(0em)', 'translateY(-4.5em)'] }, { at: 1.368, duration: .76, ease: 'easeInOut' }],
-        ['.sample-code', { transform: ['translateY(-4.5em)', 'translateY(0em)'] }, { at: 3.04, duration: .76, ease: 'easeInOut' }],
-      ])
+        ['.execution-block', { opacity: [0, 0], x: [8, 8] }, { at: 0, duration: .01 }],
+        ['.execution-block--query', enter, { at: .01 }],
+        ['.execution-block--command', enter, { at: .65 }],
+        ['.execution-block--form', enter, { at: 1.29 }],
+        ['.execution-block--state', enter, { at: 1.75 }],
+        ['.execution-block--query .execution-signal', signal, { at: 2.4, duration: .8, ease: 'easeInOut' }],
+        ['.execution-block--command .execution-signal', signal, { at: 3.05, duration: .8, ease: 'easeInOut' }],
+        ['.execution-block--state .execution-signal', signal, { at: 3.7, duration: .8, ease: 'easeInOut' }],
+      ], {
+        defaultTransition: { duration: .48, ease: 'easeOut' },
+      })
     }
   }
 
