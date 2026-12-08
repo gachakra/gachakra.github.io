@@ -6,5 +6,15 @@ import { LegacyInteractions } from '@/app/_composition/LegacyInteractions'
 export const metadata: Metadata = { title: 'Privacy Policy' }
 
 export default function PrivacyPage() {
-    return <><Shell><PrivacyPolicy/></Shell><LegacyInteractions page="privacy"/></>
+  return (
+      <>
+        <Shell>
+
+          <PrivacyPolicy/>
+
+        </Shell>
+
+        <LegacyInteractions page="privacy"/>
+      </>
+  )
 }

@@ -9,18 +9,26 @@ import { SampleTemplates } from '@/ui/widgets/SampleDialog/SampleTemplates'
 import { LegacyInteractions } from '@/app/_composition/LegacyInteractions'
 
 export default function HomePage() {
-    return (
-        <>
-            <Shell>
-                <BusinessCard/>
-                <Profile/>
-                <SoftwareProjects/>
-                <ArtworkGallery/>
-                <Colophon/>
-            </Shell>
-            <SampleDialog/>
-            <SampleTemplates/>
-            <LegacyInteractions page="home"/>
-        </>
-    )
+  return (
+      <>
+        <Shell>
+
+          <BusinessCard/>
+
+          <Profile/>
+
+          <SoftwareProjects/>
+
+          <ArtworkGallery/>
+
+          <Colophon/>
+
+        </Shell>
+
+        <SampleDialog/>
+        <SampleTemplates/>
+
+        <LegacyInteractions page="home"/>
+      </>
+  )
 }

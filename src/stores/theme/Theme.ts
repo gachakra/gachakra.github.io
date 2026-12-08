@@ -4,8 +4,11 @@ export const defaultTheme: Theme = 'gofun'
 export const themeStorageKey = 'notonza.theme'
 
 export function normalizeTheme(value: string | null | undefined): Theme {
-    if (value === 'sakura-a' || value === 'sakura-b') return 'sakura'
-    return themes.find(theme => theme === value) ?? defaultTheme
+  if (value === 'sakura-a' || value === 'sakura-b') {
+    return 'sakura'
+  }
+
+  return themes.find(theme => theme === value) ?? defaultTheme
 }
 
 // Execute before first paint. Keep browser storage unavailable at build time.
