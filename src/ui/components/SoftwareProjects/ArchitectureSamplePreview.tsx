@@ -50,7 +50,6 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
     let pointerInside = hover.matches && shell.matches(':hover')
     let keyboardFocused = card.matches(':focus-visible')
     let mode: PlaybackMode = 'playing'
-    let manualReplay = false
     let ignoreHoverUntilLeave = false
     let geometry = ''
 
@@ -103,7 +102,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
 
       const timeline: ReturnType<typeof animate> = animate(sequence, {
         defaultTransition: { duration: .4, ease: 'easeOut' },
-        repeat: manualReplay ? 0 : 1,
+        repeat: 1,
         repeatDelay: 2,
         onComplete: () => {
           if (active !== timeline) {
@@ -126,9 +125,6 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
         changeMode('paused')
       }
       else {
-        if (mode === 'finished') {
-          manualReplay = true
-        }
         // 明示的な再開・Replay は操作時の Hover より優先する。
         // Shell を離れた後は通常の Hover 停止に戻る。
         ignoreHoverUntilLeave = pointerInside
