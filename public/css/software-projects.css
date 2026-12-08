@@ -166,7 +166,8 @@
 
 .architecture-concept {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 60px 42px;
+  grid-template-columns: 60px minmax(0, 1fr) 42px;
+  grid-template-areas: "error flow value";
   align-items: stretch;
   gap: 8px;
   width: 100%;
@@ -175,6 +176,7 @@
 }
 
 .architecture-concept .concept-flow {
+  grid-area: flow;
   justify-content: space-between;
   min-width: 0;
 }
@@ -209,11 +211,13 @@
 }
 
 .concept-semantics--error {
+  grid-area: error;
   color: var(--theme-syntax-keyword);
   background: color-mix(in srgb, currentColor 7%, transparent);
 }
 
 .concept-semantics--value {
+  grid-area: value;
   color: var(--theme-syntax-variable);
   background: color-mix(in srgb, currentColor 7%, transparent);
 }
@@ -227,6 +231,7 @@
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
   .architecture-concept {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "flow" "error" "value";
     gap: 6px;
   }
 
