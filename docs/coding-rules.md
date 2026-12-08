@@ -14,6 +14,8 @@ Owner の指示、既存の UI / Content の意味と Runtime Semantics を優�
 - 依存先を明示 import し、型だけの依存には `import type` を使う。巨大 Barrel で依存元を隠さない。
 - State の identity / scope / lifetime、Server / Client 境界を明確にする。既存 Source から導出できる値を理由なく別 State にコピーしない。Effect は外部 System との同期を中心とし、Listener / Timer / Observer の解除を考慮する。
 
+React 19 以降では Context を提供する JSX に `<SomeContext value={...}>` を用い、旧 `.Provider` 記法を新規 Code の既定としない。State の構成・同期を所有する Provider Component は必要性に応じて保持する。
+
 ## Formatting（整形）
 
 ### Indent and continuation（インデントと継続行）
@@ -34,11 +36,11 @@ export function SectionHeading() {
 
 ### JSX structure and attributes（JSX の構造と属性）
 
-- 短い 0〜2 属性の Tag は一行でよい。3 個以上の属性、複雑な Props、Event Handler、長い式は複数行を優先する。
-- 長い Tag / Component は先頭属性から改行してよい。短い HTML Tag で先頭属性を同行に残す場合は後続属性をその位置に揃える。属性順を保持する。
-- 開始 Tag が複数行なら実質的な Children を原則次の行へ置く。複数の子要素を一行へ詰めず、親子関係が読めるように改行する。
-- 意味の異なる UI 領域、独立した Section、複数の長い Sibling Component の間には空行を設ける。すべての Element、属性、短い Sibling の間には要求しない。
-- Inline Text、隣接 Inline Element、Accessible Name、DOM の Text Node、Code Sample の空白を保持する。必要に応じて `{' '}` で既存の明示的な空白を表現する。本文を無条件に折り返さない。
+- 0〜2 個の短い属性と短い本文は一行でよい。属性が 2 個程度でも、属性値や本文を含めた行が長く読みづらくなるなら属性を改行する。3 個以上の属性、複雑な Props、Event Handler、長い式は複数行を優先する。120 columns は判断の目安であり文字数だけで強制しない。
+- `a` / `p` / `h2` / `div` / `span` / `img` 等、タグ名が概ね 5 文字以下の HTML 要素は、複数行の属性でも先頭属性をタグ名と同行に置くことを優先し、後続属性はその桁に揃える。長い Tag / Component、先頭属性が長い場合は先頭から改行してよい。5 文字は目安であり、`section` 等でも同行の方が読みやすければ許容する。属性順を保持する。
+- 開始 Tag が複数行なら構造的な Children を原則次の行へ置く。本文が単純な Text の場合や Inline Element と一体で意味を持つ場合は、最後の属性に続けて `>` と本文を置く形も許容する。複数の子要素を一行へ詰めず、親子関係が読めるように改行する。
+- 意味の異なる UI 領域や独立した長い Section の間には空行を設ける。一連の Page Composition、短い関連 Component、同じ責務に属する Sibling は空行を挟まずまとめることを優先する。子要素の数だけで空行を増やさない。
+- Inline Text、隣接 Inline Element、Accessible Name、DOM の Text Node、Code Sample の空白を保持する。JSX では Tag 間に改行と Indent のみを置いても通常 Text Node は生成されないが、同一行の空白や一つの Text 内の改行には異なる規則がある。必要に応じて `{' '}` で既存の明示的な空白を表現する。既存の `&nbsp;` を保持し、本文を無条件に折り返さない。
 - QR Matrix、SVG Path 等の反復する Geometry Data は可読性と原値保持を優先し、短い同種の要素は一要素一行にまとめてよい。原画やパスを再生成しない。
 
 ```tsx
@@ -60,6 +62,28 @@ export function HeaderExample() {
 }
 ```
 
+短い Page Composition と長い属性の例：
+
+```tsx
+<Shell>
+  <BusinessCard/>
+  <Profile/>
+  <SoftwareProjects/>
+  <ArtworkGallery/>
+  <Colophon/>
+</Shell>
+
+<SampleDialog/>
+<SampleTemplates/>
+<LegacyInteractions page="home"/>
+
+<main className="inner-container privacy-page-content"
+      aria-labelledby="privacy-title"
+>
+  <PrivacyText/>
+</main>
+```
+
 ### Vertical whitespace（縦方向の余白）
 
 空行は無駄ではなく、概念上の境界を表す。最小行数を目的としない。
@@ -67,7 +91,8 @@ export function HeaderExample() {
 - Input / Dependency / Derived Value / Action / Effect / Return 等、異なる処理 Phase を区切る。
 - 非自明な Function / Class / Interface の開始 Brace 後や独立 Member の間に、必要に応じて空行を置く。
 - 短い Function / Callback / Guard、Named Constant Set、関連する短い Declaration の間に機械的な空行を入れない。
-- 大きな JSX Container の最初・最後の子要素との空行も、複数の独立した領域を視覚的に分ける場合に使ってよい。
+- 大きな JSX Container の最初・最後の子要素との空行は、複数の独立した領域を視覚的に分ける場合だけ使う。短い Shell や一連の構成要素の前後には機械的に置かない。
+- 一つの処理を構成する短い Declaration / Property Assignment はまとめ、準備した値を実際に適用する Side Effect（例: script の構成と DOM への追加）の前には必要に応じて空行を置く。
 
 ### TypeScript / JavaScript
 

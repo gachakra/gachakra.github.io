@@ -11,11 +11,10 @@ export function Profile() {
           <h2>About Me</h2>
 
           {languages.map(language => (
-              <div
-                  key={language}
-                  lang={language}
-                  data-language={language}
-                  hidden={language !== 'en'}
+              <div key={language}
+                   lang={language}
+                   data-language={language}
+                   hidden={language !== 'en'}
               >
                 {aboutMe[language].map((paragraph, index) => (
                     <p key={index}>
@@ -35,8 +34,7 @@ export function Profile() {
           <h2>Professional Experience</h2>
 
           {languages.map(language => (
-              <ul
-                  key={language}
+              <ul key={language}
                   lang={language}
                   data-language={language}
                   hidden={language !== 'en'}

@@ -15,11 +15,10 @@ export function ThemeSwitch() {
   const { theme, ready, selectTheme } = useTheme()
 
   return (
-      <div
-          className="theme-switch"
-          role="group"
-          aria-label="Color theme / カラーテーマ"
-          hidden={!ready}
+      <div className="theme-switch"
+           role="group"
+           aria-label="Color theme / カラーテーマ"
+           hidden={!ready}
       >
         {themes.map(value => (
             <button

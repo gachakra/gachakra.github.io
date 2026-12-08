@@ -8,8 +8,7 @@ export function SampleDialog() {
         <div className="sample-dialog-shell">
 
           <div className="sample-dialog-header">
-            <h2
-                id="sample-dialog-title"
+            <h2 id="sample-dialog-title"
                 tabIndex={-1}
                 autoFocus
             />
@@ -20,17 +19,16 @@ export function SampleDialog() {
                   className="sample-copy-button"
                   hidden
               >
-                <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    focusable="false"
+                <svg width="20"
+                     height="20"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     strokeWidth="1.8"
+                     strokeLinecap="round"
+                     strokeLinejoin="round"
+                     aria-hidden="true"
+                     focusable="false"
                 >
                   <rect
                       x="8"
@@ -41,27 +39,24 @@ export function SampleDialog() {
                   />
                   <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
                 </svg>
-                <span
-                    className="visually-hidden"
-                    lang="ja"
-                    data-language="ja"
-                    hidden
+                <span className="visually-hidden"
+                      lang="ja"
+                      data-language="ja"
+                      hidden
                 >
                   コードをコピー
                 </span>
-                <span
-                    className="visually-hidden"
-                    lang="en"
-                    data-language="en"
+                <span className="visually-hidden"
+                      lang="en"
+                      data-language="en"
                 >
                   Copy code
                 </span>
               </button>
               <button type="button" id="sample-close">
-                <span
-                    lang="ja"
-                    data-language="ja"
-                    hidden
+                <span lang="ja"
+                      data-language="ja"
+                      hidden
                 >
                   閉じる
                 </span>
@@ -69,20 +64,17 @@ export function SampleDialog() {
               </button>
             </div>
             <p className="sample-tap-hint">
-              <span
-                  lang="ja"
-                  data-language="ja"
-                  hidden
+              <span lang="ja"
+                    data-language="ja"
+                    hidden
               >
                 タップで閉じる
               </span>
               <span lang="en" data-language="en">Tap to close</span>
             </p>
-            <p
-                className="sample-status"
-                id="sample-status"
-                role="status"
-            ></p>
+            <p className="sample-status"
+               id="sample-status"
+               role="status"></p>
           </div>
 
           <div className="sample-dialog-content" id="sample-dialog-content"></div>

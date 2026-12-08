@@ -11,18 +11,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-      <html
-          lang="en"
-          data-theme="gofun"
-          suppressHydrationWarning
+      <html lang="en"
+            data-theme="gofun"
+            suppressHydrationWarning
       >
         <head>
           <script dangerouslySetInnerHTML={{ __html: themeBootstrap }}/>
           <link rel="preconnect" href="https://fonts.googleapis.com"/>
-          <link
-              rel="preconnect"
-              href="https://fonts.gstatic.com"
-              crossOrigin="anonymous"
+          <link rel="preconnect"
+                href="https://fonts.gstatic.com"
+                crossOrigin="anonymous"
           />
           <link href="/css/theme.css" rel="stylesheet"/>
           <link href="/css/base.css" rel="stylesheet"/>
@@ -36,9 +34,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <link href="/css/contact-mail.css" rel="stylesheet"/>
           <link href="/css/qr.css" rel="stylesheet"/>
           <link href="/css/privacy.css" rel="stylesheet"/>
-          <link
-              rel="stylesheet"
-              href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;700&display=swap&text=%E3%81%AE%E3%81%A8%E3%82%93%E3%81%96%E5%95%86%E6%9C%83%C2%A9%20203%E2%80%936.Alrightsevd"
+          <link rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;700&display=swap&text=%E3%81%AE%E3%81%A8%E3%82%93%E3%81%96%E5%95%86%E6%9C%83%C2%A9%20203%E2%80%936.Alrightsevd"
           />
           <link rel="stylesheet" href="https://use.typekit.net/jic7qdw.css"/>
         </head>

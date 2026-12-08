@@ -4,10 +4,9 @@ export function PrivacyText() {
         <p className="privacy-home-link">
           <a href="/">
             <span lang="en" data-language="en">Back to home</span>
-            <span
-                lang="ja"
-                data-language="ja"
-                hidden
+            <span lang="ja"
+                  data-language="ja"
+                  hidden
             >
               ホームへ戻る
             </span>
@@ -15,10 +14,9 @@ export function PrivacyText() {
         </p>
         <h2 id="privacy-title">
           <span lang="en" data-language="en">Privacy Policy</span>
-          <span
-              lang="ja"
-              data-language="ja"
-              hidden
+          <span lang="ja"
+                data-language="ja"
+                hidden
           >
             プライバシーポリシー
           </span>

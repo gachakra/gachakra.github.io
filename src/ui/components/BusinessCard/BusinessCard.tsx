@@ -4,15 +4,13 @@ export function BusinessCard() {
   return (
       <section className="business-card inner-container" aria-label="Business card">
         <div className="images">
-          <img
-              src="/image/business-card-front.png"
-              className="zoomable"
-              alt="名刺表 / Business card front"
+          <img src="/image/business-card-front.png"
+               className="zoomable"
+               alt="名刺表 / Business card front"
           />
-          <img
-              src="/image/business-card-back.png"
-              className="zoomable"
-              alt="名刺裏 / Business card back"
+          <img src="/image/business-card-back.png"
+               className="zoomable"
+               alt="名刺裏 / Business card back"
           />
         </div>
         <Elsewhere/>
