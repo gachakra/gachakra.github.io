@@ -34,9 +34,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-      <ThemeContext.Provider value={{ theme, ready, selectTheme }}>
+      <ThemeContext value={{ theme, ready, selectTheme }}>
         {children}
-      </ThemeContext.Provider>
+      </ThemeContext>
   )
 }
 
