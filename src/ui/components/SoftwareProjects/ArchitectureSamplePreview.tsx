@@ -275,7 +275,9 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                 />
-                : <path d="M5 3 L13 8 L5 13 Z" fill="currentColor"/>
+                : controlMode === 'playing'
+                    ? <path d="M4 3 H6.5 V13 H4 Z M9.5 3 H12 V13 H9.5 Z" fill="currentColor"/>
+                    : <path d="M5 3 L13 8 L5 13 Z" fill="currentColor"/>
             }
           </svg>
         </button>
