@@ -166,12 +166,12 @@
 
 .architecture-concept {
   display: grid;
-  grid-template-columns: minmax(82px, .4fr) minmax(0, 1fr) minmax(82px, .4fr);
+  grid-template-columns: minmax(82px, .35fr) minmax(0, 1fr) minmax(82px, .35fr);
   grid-template-areas: "error flow value";
   align-items: stretch;
   gap: 20px;
   width: 100%;
-  max-width: 442px;
+  max-width: 474px;
   margin-inline: auto;
 }
 
