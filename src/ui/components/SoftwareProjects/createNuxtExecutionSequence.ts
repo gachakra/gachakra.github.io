@@ -10,7 +10,13 @@ export function createNuxtExecutionSequence(preview: HTMLElement, code: HTMLElem
   }
 
   // 下端の Mask に重ならない行数を使い、ページ間に1行の重なりを残す。
-  const pageHeight = Math.min(height, Math.max(lineHeight, Math.floor(preview.clientHeight * .78 / lineHeight) * lineHeight))
+  const fadeHeight = parseFloat(getComputedStyle(preview).getPropertyValue('--execution-fade-height'))
+  const readableHeight = preview.clientHeight - fadeHeight
+  if (!Number.isFinite(readableHeight) || readableHeight < lineHeight) {
+    return null
+  }
+
+  const pageHeight = Math.min(height, Math.floor(readableHeight / lineHeight) * lineHeight)
   const pageStep = Math.max(lineHeight, pageHeight - lineHeight)
   const maxOffset = Math.max(0, height - pageHeight)
   const codeTop = code.getBoundingClientRect().top
