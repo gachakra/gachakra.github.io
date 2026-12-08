@@ -4,9 +4,9 @@ Copyright © 2023–2026 gachakra (のとんざ商會 / Notonza). All rights res
 
 ## 日本語
 
-本リポジトリは、のとんざ商會のウェブサイトのソースコードを公開するものであり、オープンソースライセンスを適用するものではありません。
+本リポジトリでは、のとんざ商會のウェブサイトのソースコードを公開していますが、独自の著作物についてはオープンソースライセンスを適用していません。
 
-別途明示した場合を除き、本サイトおよびリポジトリ独自の著作物（ソースコード、文章、デザイン、イラスト、図版等）について、権利者の事前の許諾なく、商用・非商用を問わず、複製、改変・翻案、転載、再配布、他の作品・製品・サービスへの流用を許可しません。
+別途明示した場合を除き、本サイトおよび本リポジトリに含まれる独自の著作物（ソースコード、文章、デザイン、イラスト、図版等）について、権利者の事前の許諾なく、商用・非商用を問わず、複製、改変・翻案、転載、再配布、他の作品・製品・サービスへの流用を許可しません。
 
 特に、掲載イラスト（HITUJI、SARU、USAGI、TATSU 等）については、原画、縮小版、形式変換版その他の派生画像を含め、無断転載、素材としての利用、加工、素材集・データセットへの収録や再配布を許可しません。生成 AI その他の自動化手段を介した著作物の複製・翻案にも、同じ条件が適用されます。
 
@@ -18,7 +18,7 @@ Copyright © 2023–2026 gachakra (のとんざ商會 / Notonza). All rights res
 
 ## English
 
-This repository makes the source of the Notonza website publicly available. It is not licensed as open source.
+This repository makes the source code of the Notonza website publicly available. Its original materials are not released under an open-source license.
 
 Unless expressly stated otherwise, no permission is granted to reproduce, adapt, republish, redistribute or incorporate the original copyrighted materials of this website or repository (including source code, text, visual designs, illustrations and graphics) into other works, products or services, whether commercial or noncommercial, without prior permission from the rights holder.
 

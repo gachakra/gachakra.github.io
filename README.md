@@ -27,7 +27,7 @@ Commit the updated QR and privacy pages with the home-page change.
 
 ## Copyright and license
 
-This is a publicly viewable website repository, not an open-source project.
+The website source is publicly viewable, but its original materials are not released under an open-source license.
 Original illustrations (including the published WebP versions), designs,
 text and source code are subject to [LICENSE.md](LICENSE.md). Third-party
 materials remain subject to their own terms; see
