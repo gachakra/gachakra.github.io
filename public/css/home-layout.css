@@ -1,0 +1,324 @@
+/* Home-page rhythm and deliberately offset profile columns. */
+/* Keep preferences available while scrolling, without taking the header
+   out of the document flow. The full-bleed backdrop covers wide galleries. */
+.container > .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    min-height: 76px;
+    margin-bottom: 36px;
+    padding-block: 8px;
+    background: var(--theme-page-background);
+    isolation: isolate;
+}
+
+.container > .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--theme-page-background);
+    box-shadow: 0 0 0 100vmax var(--theme-page-background);
+    clip-path: inset(0 -100vmax);
+    pointer-events: none;
+}
+
+/* Keep the linked wordmark's existing color and typography. */
+.site-title-link {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Align the reading to the right edge of Notonza, with a compact,
+   evenly spaced group of four characters and a small optical right inset. */
+.site-title-name {
+    display: inline-block;
+    font-family: "helvetica-neue-world", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.site-title-reading {
+    font-family: 'IBM Plex Sans JP', sans-serif;
+    display: flex;
+    justify-content: space-between;
+    margin-inline: 50% 2%;
+    font-size: 0.29em;
+    font-weight: 400;
+    line-height: 1.2;
+    position: relative;
+    top: 2.6em;
+}
+
+/* Optically align the Japanese title and tighten the gap to the Latin wordmark. */
+.site-title-link > span:last-child {
+    font-family: 'IBM Plex Sans JP', sans-serif;
+    font-size: 0.94em;
+    display: inline-block;
+    position: relative;
+    top: -0.04em;
+    margin-inline-start: -0.12em;
+}
+
+html {
+    scroll-padding-top: 128px;
+}
+
+/* On narrow or touch-first screens, the heading sits above one full-width
+   row of controls, independently of the language or color selection. */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    html {
+        scroll-padding-top: 136px;
+    }
+
+    .container > .site-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        min-height: 0;
+        padding-block: 6px;
+    }
+
+    .site-header h1 {
+        font-size: 26px;
+        line-height: 1.2;
+    }
+
+    .site-title-reading {
+        top: 1.4em;
+    }
+}
+
+/* Give the title a little more presence on touch-first devices without
+   changing the compact desktop-window layout. */
+@media (hover: none) and (pointer: coarse) {
+    .site-header h1 {
+        font-size: 28px;
+    }
+}
+
+.container > .business-card {
+    margin-bottom: 44px;
+}
+
+/* Give the transition from dark software samples to full-width artwork
+   its own vertical pause without changing the gallery's horizontal axis. */
+.container > .some-doodle-works {
+    margin-top: 80px;
+}
+
+/* Keep the same readable measure, but move the two groups off the center
+   axis on wide screens. The offset is capped and collapses on mobile. */
+@media (min-width: 900px) {
+    .container {
+        --profile-offset: 100px;
+    }
+
+    .profile-section--left {
+        margin-left: max(0px, calc((100% - 640px) / 2 - var(--profile-offset)));
+        margin-right: auto;
+    }
+
+    .profile-section--right {
+        margin-left: auto;
+        margin-right: max(0px, calc((100% - 640px) / 2 - var(--profile-offset)));
+    }
+}
+
+@media (max-width: 768px) {
+    .container > .site-header {
+        /* Tighten the masthead-to-card gap without negative margins. */
+        margin-bottom: 6px;
+    }
+
+    .container > .business-card {
+        margin-bottom: 28px;
+    }
+
+    .container > .some-doodle-works {
+        margin-top: 48px;
+    }
+}
+
+/* Align the profile text with the final Latin a and 會 in the
+   masthead. The measured offsets follow the loaded wordmark metrics.
+   Keep a static fallback for disabled JavaScript and leave Technical Stack
+   on its existing right-hand axis. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .about-me {
+        margin-left: max(0px, calc(var(--wordmark-about-offset, 110px) - 20px));
+    }
+
+    .professional-experience {
+        margin-left: max(0px, calc(var(--wordmark-kai-offset, 158px) - 20px));
+    }
+}
+
+/* Align the artwork heading with the actual 90vw gallery, rather than the
+   profile column. Keep the heading's existing touch layout. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .some-doodle-works > .description {
+        position: relative;
+        width: 90vw;
+        left: calc(50% - 45vw);
+    }
+}
+
+/* Preserve the earlier profile-relative artwork heading on wide touch
+   devices, where this desktop editorial adjustment does not apply. */
+@media (min-width: 900px) and (hover: none), (min-width: 900px) and (pointer: coarse) {
+    .some-doodle-works > .description {
+        position: relative;
+        left: calc(-1 * var(--profile-offset));
+    }
+}
+
+/* Close the page with a centered colophon on desktop and a right-aligned
+   one on narrow/touch layouts. Preserve its readable measure and copy. */
+.about-website {
+    margin-top: 48px;
+    text-align: right;
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .container {
+        /* The footer remains slightly narrower than the artwork gallery.
+           Both use viewport-relative axes rather than the content width. */
+        --editorial-half-width: 44vw;
+        --editorial-end-extension: 6px;
+    }
+
+    .site-header > .site-preferences {
+        position: relative;
+        /* Optically inset the visible Sumi swatch 2px from the
+           right edge of the 90vw artwork gallery. */
+        left: calc(45vw + 2px - 50%);
+    }
+
+    .about-website {
+        margin-top: 64px;
+        text-align: center;
+        position: relative;
+        left: 6px;
+    }
+
+    /* Fine-tune the heading independently of the centered prose. */
+    .about-website > h2 {
+        position: relative;
+        left: 2px;
+    }
+}
+
+/* The colophon's two destinations are separate lines, aligned with its
+   prose on both desktop and mobile. */
+.about-website-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    line-height: calc(1.6em - 2px);
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .about-website-links {
+        display: grid;
+        grid-template-columns: max-content max-content;
+        width: max-content;
+        margin-inline: auto;
+        column-gap: .3em;
+        /* Keep the shared word boundary slightly left of the colophon axis,
+           with a further 3px optical adjustment toward the right. */
+        position: relative;
+        left: calc(-.5em + 3px);
+    }
+
+    .about-website-links a {
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-column: 1 / -1;
+        align-items: baseline;
+    }
+
+    .about-website-links a > span:first-child {
+        text-align: right;
+    }
+
+    .about-website-links a > span:last-child {
+        text-align: left;
+    }
+}
+
+/* The privacy link belongs to the same editorial link vocabulary as QR code,
+   not to the smaller, bold copyright type. */
+.about-website-links,
+.site-footer .footer-policy-link {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: calc(1.6em - 2px);
+}
+
+.site-footer .footer-policy-link {
+    /* Match the six Japanese characters of the copyright name,
+       excluding the trailing period. */
+    font-size: 11.5px;
+    margin: 0 0 4px;
+    transform: translateX(-2px);
+}
+
+/* The copyright is part of the masthead's typographic vocabulary.
+   Its characters are included in the Google Fonts text subset. */
+.site-footer {
+    font-family: 'IBM Plex Sans JP', sans-serif;
+    font-weight: 700;
+}
+
+.site-footer p {
+    font-size: 12px;
+}
+
+/* Center the publisher name independently of the unequal lengths of
+   the surrounding text. Equal side tracks and column gaps keep the
+   year and rights notice at the same distance from the central name. */
+.copyright {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    column-gap: .6em;
+    align-items: baseline;
+    /* Match the production policy-to-copyright gap; retain the shorter footer tail. */
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+/* Keep mobile centered; optically align the desktop center with ん. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .copyright,
+    .footer-policy-link {
+        position: relative;
+        /* Both rows share the original 12px copyright's optical offset. */
+        left: 14px;
+    }
+
+    .copyright-year {
+        position: relative;
+        right: 4px;
+    }
+}
+
+.copyright-year {
+    text-align: right;
+    overflow-wrap: anywhere;
+    /* Increase only the gap before the publisher name. */
+    transform: translateX(-3px);
+}
+
+.copyright-name {
+    white-space: nowrap;
+}
+
+.copyright-rights {
+    text-align: left;
+    overflow-wrap: anywhere;
+}

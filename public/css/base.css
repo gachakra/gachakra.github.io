@@ -1,0 +1,190 @@
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    display: block;
+    margin: 0 auto;
+}
+
+header {
+    text-align: left; /* Align the h1 tag to the left */
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 0; /* Remove any default margin for the h1 tag */
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid var(--theme-border, #ccc);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.inner-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.inner-full-width-container {
+    width: 90vw;
+    position: relative;
+    left: calc(-45vw + 50%);
+}
+
+/* Center the QR code image within the section */
+.centered-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0; /* Add spacing to the section */
+}
+
+.qr-code-img {
+    max-width: 100%;
+}
+
+/* Decorative new-tab indicator; inherit the link's theme color. */
+.external-link-mark {
+    display: inline-block;
+    margin-inline-start: .25em;
+    font-size: .8em;
+    line-height: 1;
+    text-decoration: none;
+}
+
+/* Repository destinations retain their text labels. The small marks
+   identify the service rather than serving as separate touch targets. */
+.repository-link-mark {
+    display: inline-block;
+    width: .9em;
+    height: .9em;
+    margin-inline-start: .3em;
+    vertical-align: -.08em;
+}
+
+.repository-link-mark--github {
+    background: var(--theme-social-monochrome);
+    -webkit-mask: url('../image/github-mark.png') center / contain no-repeat;
+    mask: url('../image/github-mark.png') center / contain no-repeat;
+}
+
+.repository-link-mark--packagist {
+    width: 1em;
+    height: 1em;
+    background: url('../image/packagist-elephant.png') center / contain no-repeat;
+}
+
+/* Keep the desktop service marks; mobile uses the author's animal
+   motifs instead, with the destination text still providing the name. */
+.repository-link-emoji {
+    display: none;
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .repository-link-mark {
+        display: none;
+    }
+
+    .repository-link-emoji {
+        display: inline;
+        font-size: .9em;
+    }
+}
+
+/* Suppress double-tap zoom on interactive targets, but preserve pinch zoom
+   and ordinary scrolling. Do not restrict the viewport's zoom range. */
+button,
+a,
+.zoomable,
+.enlarged-img {
+    touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+
+    .inner-container {
+        padding: 12px 4px;
+    }
+}
+
+/* Feedback for ordinary links, preferences and gallery thumbnails.
+   Social/contact links retain their own motion; dialog controls and
+   software sample cards keep their existing specialized hover states.
+   Never move a clickable target itself. */
+@media (hover: hover) and (pointer: fine) {
+    a[href]:not(:is(.contact-mail, .contact-mail-mobile, .social-rail a, .card-social a, .sns-icons a)) {
+        transition: opacity 180ms ease, text-decoration-thickness 180ms ease;
+    }
+
+    a[href]:not(:is(.contact-mail, .contact-mail-mobile, .social-rail a, .card-social a, .sns-icons a)):is(:hover, :focus-visible) {
+        opacity: .78;
+        text-decoration-thickness: 2px;
+    }
+
+    .language-switch button:not(:disabled) {
+        transition: background-color 180ms ease;
+    }
+
+    .language-switch button:not(:disabled):is(:hover, :focus-visible) {
+        background-color: color-mix(in srgb, currentColor 9%, transparent);
+    }
+
+    .theme-switch button:not(:disabled) > .theme-swatch {
+        transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .theme-switch button:not(:disabled):is(:hover, :focus-visible) > .theme-swatch {
+        transform: translateY(-2px);
+    }
+
+    .zoomable {
+        transition: opacity 180ms ease;
+    }
+
+    .zoomable:is(:hover, :focus-visible) {
+        opacity: .82;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a[href],
+    .language-switch button,
+    .theme-switch .theme-swatch,
+    .zoomable {
+        transition: none !important;
+    }
+
+    .theme-switch button:not(:disabled):is(:hover, :focus-visible) > .theme-swatch {
+        transform: none;
+    }
+}

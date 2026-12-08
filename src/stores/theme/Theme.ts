@@ -1,0 +1,21 @@
+export const themes = ['gofun', 'sakura', 'seiji-a', 'aitetsu', 'sumi'] as const
+export type Theme = typeof themes[number]
+export const defaultTheme: Theme = 'gofun'
+export const themeStorageKey = 'notonza.theme'
+
+export function normalizeTheme(value: string | null | undefined): Theme {
+    if (value === 'sakura-a' || value === 'sakura-b') return 'sakura'
+    return themes.find(theme => theme === value) ?? defaultTheme
+}
+
+// Execute before first paint. Keep browser storage unavailable at build time.
+export const themeBootstrap = `(() => {
+    const themes = ${JSON.stringify(themes)};
+    let theme = ${JSON.stringify(defaultTheme)};
+    try {
+        const saved = localStorage.getItem(${JSON.stringify(themeStorageKey)});
+        if (saved === 'sakura-a' || saved === 'sakura-b') theme = 'sakura';
+        else if (themes.includes(saved)) theme = saved;
+    } catch {}
+    document.documentElement.dataset.theme = theme;
+})();`
