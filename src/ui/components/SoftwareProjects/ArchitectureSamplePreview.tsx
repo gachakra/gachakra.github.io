@@ -259,7 +259,14 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
                aria-hidden="true"
                focusable="false"
           >
-            <path d="M5 3 L13 8 L5 13 Z" fill="currentColor"/>
+            <path d="M13.5 6 A5.8 5.8 0 0 0 3.1 4.8 L1.5 6 M1.5 2.2 V6 H5.3
+                     M2.5 10 A5.8 5.8 0 0 0 12.9 11.2 L14.5 10 M14.5 13.8 V10 H10.7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.35"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+            />
           </svg>
         </button>
       </div>
