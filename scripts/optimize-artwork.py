@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate artwork WebP variants and update the four gallery image tags.
 
-Run manually from a checkout on the image optimization branch.
-Original PNG files are never modified. A failed validation stops before
-writing HTML. Generated files are intended to be reviewed and committed.
+Run manually with the four source PNGs in the local image/ directory.
+Original PNGs are never modified. A failed validation stops before writing
+HTML. Review and commit only generated files.
 """
 
 import argparse
