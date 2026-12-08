@@ -17,6 +17,7 @@ export function MobileEnvelope() {
                 d="M6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586z"
           />
         </svg>
+
         {/* Open flap and blank letter share the closed envelope's theme colors. */}
         <svg className="contact-mail-mobile-envelope-open"
              aria-hidden="true"

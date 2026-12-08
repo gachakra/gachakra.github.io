@@ -8,7 +8,9 @@ export function DesktopContact() {
       >
         <span className="contact-mail-address"
               id="contact-mail-address"
-              lang="en"></span>
+              lang="en"
+        />
+
         {/* Envelope Fill and custom Send Fill study, adapted from Bootstrap Icons (MIT).
              Copyright (c) 2019-2024 The Bootstrap Authors.
              Full license: docs/bootstrap-icons-license.txt */}
@@ -24,6 +26,7 @@ export function DesktopContact() {
             />
           </svg>
         </span>
+
         <span className="contact-mail-mark contact-mail-mark--plane" aria-hidden="true">
           <svg focusable="false"
                xmlns="http://www.w3.org/2000/svg"

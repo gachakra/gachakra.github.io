@@ -83,6 +83,7 @@ export function SoftwareProjects() {
                 </span>
                 <span className="sample-open" aria-hidden="true">↗️</span>
               </button>
+
               <button
                   type="button"
                   className="sample-card"
@@ -99,6 +100,7 @@ export function SoftwareProjects() {
                 </span>
                 <span className="sample-open" aria-hidden="true">↗️</span>
               </button>
+
               <button
                   type="button"
                   className="sample-card"
@@ -156,7 +158,7 @@ export function SoftwareProjects() {
                 <li><strong>Collection</strong> — Works with all declared cases of one enum, optionally extending their behavior through a shared wrapper factory.</li>
                 <li><strong>Composite</strong> — Combines multiple cases, potentially from different enum types, into one structured value with explicit order and duplicate policies.</li>
               </ul>
-              <p><a href="https://github.com/gachakra/php-enumex" target="_blank" rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"></span><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐈</span></a> / <a href="https://packagist.org/packages/notonza/php-enumex" target="_blank" rel="noopener noreferrer">Packagist<span className="repository-link-mark repository-link-mark--packagist" aria-hidden="true"></span><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐘</span></a></p>
+              <p><a href="https://github.com/gachakra/php-enumex" target="_blank" rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐈</span></a> / <a href="https://packagist.org/packages/notonza/php-enumex" target="_blank" rel="noopener noreferrer">Packagist<span className="repository-link-mark repository-link-mark--packagist" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐘</span></a></p>
             </div>
 
             <div className="sample-gallery" aria-label="EnumEx samples">
@@ -176,6 +178,7 @@ export function SoftwareProjects() {
                 </span>
                 <span className="sample-open" aria-hidden="true">↗️</span>
               </button>
+
               <button
                   type="button"
                   className="sample-card"
@@ -192,6 +195,7 @@ export function SoftwareProjects() {
                 </span>
                 <span className="sample-open" aria-hidden="true">↗️</span>
               </button>
+
               <button
                   type="button"
                   className="sample-card sample-card--wide"
@@ -205,23 +209,23 @@ export function SoftwareProjects() {
                   <span className="enum-abstractions">
                     <span>
                       <span className="enum-shape enum-shape--case">
-                        <i></i>
+                        <i/>
                       </span>
                       <span>Case</span>
                     </span>
                     <span>
                       <span className="enum-shape">
-                        <i></i>
-                        <i></i>
-                        <i></i>
+                        <i/>
+                        <i/>
+                        <i/>
                       </span>
                       <span>Collection</span>
                     </span>
                     <span>
                       <span className="enum-shape">
-                        <i></i>
-                        <i className="enum-other"></i>
-                        <i></i>
+                        <i/>
+                        <i className="enum-other"/>
+                        <i/>
                       </span>
                       <span>Composite</span>
                     </span>
@@ -250,7 +254,7 @@ export function SoftwareProjects() {
               <p>
                 <a href="https://github.com/gachakra/php-uriex"
                    target="_blank"
-                   rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"></span><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐙</span></a>
+                   rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐙</span></a>
               </p>
             </div>
 

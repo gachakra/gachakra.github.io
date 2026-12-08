@@ -74,10 +74,11 @@ export function SampleDialog() {
             </p>
             <p className="sample-status"
                id="sample-status"
-               role="status"></p>
+               role="status"
+            />
           </div>
 
-          <div className="sample-dialog-content" id="sample-dialog-content"></div>
+          <div className="sample-dialog-content" id="sample-dialog-content"/>
 
         </div>
       </dialog>

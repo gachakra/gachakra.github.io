@@ -61,28 +61,28 @@ export function Header() {
              rel="noopener noreferrer"
              aria-label="GitHub"
           >
-            <span className="social-rail-icon social-rail-icon--github" aria-hidden="true"></span>
+            <span className="social-rail-icon social-rail-icon--github" aria-hidden="true"/>
           </a>
           <a href="https://instagram.com/gachakra.kangin/"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Instagram"
           >
-            <span className="social-rail-icon social-rail-icon--instagram" aria-hidden="true"></span>
+            <span className="social-rail-icon social-rail-icon--instagram" aria-hidden="true"/>
           </a>
           <a href="https://facebook.com/gachakra.kangin/"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Facebook"
           >
-            <span className="social-rail-icon social-rail-icon--facebook" aria-hidden="true"></span>
+            <span className="social-rail-icon social-rail-icon--facebook" aria-hidden="true"/>
           </a>
           <a href="https://x.com/notonza_dev"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="X"
           >
-            <span className="social-rail-icon social-rail-icon--x" aria-hidden="true"></span>
+            <span className="social-rail-icon social-rail-icon--x" aria-hidden="true"/>
           </a>
         </nav>
 

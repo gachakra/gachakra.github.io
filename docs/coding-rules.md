@@ -39,7 +39,8 @@ export function SectionHeading() {
 - 0〜2 個の短い属性と短い本文は一行でよい。属性が 2 個程度でも、属性値や本文を含めた行が長く読みづらくなるなら属性を改行する。3 個以上の属性、複雑な Props、Event Handler、長い式は複数行を優先する。120 columns は判断の目安であり文字数だけで強制しない。
 - `a` / `p` / `h2` / `div` / `span` / `img` 等、タグ名が概ね 5 文字以下の HTML 要素は、複数行の属性でも先頭属性をタグ名と同行に置くことを優先し、後続属性はその桁に揃える。長い Tag / Component、先頭属性が長い場合は先頭から改行してよい。5 文字は目安であり、`section` 等でも同行の方が読みやすければ許容する。属性順を保持する。
 - 開始 Tag が複数行なら構造的な Children を原則次の行へ置く。本文が単純な Text の場合や Inline Element と一体で意味を持つ場合は、最後の属性に続けて `>` と本文を置く形も許容する。複数の子要素を一行へ詰めず、親子関係が読めるように改行する。
-- 意味の異なる UI 領域や独立した長い Section の間には空行を設ける。一連の Page Composition、短い関連 Component、同じ責務に属する Sibling は空行を挟まずまとめることを優先する。子要素の数だけで空行を増やさない。
+- 意味の異なる UI 領域や独立した長い Section / Article / Sample の間には空行を設ける。長い説明文が連続する場合も、見出しと対応する本文を一まとまりとして前の節から空行で区切ってよい。一連の Page Composition、短い関連 Component、同じ責務に属する Sibling は空行を挟まずまとめることを優先する。子要素の数だけで空行を増やさない。
+- Children を持たない JSX Element は HTML 要素・React Component を問わず Self-closing (`<span/>` / `<Component/>`) を優先する。複数行の属性では `/>` を開始 Tag と同じ桁の独立した行に置く。実際の Children、意図的な Text Node、Comment 等を削除してはならない。通常の HTML（非 JSX）には適用しない。
 - Inline Text、隣接 Inline Element、Accessible Name、DOM の Text Node、Code Sample の空白を保持する。JSX では Tag 間に改行と Indent のみを置いても通常 Text Node は生成されないが、同一行の空白や一つの Text 内の改行には異なる規則がある。必要に応じて `{' '}` で既存の明示的な空白を表現する。既存の `&nbsp;` を保持し、本文を無条件に折り返さない。
 - QR Matrix、SVG Path 等の反復する Geometry Data は可読性と原値保持を優先し、短い同種の要素は一要素一行にまとめてよい。原画やパスを再生成しない。
 
