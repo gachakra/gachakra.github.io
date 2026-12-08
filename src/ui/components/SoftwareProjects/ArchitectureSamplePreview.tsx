@@ -7,6 +7,7 @@ import { architectureConceptMarkup, nuxtExecutionPreviewMarkup } from '@/content
 import { createNuxtExecutionSequence } from './createNuxtExecutionSequence'
 
 type Kind = 'concept' | 'nuxt'
+type PlaybackMode = 'playing' | 'paused' | 'finished'
 
 // Replay UI の再描画で Motion の対象 DOM を差し替えない。
 const conceptPreviewHtml = { __html: architectureConceptMarkup }
@@ -31,8 +32,9 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
   const [scope, animate] = useAnimate<HTMLButtonElement>()
   const isConcept = kind === 'concept'
   const shellRef = useRef<HTMLDivElement>(null)
-  const replayAction = useRef<() => void>(() => {})
-  const [replayAvailable, setReplayAvailable] = useState(false)
+  const playbackAction = useRef<() => void>(() => {})
+  const [controlMode, setControlMode] = useState<PlaybackMode>('playing')
+  const controlLabel = controlMode === 'finished' ? 'Replay' : controlMode === 'paused' ? 'Resume' : 'Pause'
 
   useEffect(() => {
     const card = scope.current
@@ -47,11 +49,16 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
     let inView = false
     let pointerInside = hover.matches && shell.matches(':hover')
     let keyboardFocused = card.matches(':focus-visible')
-    let finished = false
+    let mode: PlaybackMode = 'playing'
     let manualReplay = false
     let ignoreHoverUntilLeave = false
-    let ignoreFocusUntilBlur = false
     let geometry = ''
+
+    // 手動停止の意図と Hover 等の一時停止条件を分離する。
+    function changeMode(next: PlaybackMode) {
+      mode = next
+      setControlMode(next)
+    }
 
     // 停止・再計測時は Motion が書いた表示用 Style だけを元に戻す。
     function reset() {
@@ -70,18 +77,16 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
     function syncPlayback() {
       if (reduced.matches) {
         reset()
-        setReplayAvailable(false)
         return
       }
 
-      if (finished) {
-        setReplayAvailable(true)
+      if (mode === 'finished') {
         return
       }
 
-      if (!inView || document.hidden || dialog?.open
+      if (mode === 'paused' || !inView || document.hidden || dialog?.open
           || (pointerInside && !ignoreHoverUntilLeave)
-          || (keyboardFocused && !ignoreFocusUntilBlur)) {
+          || keyboardFocused) {
         active?.pause()
         return
       }
@@ -105,26 +110,30 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
             return
           }
 
-          finished = true
+          changeMode('finished')
           reset()
-          setReplayAvailable(true)
         },
       })
       active = timeline
     }
 
-    replayAction.current = () => {
-      if (reduced.matches || !finished) {
+    playbackAction.current = () => {
+      if (reduced.matches) {
         return
       }
 
-      finished = false
-      manualReplay = true
-      // Replay の操作自体で Hover / Focus 停止しない。離脱後は通常の停止条件へ戻す。
-      ignoreHoverUntilLeave = pointerInside
-      ignoreFocusUntilBlur = true
-      setReplayAvailable(false)
-      card.focus({ preventScroll: true })
+      if (mode === 'playing') {
+        changeMode('paused')
+      }
+      else {
+        if (mode === 'finished') {
+          manualReplay = true
+        }
+        // 明示的な再開・Replay は操作時の Hover より優先する。
+        // Shell を離れた後は通常の Hover 停止に戻る。
+        ignoreHoverUntilLeave = pointerInside
+        changeMode('playing')
+      }
       syncPlayback()
     }
 
@@ -150,7 +159,6 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
 
     function blur() {
       keyboardFocused = false
-      ignoreFocusUntilBlur = false
       syncPlayback()
     }
 
@@ -176,7 +184,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
       const next = [preview.clientHeight, code.scrollHeight, getComputedStyle(code).lineHeight].join(':')
       if (next !== geometry) {
         geometry = next
-        if (!finished) {
+        if (mode !== 'finished') {
           reset()
         }
         syncPlayback()
@@ -213,7 +221,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
       reduced.removeEventListener('change', preferenceChanged)
       hover.removeEventListener('change', preferenceChanged)
       document.removeEventListener('visibilitychange', syncPlayback)
-      replayAction.current = () => {}
+      playbackAction.current = () => {}
       reset()
     }
   }, [scope, animate, isConcept])
@@ -248,10 +256,9 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
         <button
             type="button"
             className="sample-replay"
-            hidden={!replayAvailable}
-            aria-label={isConcept ? 'Replay Architecture Concept animation' : 'Replay Nuxt execution animation'}
-            title="Replay"
-            onClick={() => replayAction.current()}
+            aria-label={controlLabel + (isConcept ? ' Architecture Concept animation' : ' Nuxt execution animation')}
+            title={controlLabel}
+            onClick={() => playbackAction.current()}
         >
           <svg width="16"
                height="16"
@@ -259,14 +266,17 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
                aria-hidden="true"
                focusable="false"
           >
-            <path d="M13.5 6 A5.8 5.8 0 0 0 3.1 4.8 L1.5 6 M1.5 2.2 V6 H5.3
-                     M2.5 10 A5.8 5.8 0 0 0 12.9 11.2 L14.5 10 M14.5 13.8 V10 H10.7"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.35"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-            />
+            {controlMode === 'finished'
+                ? <path d="M13.5 6 A5.8 5.8 0 0 0 3.1 4.8 L1.5 6 M1.5 2.2 V6 H5.3
+                         M2.5 10 A5.8 5.8 0 0 0 12.9 11.2 L14.5 10 M14.5 13.8 V10 H10.7"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                />
+                : <path d="M5 3 L13 8 L5 13 Z" fill="currentColor"/>
+            }
           </svg>
         </button>
       </div>
