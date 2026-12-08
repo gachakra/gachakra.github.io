@@ -47,6 +47,65 @@
     min-width: 0;
 }
 
+.sample-animation-shell {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sample-animation-shell--wide {
+  grid-column: 1 / -1;
+}
+
+.sample-animation-shell > .sample-card {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Replay は拡大 Button と Sibling にし、元の Card の寸法を変えない。 */
+.sample-replay {
+  position: absolute;
+  bottom: 3px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--theme-sample-border);
+  border-radius: 4px;
+  background: var(--theme-sample-background);
+  color: var(--theme-sample-accent);
+  cursor: pointer;
+}
+
+.sample-replay[hidden] {
+  display: none;
+}
+
+.sample-replay:hover {
+  border-color: var(--theme-sample-accent);
+}
+
+.sample-replay:focus-visible {
+  outline: 3px solid var(--theme-sample-accent);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .sample-replay {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample-replay {
+    display: none;
+  }
+}
+
 .sample-card {
     color-scheme: var(--theme-sample-color-scheme);
     position: relative;

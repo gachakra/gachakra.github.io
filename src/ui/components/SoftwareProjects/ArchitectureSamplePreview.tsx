@@ -1,12 +1,16 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAnimate } from 'motion/react'
 import type { AnimationSequence } from 'motion/react'
 import { architectureConceptMarkup, nuxtExecutionPreviewMarkup } from '@/content/software-projects/architectureSamples'
 import { createNuxtExecutionSequence } from './createNuxtExecutionSequence'
 
 type Kind = 'concept' | 'nuxt'
+
+// Replay UI の再描画で Motion の対象 DOM を差し替えない。
+const conceptPreviewHtml = { __html: architectureConceptMarkup }
+const nuxtPreviewHtml = { __html: nuxtExecutionPreviewMarkup }
 
 function createConceptSequence(): AnimationSequence {
   const enter = { opacity: [0, 1], y: [4, 0] }
@@ -26,9 +30,13 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
 
   const [scope, animate] = useAnimate<HTMLButtonElement>()
   const isConcept = kind === 'concept'
+  const shellRef = useRef<HTMLDivElement>(null)
+  const replayAction = useRef<() => void>(() => {})
+  const [replayAvailable, setReplayAvailable] = useState(false)
 
   useEffect(() => {
     const card = scope.current
+    const shell = shellRef.current!
     const preview = card.querySelector<HTMLElement>('.sample-preview')!
     const code = card.querySelector<HTMLElement>('.sample-code')
     const dialog = document.querySelector<HTMLDialogElement>('.sample-dialog')
@@ -37,15 +45,19 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
 
     let active: ReturnType<typeof animate> | null = null
     let inView = false
-    let pointerInside = hover.matches && card.matches(':hover')
+    let pointerInside = hover.matches && shell.matches(':hover')
     let keyboardFocused = card.matches(':focus-visible')
-    let touchFinished = false
+    let finished = false
+    let manualReplay = false
+    let ignoreHoverUntilLeave = false
+    let ignoreFocusUntilBlur = false
     let geometry = ''
 
     // 停止・再計測時は Motion が書いた表示用 Style だけを元に戻す。
     function reset() {
-      active?.stop()
+      const previous = active
       active = null
+      previous?.stop()
 
       card.querySelectorAll<HTMLElement>('.concept-node, .concept-arrow, .concept-semantics, .sample-code, .execution-block, .execution-signal')
           .forEach(element => {
@@ -58,22 +70,24 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
     function syncPlayback() {
       if (reduced.matches) {
         reset()
+        setReplayAvailable(false)
         return
       }
 
-      if (!inView || document.hidden || dialog?.open || pointerInside || keyboardFocused) {
+      if (finished) {
+        setReplayAvailable(true)
+        return
+      }
+
+      if (!inView || document.hidden || dialog?.open
+          || (pointerInside && !ignoreHoverUntilLeave)
+          || (keyboardFocused && !ignoreFocusUntilBlur)) {
         active?.pause()
         return
       }
 
       if (active) {
-        if (!touchFinished) {
-          active.play()
-        }
-        return
-      }
-
-      if (touchFinished) {
+        active.play()
         return
       }
 
@@ -82,17 +96,36 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
         return
       }
 
-      // Hover が使えない端末では、停止手段のない無限再生を避ける。
-      const looping = hover.matches
-      active = animate(sequence, {
+      const timeline: ReturnType<typeof animate> = animate(sequence, {
         defaultTransition: { duration: .4, ease: 'easeOut' },
-        repeat: looping ? Infinity : 0,
+        repeat: manualReplay ? 0 : 1,
         repeatDelay: 2,
-        onComplete: looping ? undefined : () => {
-          touchFinished = true
+        onComplete: () => {
+          if (active !== timeline) {
+            return
+          }
+
+          finished = true
           reset()
+          setReplayAvailable(true)
         },
       })
+      active = timeline
+    }
+
+    replayAction.current = () => {
+      if (reduced.matches || !finished) {
+        return
+      }
+
+      finished = false
+      manualReplay = true
+      // Replay の操作自体で Hover / Focus 停止しない。離脱後は通常の停止条件へ戻す。
+      ignoreHoverUntilLeave = pointerInside
+      ignoreFocusUntilBlur = true
+      setReplayAvailable(false)
+      card.focus({ preventScroll: true })
+      syncPlayback()
     }
 
     function pointerEnter(event: PointerEvent) {
@@ -105,6 +138,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
     function pointerLeave(event: PointerEvent) {
       if (event.pointerType !== 'touch') {
         pointerInside = false
+        ignoreHoverUntilLeave = false
         syncPlayback()
       }
     }
@@ -116,13 +150,15 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
 
     function blur() {
       keyboardFocused = false
+      ignoreFocusUntilBlur = false
       syncPlayback()
     }
 
     function preferenceChanged() {
-      reset()
-      touchFinished = false
-      pointerInside = hover.matches && card.matches(':hover')
+      pointerInside = hover.matches && shell.matches(':hover')
+      if (!pointerInside) {
+        ignoreHoverUntilLeave = false
+      }
       syncPlayback()
     }
 
@@ -131,10 +167,6 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
         return
       }
 
-      if (!entry.isIntersecting && !hover.matches) {
-        reset()
-        touchFinished = false
-      }
       inView = entry.isIntersecting && entry.intersectionRatio >= .2
       syncPlayback()
     }, { threshold: [0, .2] })
@@ -144,8 +176,9 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
       const next = [preview.clientHeight, code.scrollHeight, getComputedStyle(code).lineHeight].join(':')
       if (next !== geometry) {
         geometry = next
-        reset()
-        touchFinished = false
+        if (!finished) {
+          reset()
+        }
         syncPlayback()
       }
     }) : null
@@ -161,8 +194,8 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
       dialogObserver?.observe(dialog, { attributes: true, attributeFilter: ['open'] })
     }
 
-    card.addEventListener('pointerenter', pointerEnter)
-    card.addEventListener('pointerleave', pointerLeave)
+    shell.addEventListener('pointerenter', pointerEnter)
+    shell.addEventListener('pointerleave', pointerLeave)
     card.addEventListener('focus', focus)
     card.addEventListener('blur', blur)
     reduced.addEventListener('change', preferenceChanged)
@@ -173,40 +206,62 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
       intersection.disconnect()
       resize?.disconnect()
       dialogObserver?.disconnect()
-      card.removeEventListener('pointerenter', pointerEnter)
-      card.removeEventListener('pointerleave', pointerLeave)
+      shell.removeEventListener('pointerenter', pointerEnter)
+      shell.removeEventListener('pointerleave', pointerLeave)
       card.removeEventListener('focus', focus)
       card.removeEventListener('blur', blur)
       reduced.removeEventListener('change', preferenceChanged)
       hover.removeEventListener('change', preferenceChanged)
       document.removeEventListener('visibilitychange', syncPlayback)
+      replayAction.current = () => {}
       reset()
     }
   }, [scope, animate, isConcept])
 
   return (
-      <button
-          ref={scope}
-          type="button"
-          className={isConcept ? 'sample-card sample-card--wide sample-card--architecture' : 'sample-card'}
-          data-sample={isConcept ? 'sample-architecture' : 'sample-nuxt'}
-          data-sample-title={isConcept ? 'Architecture Concept' : 'Query / Command Execution'}
-          aria-haspopup="dialog"
+      <div ref={shellRef}
+           className={isConcept ? 'sample-animation-shell sample-animation-shell--wide' : 'sample-animation-shell'}
       >
-        <span className="sample-kicker">{isConcept ? 'Concept diagram' : 'TypeScript · Nuxt'}</span>
-        <span className="sample-title">{isConcept ? 'Architecture Concept' : 'Query / Command Execution'}</span>
-        {isConcept
-            ? <span className="sample-preview"
-                    aria-hidden="true"
-                    dangerouslySetInnerHTML={{ __html: architectureConceptMarkup }}
-              />
-            : <span className="sample-preview sample-preview--code" aria-hidden="true">
-                <code className="sample-code"
-                      dangerouslySetInnerHTML={{ __html: nuxtExecutionPreviewMarkup }}
+        <button
+            ref={scope}
+            type="button"
+            className={isConcept ? 'sample-card sample-card--wide sample-card--architecture' : 'sample-card'}
+            data-sample={isConcept ? 'sample-architecture' : 'sample-nuxt'}
+            data-sample-title={isConcept ? 'Architecture Concept' : 'Query / Command Execution'}
+            aria-haspopup="dialog"
+        >
+          <span className="sample-kicker">{isConcept ? 'Concept diagram' : 'TypeScript · Nuxt'}</span>
+          <span className="sample-title">{isConcept ? 'Architecture Concept' : 'Query / Command Execution'}</span>
+          {isConcept
+              ? <span className="sample-preview"
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={conceptPreviewHtml}
                 />
-              </span>
-        }
-        <span className="sample-open" aria-hidden="true">↗️</span>
-      </button>
+              : <span className="sample-preview sample-preview--code" aria-hidden="true">
+                  <code className="sample-code"
+                        dangerouslySetInnerHTML={nuxtPreviewHtml}
+                  />
+                </span>
+          }
+          <span className="sample-open" aria-hidden="true">↗️</span>
+        </button>
+        <button
+            type="button"
+            className="sample-replay"
+            hidden={!replayAvailable}
+            aria-label={isConcept ? 'Replay Architecture Concept animation' : 'Replay Nuxt execution animation'}
+            title="Replay"
+            onClick={() => replayAction.current()}
+        >
+          <svg width="16"
+               height="16"
+               viewBox="0 0 16 16"
+               aria-hidden="true"
+               focusable="false"
+          >
+            <path d="M5 3 L13 8 L5 13 Z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
   )
 }
