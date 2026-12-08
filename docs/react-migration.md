@@ -22,13 +22,21 @@ The existing sample templates and highlighted code previews preserve authored HT
 ## Local verification
 
 ```sh
-npm install
+npm ci
 npm run dev
-npm run typecheck
 npm run build
+npm run typecheck
 python3 -m http.server 8081 --bind 127.0.0.1 --directory out
 ```
 
-Stop the development server before starting the static server on the same port. Next dev serves `/qr` and `/privacy`; static export is intended to serve `/qr.html` and `/privacy.html`, plus the existing `/business-card.html` redirect. Confirm actual output and direct loads before release. Lockfile and build/browser verification are pending. The legacy artwork optimizer still targets the reference HTML and must be adapted to the content manifest/public paths before release; never place original artwork in `public/`.
+Stop the development server before starting the static server on the same port. Next dev serves `/qr` and `/privacy`; static export is intended to serve `/qr.html` and `/privacy.html`, plus the existing `/business-card.html` redirect. Confirm actual output and direct loads before release. The dependency lockfile is committed; build/browser verification must be recorded separately. The legacy artwork optimizer still targets the reference HTML and must be adapted to the content manifest/public paths before release; never place original artwork in `public/`.
 
-Pages publishing settings and main remain unchanged. Deployment workflow and rollback are separate approval/release tasks. Verify URL compatibility, original QR matrix, fonts, layouts, five themes, languages, contact, dialog/viewer, reduced motion, keyboard/touch and production-only analytics before promotion. Analytics consent/withdrawal remains unresolved; this migration does not claim legal compliance.
+Pages publishing settings and main remain unchanged. The deployment workflow is prepared, but the first production release and publishing-source switch require Owner approval. Verify URL compatibility, original QR matrix, fonts, layouts, five themes, languages, contact, dialog/viewer, reduced motion, keyboard/touch and production-only analytics before promotion. Analytics consent/withdrawal remains unresolved; this migration does not claim legal compliance.
+
+## CI / Pages deployment
+
+- `.github/workflows/ci.yml` runs on pull requests targeting develop or main, pushes to develop, and manual dispatch. It installs the locked dependencies, builds, typechecks, and checks required exported HTML files and icon declarations. Node.js 22 matches the current Node type dependencies. No deployment permissions are granted.
+- `.github/workflows/deploy-pages.yml` builds the same static output and uploads only `out/`. The deployment job is restricted to main, uses the github-pages environment, and receives only the necessary Pages and OIDC write permissions. It never runs on pull_request. No generated output is committed.
+- Before the first approved release, confirm the GitHub Pages environment permits main, and switch Settings → Pages → Source to GitHub Actions. Keep the existing custom domain and HTTPS settings. This workflow does not enable Pages or change those settings itself. If the source has already been switched, verify it rather than switching again.
+- To retry an approved production revision, rerun its deployment workflow or dispatch on main. For rollback, restore a reviewed known-good revision on main; if reverting to the old branch-based publishing mechanism, coordinate the Pages source switch separately. Do not force-push history.
+- The site icon uses the original QR signature SVG path in `src/app/icon.svg`. Its fixed Gofun accent and square transparent viewport are independent of the page theme. Check actual browser tab rendering and exported icon URL before release.
