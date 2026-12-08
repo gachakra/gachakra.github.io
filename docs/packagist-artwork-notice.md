@@ -1,6 +1,6 @@
 # Packagist elephant artwork
 
-`image/packagist-elephant.png` is an unmodified copy of the small logo from the official Packagist.org repository:
+`public/image/brands/packagist-elephant.png` (React migration; legacy reference: `image/packagist-elephant.png`) is an unmodified copy of the small logo from the official Packagist.org repository:
 
 - Source: https://github.com/composer/packagist/blob/main/web/img/logo-small.png
 - Upstream Git blob: `76c0e62a20d7ca8f50ce24b1e5acb8b4af2b932f`

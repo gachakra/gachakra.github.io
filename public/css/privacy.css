@@ -1,0 +1,30 @@
+/* Keep the legal text in the same readable measure as the home profiles. */
+.privacy-page-content {
+    overflow-wrap: anywhere;
+}
+
+.privacy-page-content > h2 {
+    margin: 0 0 32px;
+}
+
+.privacy-home-link {
+    margin: 0 0 24px;
+}
+
+.privacy-page-content h3 {
+    font-size: 18px;
+    margin: 32px 0 8px;
+}
+
+.privacy-page-content p,
+.privacy-page-content li {
+    line-height: 1.7;
+}
+
+.privacy-page-content ul {
+    padding-inline-start: 1.4em;
+}
+
+.privacy-page-navigation {
+    margin-top: 36px;
+}
