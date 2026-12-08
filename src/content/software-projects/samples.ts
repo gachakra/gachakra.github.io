@@ -9,10 +9,14 @@ export const architectureConceptMarkup = `
       <span class="concept-node">Declarative UI</span>
     </span>
     <span class="concept-semantics concept-semantics--error">
-      <span class="concept-semantics-label"><span>End-to-End Error Semantics</span> <span>&amp; Traceability</span></span>
+      <span class="concept-semantics-label">
+        <span>End-to-End</span> <span>Error</span> <span>Semantics &amp;</span> <span>Traceability</span>
+      </span>
     </span>
     <span class="concept-semantics concept-semantics--value">
-      <span class="concept-semantics-label">End-to-End Value Semantics</span>
+      <span class="concept-semantics-label">
+        <span>End-to-End</span> <span>Value</span> <span>Semantics</span>
+      </span>
     </span>
   </span>
 `

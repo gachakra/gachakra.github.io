@@ -166,7 +166,7 @@
 
 .architecture-concept {
   display: grid;
-  grid-template-columns: 60px minmax(0, 1fr) 42px;
+  grid-template-columns: minmax(82px, .4fr) minmax(0, 1fr) minmax(82px, .4fr);
   grid-template-areas: "error flow value";
   align-items: stretch;
   gap: 8px;
@@ -199,11 +199,8 @@
   overflow-wrap: anywhere;
 }
 
-/* 回転 Transform ではなく縦方向の文字組みで、Layout に文字の長さを反映する。 */
 .concept-semantics-label {
-  writing-mode: vertical-rl;
-  text-orientation: sideways;
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .concept-semantics-label > span {
@@ -242,11 +239,6 @@
 
   .concept-semantics {
     display: block;
-  }
-
-  .concept-semantics-label {
-    writing-mode: horizontal-tb;
-    white-space: normal;
   }
 
   .concept-semantics-label > span {
