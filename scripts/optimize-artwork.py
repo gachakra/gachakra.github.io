@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate artwork WebP variants and update the four gallery image tags.
 
-Run manually from a checkout on the image optimization branch.
-Original PNG files are never modified. A failed validation stops before
-writing HTML. Generated files are intended to be reviewed and committed.
+Run manually with source PNGs stored outside the public site checkout.
+Original PNG files are never modified or copied into the site. A failed
+validation stops before writing HTML. Review and commit only generated files.
 """
 
 import argparse
@@ -38,10 +38,18 @@ def encode_lossless(image, icc_profile):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-dir", type=Path, required=True, help="Private directory outside the site checkout containing the original PNGs")
     parser.add_argument("--width", type=int, default=1500, help="Maximum width of the resized candidate in pixels")
     args = parser.parse_args()
     if args.width <= 0:
         parser.error("--width must be positive")
+    source_dir = args.source_dir.expanduser().resolve()
+    if not source_dir.is_dir() or source_dir.is_relative_to(ROOT):
+        parser.error("--source-dir must be an existing directory outside the site checkout")
+    for name in ARTWORK:
+        original = (source_dir / f"{name}.png").resolve()
+        if not original.is_file() or original.is_relative_to(ROOT):
+            parser.error(f"{name}.png must exist outside the site checkout")
     if not features.check("webp"):
         raise RuntimeError("Pillow must include WebP support")
     index = ROOT / "index.html"
@@ -51,7 +59,7 @@ def main():
     totals = [0, 0, 0]
     print(f'{"Image":<10} {"Original":>12} {"Full WebP":>12} {"List WebP":>12}  Dimensions')
     for name, alt in ARTWORK.items():
-        original = ROOT / "image" / f"{name}.png"
+        original = source_dir / f"{name}.png"
         with Image.open(original) as source:
             # WebP stores 8-bit pixels. Do not silently quantize higher bit depth.
             if source.mode not in ("1", "L", "LA", "P", "RGB", "RGBA"):

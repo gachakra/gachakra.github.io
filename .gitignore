@@ -1,3 +1,9 @@
 .idea
 .venv/
 .venv.failed.*/
+
+# Original illustrations belong in private storage, not the public site.
+/image/HITUJI.png
+/image/SARU.png
+/image/USAGI.png
+/image/TATSU.png
