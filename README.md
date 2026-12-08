@@ -24,3 +24,11 @@ python3 scripts/sync-qr-shell.py --check
 ```
 
 Commit the updated QR and privacy pages with the home-page change.
+
+## Copyright and license
+
+This is a publicly viewable website repository, not an open-source project.
+Original illustrations (including original PNGs and WebP derivatives), designs,
+text and source code are subject to [LICENSE.md](LICENSE.md). Third-party
+materials remain subject to their own terms; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
