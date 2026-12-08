@@ -1,25 +1,4 @@
-// The concept diagram is shared by the preview and the legacy dialog template.
-export const architectureConceptMarkup = `
-  <span class="architecture-concept">
-    <span class="concept-flow">
-      <span class="concept-node">Imperative CQ UseCases</span>
-      <span class="concept-arrow" aria-hidden="true">↓</span>
-      <span class="concept-node">Reactive Execution State</span>
-      <span class="concept-arrow" aria-hidden="true">↓</span>
-      <span class="concept-node">Declarative UI</span>
-    </span>
-    <span class="concept-semantics concept-semantics--error">
-      <span class="concept-semantics-label">
-        <span>End-to-End</span> <span>Error</span> <span>Semantics &amp;</span> <span>Traceability</span>
-      </span>
-    </span>
-    <span class="concept-semantics concept-semantics--value">
-      <span class="concept-semantics-label">
-        <span>End-to-End</span> <span>Value</span> <span>Semantics</span>
-      </span>
-    </span>
-  </span>
-`
+import { architectureConceptMarkup } from './architectureSamples'
 
 // Authored static sample markup. Keep whitespace for code display and copying.
 export const samples = [

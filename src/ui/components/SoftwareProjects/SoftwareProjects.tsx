@@ -1,4 +1,4 @@
-import { architectureConceptMarkup } from '@/content/software-projects/samples'
+import { ArchitectureSamplePreview } from './ArchitectureSamplePreview'
 
 export function SoftwareProjects() {
   return (
@@ -65,38 +65,8 @@ export function SoftwareProjects() {
             </div>
 
             <div className="sample-gallery" aria-label="Architecture samples">
-              <button
-                  type="button"
-                  className="sample-card sample-card--wide sample-card--architecture"
-                  data-sample="sample-architecture"
-                  data-sample-title="Architecture Concept"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">Concept diagram</span>
-                <span className="sample-title">Architecture Concept</span>
-                <span className="sample-preview"
-                      aria-hidden="true"
-                      dangerouslySetInnerHTML={{ __html: architectureConceptMarkup }}
-                />
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
-
-              <button
-                  type="button"
-                  className="sample-card"
-                  data-sample="sample-nuxt"
-                  data-sample-title="Query / Command Execution"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">TypeScript · Nuxt</span>
-                <span className="sample-title">Query / Command Execution</span>
-                <span className="sample-preview sample-preview--code" aria-hidden="true">
-                  <code className="sample-code"
-                        dangerouslySetInnerHTML={{ __html: "<span class=\"syntax-keyword\">const</span> planFindQuery = <span class=\"syntax-function\">createQueryExecution</span>(\n  <span class=\"syntax-string\">`travel-plan:detail:${planId}`</span>,\n  planFindUseCase,\n  () =&gt; ({ id: planId }),\n  { initial: <span class=\"syntax-string\">'server'</span> },\n)\n\n<span class=\"syntax-keyword\">const</span> planUpdateCommand =\n  <span class=\"syntax-function\">createCommandExecution</span>(planUpdateUseCase)" }}
-                  />
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <ArchitectureSamplePreview kind="concept"/>
+              <ArchitectureSamplePreview kind="nuxt"/>
 
               <button
                   type="button"
