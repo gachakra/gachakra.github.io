@@ -2,6 +2,7 @@
     const contact = document.querySelector('.contact-mail');
     const address = contact?.querySelector('.contact-mail-address');
     const railX = document.querySelector('.social-rail a[aria-label="X"]');
+    const railXMark = railX?.querySelector('.social-rail-icon--x');
     const footerX = document.querySelector('.footer-social-link--x');
     const footerFacebook = document.querySelector('.footer-social-link--facebook');
     const footerRow = footerX?.closest('.sns-icons');
@@ -172,11 +173,20 @@
         contact.style.setProperty('--contact-mail-target-width', `${rail.width}px`);
         contact.classList.add('is-positioned');
 
-        // The label's padded hit area extends above the original icon
-        // target only when there is room. offsetTop excludes animation.
-        // Suppress it rather than overlap the last social link.
+        // Judge visual clearance against the X mark, not its larger hit
+        // target. Use its unanimated centered height, so hovering X cannot
+        // move the threshold. The sticky header (z-index 10) remains above
+        // the fixed contact (z-index 9), preserving the rail's hit targets.
+        // offsetTop excludes the label's entrance animation.
+        const railMarkHeight = railXMark?.offsetHeight;
+        const railVisualBottom = railMarkHeight > 0
+            ? rail.top + (rail.height + railMarkHeight) / 2
+            : rail.bottom;
         const addressTop = y - halfTarget + address.offsetTop;
-        contact.classList.toggle('has-address-space', Boolean(address.textContent) && addressTop >= rail.bottom + 8);
+        contact.classList.toggle(
+            'has-address-space',
+            Boolean(address.textContent) && addressTop >= railVisualBottom + 4
+        );
     }
 
     function schedulePosition() {
