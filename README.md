@@ -5,7 +5,7 @@ I created this pages so quickly asking ChatGPT raw html/css/js code first, becau
 You can see the website pages below
 
 https://notonza.dev/<br>
-https://notonza.dev/business-card.html
+https://notonza.dev/qr.html
 
 ## Shared page shell
 
@@ -24,3 +24,11 @@ python3 scripts/sync-qr-shell.py --check
 ```
 
 Commit the updated QR and privacy pages with the home-page change.
+
+## Copyright and license
+
+The website source is publicly viewable, but its original materials are not released under an open-source license.
+Original illustrations (including the published WebP versions), designs,
+text and source code are subject to [LICENSE.md](LICENSE.md). Third-party
+materials remain subject to their own terms; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

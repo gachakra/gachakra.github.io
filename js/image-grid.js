@@ -1,8 +1,8 @@
 // Sample image URLs
 const imageUrls = [
-    "image/HITUJI.png",
-    "image/SARU.png",
-    "image/USAGI.png",
+    "image/HITUJI-full.webp",
+    "image/SARU-full.webp",
+    "image/USAGI-full.webp",
     // Add more image URLs as needed
 ];
 

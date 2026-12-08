@@ -1,8 +1,13 @@
-# Artwork image optimization experiment
+# Artwork image optimization
 
-This branch is a local verification candidate, not a production release.
-The source PNGs remain untouched. Before generation, the page continues
-to use the existing PNGs; no references to nonexistent WebP assets are committed.
+The published gallery uses generated WebP files. The original PNGs are no
+longer tracked in the current site tree. For local generation, place
+HITUJI.png, SARU.png, USAGI.png and TATSU.png temporarily in image/.
+The generator reads the originals without modifying them. Keep a separate
+backup, and remove the temporary originals after generation rather than
+committing them. Earlier public Git revisions still contain the PNGs.
+The local static server serves files in its document root, including any
+temporary originals; remove them before serving the site to untrusted clients.
 
 ## Generate and inspect locally
 
@@ -42,5 +47,6 @@ DPR, total network transfer, layout stability, opening/closing an image
 before the full image loads, and the existing business-card zoom behavior.
 Check actual image metadata/color appearance; lossless pixel comparison
 is not a guarantee of identical color rendering in every browser.
-Only commit generated WebPs and HTML after evaluation; keep originals.
-Do not merge or deploy until the owner accepts the comparison.
+Only commit generated WebPs and HTML after evaluation; never commit the
+original PNGs. Do not merge or deploy changes until the owner accepts the
+comparison.

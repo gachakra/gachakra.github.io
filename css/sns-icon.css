@@ -283,9 +283,7 @@
     .site-footer {
         border-top: 0;
         padding-top: 0;
-        /* Reduce the footer tail so EXTERNAL and its docked contact sit
-           lower at the end of the page, leaving more room for the address. */
-        margin-top: 8px;
+        margin-top: 0px;
     }
 }
 
@@ -432,7 +430,7 @@
     .site-footer {
         border-top: 0;
         padding-top: 0;
-        margin-top: 20px;
+        margin-top: 12px;
     }
 }
 

@@ -287,9 +287,9 @@ html {
     grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
     column-gap: .6em;
     align-items: baseline;
-    /* Tighten the policy-to-copyright gap, including the default p margin.
-       Keep the copyright's bottom margin and optical alignment unchanged. */
+    /* Match the production policy-to-copyright gap; retain the shorter footer tail. */
     margin-top: 4px;
+    margin-bottom: 0;
 }
 
 /* Keep mobile centered; optically align the desktop center with ん. */
