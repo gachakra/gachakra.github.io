@@ -5,7 +5,6 @@ import { SoftwareProjects } from '@/ui/components/SoftwareProjects/SoftwareProje
 import { ArtworkGallery } from '@/ui/components/ArtworkGallery/ArtworkGallery'
 import { Colophon } from '@/ui/components/Colophon/Colophon'
 import { SampleDialog } from '@/ui/widgets/SampleDialog/SampleDialog'
-import { SampleTemplates } from '@/ui/widgets/SampleDialog/SampleTemplates'
 import { LegacyInteractions } from '@/app/_composition/LegacyInteractions'
 
 export default function HomePage() {
@@ -20,7 +19,6 @@ export default function HomePage() {
         </Shell>
 
         <SampleDialog/>
-        <SampleTemplates/>
 
         <LegacyInteractions page="home"/>
       </>

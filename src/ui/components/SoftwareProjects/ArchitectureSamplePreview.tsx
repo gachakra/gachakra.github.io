@@ -41,7 +41,6 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
     const shell = shellRef.current!
     const preview = card.querySelector<HTMLElement>('.sample-preview')!
     const code = card.querySelector<HTMLElement>('.sample-code')
-    const dialog = document.querySelector<HTMLDialogElement>('.sample-dialog')
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const hover = window.matchMedia('(any-hover: hover) and (any-pointer: fine)')
 
@@ -83,7 +82,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
         return
       }
 
-      if (mode === 'paused' || !inView || document.hidden || dialog?.open
+      if (mode === 'paused' || !inView || document.hidden || document.querySelector<HTMLDialogElement>('.sample-dialog')?.open
           || (pointerInside && !ignoreHoverUntilLeave)
           || keyboardFocused) {
         active?.pause()
@@ -187,16 +186,18 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
       }
     }) : null
 
-    const dialogObserver = dialog ? new MutationObserver(syncPlayback) : null
+    const dialogObserver = new MutationObserver(records => {
+      if (records.some(record => record.target instanceof HTMLDialogElement && record.target.id === 'sample-dialog')) {
+        syncPlayback()
+      }
+    })
 
     intersection.observe(card)
     resize?.observe(preview)
     if (code) {
       resize?.observe(code)
     }
-    if (dialog) {
-      dialogObserver?.observe(dialog, { attributes: true, attributeFilter: ['open'] })
-    }
+    dialogObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] })
 
     shell.addEventListener('pointerenter', pointerEnter)
     shell.addEventListener('pointerleave', pointerLeave)
@@ -209,7 +210,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
     return () => {
       intersection.disconnect()
       resize?.disconnect()
-      dialogObserver?.disconnect()
+      dialogObserver.disconnect()
       shell.removeEventListener('pointerenter', pointerEnter)
       shell.removeEventListener('pointerleave', pointerLeave)
       card.removeEventListener('focus', focus)

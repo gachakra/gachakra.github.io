@@ -1,6 +1,22 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import { bindSampleDialog } from './bindSampleDialog'
+
 export function SampleDialog() {
+
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (dialog) {
+      return bindSampleDialog(dialog)
+    }
+  }, [])
+
   return (
       <dialog
+          ref={dialogRef}
           className="sample-dialog"
           id="sample-dialog"
           aria-labelledby="sample-dialog-title"

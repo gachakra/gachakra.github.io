@@ -34,7 +34,7 @@ export function LegacyInteractions({ page }: { page: Page }) {
     const scripts = [
       ...(page === 'home' ? ['/js/enlarge-image.js'] : []),
       '/js/language.js',
-      ...(page === 'home' ? ['/js/profile-alignment.js', '/js/project-gallery.js?v=1'] : []),
+      ...(page === 'home' ? ['/js/profile-alignment.js'] : []),
       '/js/contact-mail.js',
       ...(page === 'qr' ? ['/js/qr-interaction.js'] : []),
     ]

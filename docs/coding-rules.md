@@ -75,7 +75,6 @@ export function HeaderExample() {
 </Shell>
 
 <SampleDialog/>
-<SampleTemplates/>
 <LegacyInteractions page="home"/>
 
 <main className="inner-container privacy-page-content"
