@@ -12,17 +12,11 @@ export default function HomePage() {
   return (
       <>
         <Shell>
-
           <BusinessCard/>
-
           <Profile/>
-
           <SoftwareProjects/>
-
           <ArtworkGallery/>
-
           <Colophon/>
-
         </Shell>
 
         <SampleDialog/>

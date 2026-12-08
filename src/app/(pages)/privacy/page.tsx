@@ -9,11 +9,8 @@ export default function PrivacyPage() {
   return (
       <>
         <Shell>
-
           <PrivacyPolicy/>
-
         </Shell>
-
         <LegacyInteractions page="privacy"/>
       </>
   )

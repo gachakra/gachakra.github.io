@@ -10,7 +10,9 @@ export function SoftwareProjects() {
             role="group"
         >
 
-          <h3 id="architecture-research" className="project-category-title">Architecture Research</h3>
+          <h3 id="architecture-research"
+              className="project-category-title">Architecture Research
+          </h3>
 
           <article className="software-project">
             <div className="project-description">
@@ -22,7 +24,8 @@ export function SoftwareProjects() {
               >
                 命令的な Application Operation を宣言的な UI に接続し、理解しやすく保守しやすい責務の構造を探求する Architecture Reference Implementation です。同じ旅行計画アプリを題材に、それぞれの Framework の特性を踏まえて設計・実装を進めています。
               </p>
-              <p lang="en" data-language="en">Living reference implementations exploring how to connect imperative application operations to declarative UI, and how to organize application responsibilities for clarity and maintainability. Both versions use the same travel planning application as a subject of research, while taking the characteristics of each framework into account.</p>
+              <p lang="en"
+                 data-language="en">Living reference implementations exploring how to connect imperative application operations to declarative UI, and how to organize application responsibilities for clarity and maintainability. Both versions use the same travel planning application as a subject of research, while taking the characteristics of each framework into account.</p>
               <p
                   lang="ja"
                   data-language="ja"
@@ -30,7 +33,8 @@ export function SoftwareProjects() {
               >
                 また、DDD / Clean Architecture の考え方も取り入れ、さまざまな責務が散らかりやすいフロントエンドにおいて、それらを意味や役割に沿って整理し、アプリケーション全体をどのように設計するかを探求しています。
               </p>
-              <p lang="en" data-language="en">Drawing on ideas from DDD and Clean Architecture, this research also explores how to organize the often scattered responsibilities of frontend development according to their meaning and purpose, and how to design the application as a whole.</p>
+              <p lang="en"
+                 data-language="en">Drawing on ideas from DDD and Clean Architecture, this research also explores how to organize the often scattered responsibilities of frontend development according to their meaning and purpose, and how to design the application as a whole.</p>
               <p
                   lang="ja"
                   data-language="ja"
@@ -38,21 +42,32 @@ export function SoftwareProjects() {
               >
                 AI を活用した開発や、人間と AI Agent の協業による開発プロセスも研究対象としています。
               </p>
-              <p lang="en" data-language="en">AI-assisted development and collaboration between humans and AI agents are also part of this research.</p>
+              <p lang="en"
+                 data-language="en">AI-assisted development and collaboration between humans and AI agents are also part of this research.</p>
               <ul>
                 <li>
                   <a
                       href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture"
                       target="_blank"
                       rel="noopener noreferrer"
-                  >Nuxt 4 / Vue 3 version on GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"></span><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐈</span></a>
+                  >Nuxt 4 / Vue 3 version on GitHub<span className="repository-link-mark repository-link-mark--github"
+                                                         aria-hidden="true"/>
+                    <span
+                        className="repository-link-emoji"
+                        aria-hidden="true">&nbsp;🐈</span>
+                  </a>
                 </li>
                 <li>
                   <a
                       href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture"
                       target="_blank"
                       rel="noopener noreferrer"
-                  >Next.js / React version on GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"></span><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐙</span></a>
+                  >Next.js / React version on GitHub<span className="repository-link-mark repository-link-mark--github"
+                                                          aria-hidden="true"/>
+                    <span
+                        className="repository-link-emoji"
+                        aria-hidden="true">&nbsp;🐙</span>
+                  </a>
                 </li>
               </ul>
             </div>

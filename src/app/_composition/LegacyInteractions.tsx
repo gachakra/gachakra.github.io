@@ -10,11 +10,14 @@ type Page = 'home' | 'qr' | 'privacy'
 let started = false
 
 function loadScript(src: string): Promise<void> {
+
   return new Promise((resolve, reject) => {
+
     const script = document.createElement('script')
     script.src = src
     script.onload = () => resolve()
     script.onerror = () => reject(new Error('Unable to load ' + src))
+
     document.body.appendChild(script)
   })
 }

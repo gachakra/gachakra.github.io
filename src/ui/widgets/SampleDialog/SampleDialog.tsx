@@ -12,7 +12,7 @@ export function SampleDialog() {
                 id="sample-dialog-title"
                 tabIndex={-1}
                 autoFocus
-            ></h2>
+            />
             <div className="sample-dialog-actions">
               <button
                   type="button"

@@ -9,11 +9,8 @@ export default function QRPage() {
   return (
       <>
         <Shell>
-
           <QRArtwork/>
-
         </Shell>
-
         <LegacyInteractions page="qr"/>
       </>
   )
