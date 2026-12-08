@@ -2,12 +2,12 @@
 
 The published gallery uses generated WebP files. The original PNGs are no
 longer tracked in the current site tree. For local generation, place
-HITUJI.png, SARU.png, USAGI.png and TATSU.png in image/. These four paths
-are Git-ignored; the generator reads the originals without modifying them.
-Keep a separate backup. Earlier public Git revisions still contain the PNGs.
-Git ignore rules do not prevent HTTP access: the local static server serves
-files in its document root, including ignored originals. Remove the local
-copies before serving the site to untrusted clients.
+HITUJI.png, SARU.png, USAGI.png and TATSU.png temporarily in image/.
+The generator reads the originals without modifying them. Keep a separate
+backup, and remove the temporary originals after generation rather than
+committing them. Earlier public Git revisions still contain the PNGs.
+The local static server serves files in its document root, including any
+temporary originals; remove them before serving the site to untrusted clients.
 
 ## Generate and inspect locally
 

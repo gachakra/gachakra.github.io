@@ -1,9 +1,3 @@
 .idea
 .venv/
 .venv.failed.*/
-
-# Local source illustrations; publish only the generated WebP files.
-/image/HITUJI.png
-/image/SARU.png
-/image/USAGI.png
-/image/TATSU.png

@@ -2,8 +2,8 @@
 """Generate artwork WebP variants and update the four gallery image tags.
 
 Run manually with the four source PNGs in the local image/ directory.
-The original PNGs are Git-ignored and never modified. A failed validation
-stops before writing HTML. Review and commit only generated files.
+Original PNGs are never modified. A failed validation stops before writing
+HTML. Review and commit only generated files.
 """
 
 import argparse
