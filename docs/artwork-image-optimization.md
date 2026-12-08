@@ -1,10 +1,13 @@
 # Artwork image optimization
 
 The published gallery uses generated WebP files. The original PNGs are no
-longer tracked in the current site tree. Keep HITUJI.png, SARU.png, USAGI.png
-and TATSU.png in private storage outside the site checkout and server document
-root. The generator reads those files without modifying or copying them into
-this repository. Earlier public Git revisions still contain the PNGs.
+longer tracked in the current site tree. For local generation, place
+HITUJI.png, SARU.png, USAGI.png and TATSU.png in image/. These four paths
+are Git-ignored; the generator reads the originals without modifying them.
+Keep a separate backup. Earlier public Git revisions still contain the PNGs.
+Git ignore rules do not prevent HTTP access: the local static server serves
+files in its document root, including ignored originals. Remove the local
+copies before serving the site to untrusted clients.
 
 ## Generate and inspect locally
 
@@ -13,7 +16,7 @@ From the repository root:
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install 'Pillow>=11.0'
-.venv/bin/python scripts/optimize-artwork.py --source-dir /path/to/private/artwork --width 1500
+.venv/bin/python scripts/optimize-artwork.py --width 1500
 python3 -m http.server 8081 --bind 127.0.0.1
 ```
 
@@ -44,6 +47,6 @@ DPR, total network transfer, layout stability, opening/closing an image
 before the full image loads, and the existing business-card zoom behavior.
 Check actual image metadata/color appearance; lossless pixel comparison
 is not a guarantee of identical color rendering in every browser.
-Only commit generated WebPs and HTML after evaluation; keep the originals
-outside the public checkout. Do not merge or deploy changes until the owner
-accepts the comparison.
+Only commit generated WebPs and HTML after evaluation; never commit the
+original PNGs. Do not merge or deploy changes until the owner accepts the
+comparison.

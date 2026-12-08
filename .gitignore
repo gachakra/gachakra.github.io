@@ -2,7 +2,7 @@
 .venv/
 .venv.failed.*/
 
-# Original illustrations belong in private storage, not the public site.
+# Local source illustrations; publish only the generated WebP files.
 /image/HITUJI.png
 /image/SARU.png
 /image/USAGI.png
