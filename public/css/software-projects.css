@@ -247,6 +247,93 @@
   }
 }
 
+/* Preview だけで一度再生する。Dialog、Hit Area、Code の内容は変更しない。 */
+@media (prefers-reduced-motion: no-preference) {
+  .sample-card--architecture:focus-visible {
+    --concept-motion: sample-concept-pulse;
+    --concept-arrow-motion: sample-concept-arrow;
+    --semantics-motion: sample-semantics-pulse;
+  }
+
+  .sample-card[data-sample="sample-nuxt"]:focus-visible {
+    --execution-motion: sample-execution-reveal;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sample-card--architecture:hover {
+      --concept-motion: sample-concept-pulse;
+      --concept-arrow-motion: sample-concept-arrow;
+      --semantics-motion: sample-semantics-pulse;
+    }
+
+    .sample-card[data-sample="sample-nuxt"]:hover {
+      --execution-motion: sample-execution-reveal;
+    }
+  }
+
+  .sample-card--architecture .concept-node {
+    animation: var(--concept-motion, none) 1.1s ease-in-out;
+  }
+
+  .sample-card--architecture .concept-node:nth-child(3) {
+    animation-delay: .45s;
+  }
+
+  .sample-card--architecture .concept-node:nth-child(5) {
+    animation-delay: .9s;
+  }
+
+  .sample-card--architecture .concept-arrow {
+    animation: var(--concept-arrow-motion, none) .65s ease-in-out .25s;
+  }
+
+  .sample-card--architecture .concept-arrow:nth-child(4) {
+    animation-delay: .7s;
+  }
+
+  .sample-card--architecture .concept-semantics {
+    animation: var(--semantics-motion, none) 2s ease-in-out;
+  }
+
+  .sample-card[data-sample="sample-nuxt"] .sample-code {
+    animation: var(--execution-motion, none) 3.8s ease-in-out;
+  }
+}
+
+@keyframes sample-concept-pulse {
+  0%, 100% { background-color: transparent; }
+  45% { background-color: color-mix(in srgb, var(--theme-sample-accent) 24%, transparent); }
+}
+
+@keyframes sample-concept-arrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+
+@keyframes sample-semantics-pulse {
+  0%, 100% { background-color: color-mix(in srgb, currentColor 7%, transparent); }
+  50% { background-color: color-mix(in srgb, currentColor 22%, transparent); }
+}
+
+/* 9行の既存 Preview を順に現し、後半の Command を見せるため3行分だけ送る。 */
+@keyframes sample-execution-reveal {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0);
+    animation-timing-function: steps(9, end);
+  }
+  36% {
+    clip-path: inset(0);
+    transform: translateY(0);
+    animation-timing-function: ease-in-out;
+  }
+  56%, 80% { transform: translateY(-4.5em); }
+  100% {
+    clip-path: inset(0);
+    transform: translateY(0);
+  }
+}
+
 .enum-abstractions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
