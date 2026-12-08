@@ -5,7 +5,7 @@ I created this pages so quickly asking ChatGPT raw html/css/js code first, becau
 You can see the website pages below
 
 https://notonza.dev/<br>
-https://notonza.dev/business-card.html
+https://notonza.dev/qr.html
 
 ## Shared page shell
 
