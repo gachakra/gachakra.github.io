@@ -1,29 +1,45 @@
-I created this pages so quickly asking ChatGPT raw html/css/js code first, because I needed my business cards once but couldn't get them printed in time.
-<br>
-(introduced a JS library for the grid layout later https://github.com/manumorante/mm-masonry)
+Back in 2023, I quickly put this little website together by asking ChatGPT for some plain HTML, CSS and JavaScript code, because I needed business cards but couldn't get them printed in time.
 
-You can see the website pages below
+It's now built with Next.js / React and hosted on GitHub Pages.
+
+Here are the pages:
 
 https://notonza.dev/<br>
 https://notonza.dev/qr.html
 
-## Shared page shell
+Business cards are available on a print-it-yourself basis.
 
-The home page (`index.html`) is the canonical source for the shared header,
-preferences, desktop contact link, mobile ELSEWHERE navigation, EXTERNAL footer
-and their asset references. The QR page (`qr.html`) and privacy policy
-(`privacy.html`) retain their own content and use the same shared CSS and
-JavaScript. Their marked shell regions are synchronized as
-static HTML; no runtime fetch or build step is required to serve either page.
+## Development
 
-After changing shared markup or asset versions on the home page:
+Requires Node.js 22 or later.
 
 ```sh
-python3 scripts/sync-qr-shell.py
-python3 scripts/sync-qr-shell.py --check
+npm ci
+npm run dev
 ```
 
-Commit the updated QR and privacy pages with the home-page change.
+Open http://localhost:8081/.
+
+## Build
+
+```sh
+npm run build
+npm run typecheck
+```
+
+The static export is generated in `out/`.
+
+To preview the exported website locally, stop the development server and run:
+
+```sh
+python3 -m http.server 8081 --bind 127.0.0.1 --directory out
+```
+
+## Deployment
+
+GitHub Actions builds and checks the website on pull requests targeting `develop` or `main` and on pushes to `develop`. The React version is configured for GitHub Pages deployment from `main` once the publishing source is switched to GitHub Actions.
+
+See [Next.js migration](docs/react-migration.md) for the migration status and deployment details.
 
 ## Copyright and license
 
