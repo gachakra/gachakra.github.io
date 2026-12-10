@@ -1,4 +1,4 @@
-import { samples } from '@/content/software-projects/samples'
+import type { Sample } from '@/content/software-projects/samples'
 
 type ScrollPosition = { x: number; y: number }
 type Tap = {
@@ -13,7 +13,7 @@ type Tap = {
 }
 
 // SampleDialog の mount/unmount に合わせて、Native Dialog の操作を所有する。
-export function bindSampleDialog(dialog: HTMLDialogElement): () => void {
+export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sample[]): () => void {
 
   const title = dialog.querySelector<HTMLElement>('#sample-dialog-title')!
   const content = dialog.querySelector<HTMLElement>('#sample-dialog-content')!
@@ -68,6 +68,7 @@ export function bindSampleDialog(dialog: HTMLDialogElement): () => void {
 
     const sample = samples.find(item => item.id === card.dataset.sample)
     if (!sample) {
+      console.warn('SampleDialog: unknown sample ID', card.dataset.sample)
       return
     }
 

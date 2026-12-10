@@ -1,6 +1,11 @@
 import { architectureConceptMarkup, nextExecutionScriptMarkup, nuxtExecutionScriptMarkup } from './architectureSamples'
 import { uriCompositionMarkup, uriOverlayMarkup, uriRouteComparisonMarkup } from './uriSamples'
 
+export interface Sample {
+  readonly id: string
+  readonly html: string
+}
+
 // Authored static sample markup. Keep whitespace for code display and copying.
 export const samples = [
   {
@@ -39,4 +44,4 @@ export const samples = [
     "id": "sample-uri-overlay",
     "html": `\n    <pre class="project-code"><code>${uriOverlayMarkup}</code></pre>\n    <p lang="ja" data-language="ja" hidden>存在する構成要素だけを重ね、明示的に空の Query も区別します。 Import と Bootstrap は省略しています。</p>\n    <p lang="en" data-language="en">Overlay applies present components and preserves the distinction of an explicitly empty query. Imports and bootstrap omitted.</p>\n    <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/cac51ef28c184f25d6d0f2209ca9ba6881c6ddff/examples/HttpUri/Overlay.php" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
   }
-] as const
+] as const satisfies readonly Sample[]
