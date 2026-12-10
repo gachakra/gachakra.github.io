@@ -392,6 +392,72 @@
     font-size: 12px;
 }
 
+/* URI の文字列と Legend は従来の配色を維持し、Composition の関係を追加する。 */
+.sample-card.sample-card--uri-composition {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.sample-card--uri-composition .sample-preview {
+  flex: 1 0 auto;
+  overflow: visible;
+}
+
+.uri-composition {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 0;
+  text-align: center;
+}
+
+.uri-composition-heading {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.uri-composition-arrow {
+  color: var(--theme-sample-muted);
+  line-height: 1;
+}
+
+.uri-composition-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--theme-sample-border);
+  border-radius: 4px;
+}
+
+.uri-composition-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+  gap: 6px;
+}
+
+.uri-composition-result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 1px solid var(--theme-sample-border);
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.uri-composition-value {
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.sample-diagram .uri-composition-value {
+  font-size: 14px;
+}
+
 .uri-scheme, .syntax-type { color: var(--theme-syntax-type); }
 .uri-host, .syntax-function { color: var(--theme-syntax-function); }
 .uri-path, .syntax-variable { color: var(--theme-syntax-variable); }

@@ -1,4 +1,5 @@
 import { architectureConceptMarkup, nextExecutionScriptMarkup, nuxtExecutionScriptMarkup } from './architectureSamples'
+import { uriCompositionMarkup, uriOverlayMarkup, uriRouteComparisonMarkup } from './uriSamples'
 
 // Authored static sample markup. Keep whitespace for code display and copying.
 export const samples = [
@@ -28,6 +29,14 @@ export const samples = [
   },
   {
     "id": "sample-uri-components",
-    "html": "\n    <div class=\"sample-diagram\"><span class=\"uri-example\"><span class=\"uri-scheme\">https://</span><span class=\"uri-host\">example.com</span><span class=\"uri-path\">/plans</span><span class=\"uri-query\">?sort=date</span><span class=\"uri-fragment\">#details</span></span><span class=\"uri-legend\"><span class=\"uri-scheme\">Scheme</span><span class=\"uri-host\">Host</span><span class=\"uri-path\">Path</span><span class=\"uri-query\">Query</span><span class=\"uri-fragment\">Fragment</span></span></div><p lang=\"ja\" data-language=\"ja\" hidden>URI の構成要素を示す概念図です。具体的な API の利用例は README を参照してください。</p>\n<p lang=\"en\" data-language=\"en\">A conceptual view of URI components. See the README for concrete API examples.</p>\n    <p class=\"sample-source\"><a href=\"https://github.com/gachakra/php-uriex/blob/main/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">Source on GitHub<span class=\"external-link-mark\" aria-hidden=\"true\">↗️</span></a></p>\n"
+    "html": `\n    <div class="sample-diagram">${uriCompositionMarkup}</div>\n    <p lang="ja" data-language="ja" hidden>一つの URI から異なる用途の構成を選択する概念図です。元の URI は変更されません。</p>\n    <p lang="en" data-language="en">Select different compositions from one URI without modifying the original value.</p>\n    <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/cac51ef28c184f25d6d0f2209ca9ba6881c6ddff/README.md" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
+  },
+  {
+    "id": "sample-uri-route-comparison",
+    "html": `\n    <pre class="project-code"><code>${uriRouteComparisonMarkup}</code></pre>\n    <p lang="ja" data-language="ja" hidden>Trailing Slash の比較条件と、比較対象の構成要素は独立しています。 Import と Bootstrap は省略しています。</p>\n    <p lang="en" data-language="en">Trailing-slash comparison conditions and component selection are independent. Imports and bootstrap omitted.</p>\n    <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/cac51ef28c184f25d6d0f2209ca9ba6881c6ddff/examples/HttpUri/RouteComparison.php" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
+  },
+  {
+    "id": "sample-uri-overlay",
+    "html": `\n    <pre class="project-code"><code>${uriOverlayMarkup}</code></pre>\n    <p lang="ja" data-language="ja" hidden>存在する構成要素だけを重ね、明示的に空の Query も区別します。 Import と Bootstrap は省略しています。</p>\n    <p lang="en" data-language="en">Overlay applies present components and preserves the distinction of an explicitly empty query. Imports and bootstrap omitted.</p>\n    <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/cac51ef28c184f25d6d0f2209ca9ba6881c6ddff/examples/HttpUri/Overlay.php" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
   }
 ] as const

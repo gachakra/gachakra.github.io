@@ -1,3 +1,4 @@
+import { uriCompositionMarkup, uriOverlayMarkup, uriRouteComparisonMarkup } from '@/content/software-projects/uriSamples'
 import { ArchitectureSamplePreview } from './ArchitectureSamplePreview'
 
 export function SoftwareProjects() {
@@ -196,6 +197,27 @@ export function SoftwareProjects() {
                  hidden><strong>One URI, multiple compositions.</strong> PHP 8.5 以降（ext-uri）を対象とした、イミュータブルな URI オブジェクト、コンポーネント単位の操作、構造的な URI の組み立てを扱うライブラリです。</p>
               <p lang="en"
                  data-language="en"><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later (ext-uri).</p>
+              <p lang="ja"
+                 data-language="ja"
+                 hidden
+              >
+                PHP ネイティブの RFC 3986 URI 実装をベースに、URI を単なる文字列ではなく構造化された値として扱います。
+              </p>
+              <p lang="en"
+                 data-language="en">Built on PHP's native RFC 3986 URI implementation, UriEx treats a URI as a structured value rather than just a string.</p>
+              <ul lang="ja"
+                  data-language="ja"
+                  hidden
+              >
+                <li><strong>Composition</strong> — 一つの URI から用途に応じた構成要素を選択し、Origin や Path_Query などの URI を組み立てる。</li>
+                <li><strong>Replacement / Overlay</strong> — 構成要素を明示的に置換する操作と、存在する構成要素だけを重ねる操作を区別し、元の URI を変更せずに新たな値を得る。</li>
+                <li><strong>Behavioral Policies / Comparison</strong> — URI の構造と振る舞いを分離し、表記や構築時の Policy と、比較対象・比較条件を明示的に扱う。</li>
+              </ul>
+              <ul lang="en" data-language="en">
+                <li><strong>Composition</strong> — Select components of one URI to construct values for different purposes, such as Origin and Path_Query.</li>
+                <li><strong>Replacement / Overlay</strong> — Distinguish exact component replacement from applying only present components, producing new values without modifying the original URI.</li>
+                <li><strong>Behavioral Policies / Comparison</strong> — Separate URI structure from behavior, with explicit representation, construction policies, comparison scopes and conditions.</li>
+              </ul>
               <p>
                 <a href="https://github.com/gachakra/php-uriex"
                    target="_blank"
@@ -206,28 +228,50 @@ export function SoftwareProjects() {
             <div className="sample-gallery" aria-label="UriEx samples">
               <button
                   type="button"
-                  className="sample-card sample-card--wide"
+                  className="sample-card sample-card--wide sample-card--uri-composition"
                   data-sample="sample-uri-components"
                   data-sample-title="URI Composition"
                   aria-haspopup="dialog"
               >
                 <span className="sample-kicker">Concept diagram</span>
                 <span className="sample-title">URI Composition</span>
-                <span className="sample-preview" aria-hidden="true">
-                  <span className="uri-example">
-                    <span className="uri-scheme">https://</span>
-                    <span className="uri-host">example.com</span>
-                    <span className="uri-path">/plans</span>
-                    <span className="uri-query">?sort=date</span>
-                    <span className="uri-fragment">#details</span>
-                  </span>
-                  <span className="uri-legend">
-                    <span className="uri-scheme">Scheme</span>
-                    <span className="uri-host">Host</span>
-                    <span className="uri-path">Path</span>
-                    <span className="uri-query">Query</span>
-                    <span className="uri-fragment">Fragment</span>
-                  </span>
+                <span className="sample-preview"
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={{ __html: uriCompositionMarkup }}
+                />
+                <span className="sample-open" aria-hidden="true">↗️</span>
+              </button>
+
+              <button
+                  type="button"
+                  className="sample-card"
+                  data-sample="sample-uri-route-comparison"
+                  data-sample-title="Route Comparison"
+                  aria-haspopup="dialog"
+              >
+                <span className="sample-kicker">PHP · HttpUri</span>
+                <span className="sample-title">Route Comparison</span>
+                <span className="sample-preview sample-preview--code" aria-hidden="true">
+                  <code className="sample-code"
+                        dangerouslySetInnerHTML={{ __html: uriRouteComparisonMarkup }}
+                  />
+                </span>
+                <span className="sample-open" aria-hidden="true">↗️</span>
+              </button>
+
+              <button
+                  type="button"
+                  className="sample-card"
+                  data-sample="sample-uri-overlay"
+                  data-sample-title="Presence-based Overlay"
+                  aria-haspopup="dialog"
+              >
+                <span className="sample-kicker">PHP · HttpUri</span>
+                <span className="sample-title">Presence-based Overlay</span>
+                <span className="sample-preview sample-preview--code" aria-hidden="true">
+                  <code className="sample-code"
+                        dangerouslySetInnerHTML={{ __html: uriOverlayMarkup }}
+                  />
                 </span>
                 <span className="sample-open" aria-hidden="true">↗️</span>
               </button>
