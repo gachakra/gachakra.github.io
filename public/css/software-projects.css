@@ -169,17 +169,17 @@
     mask-image: linear-gradient(to bottom, black 78%, transparent);
 }
 
-/* Nuxt の Preview は下端まで Code に使い、拡大 Icon の領域だけを残す。 */
-.sample-card[data-sample="sample-nuxt"] {
+/* Execution Preview は下端まで Code に使い、拡大 Icon の領域だけを残す。 */
+.sample-card:is([data-sample="sample-nuxt"], [data-sample="sample-next"]) {
   padding-bottom: 8px;
 }
 
-.sample-card[data-sample="sample-nuxt"] .sample-preview--code {
+.sample-card:is([data-sample="sample-nuxt"], [data-sample="sample-next"]) .sample-preview--code {
   --execution-fade-height: 12px;
   mask-image: linear-gradient(to bottom, black calc(100% - var(--execution-fade-height)), transparent);
 }
 
-.sample-card[data-sample="sample-nuxt"] .sample-open {
+.sample-card:is([data-sample="sample-nuxt"], [data-sample="sample-next"]) .sample-open {
   margin-top: -4px;
 }
 

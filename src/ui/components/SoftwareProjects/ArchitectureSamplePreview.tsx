@@ -3,15 +3,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAnimate } from 'motion/react'
 import type { AnimationSequence } from 'motion/react'
-import { architectureConceptMarkup, nuxtExecutionPreviewMarkup } from '@/content/software-projects/architectureSamples'
-import { createNuxtExecutionSequence } from './createNuxtExecutionSequence'
+import { architectureConceptMarkup, nextExecutionPreviewMarkup, nuxtExecutionPreviewMarkup } from '@/content/software-projects/architectureSamples'
+import { createExecutionPreviewSequence } from './createExecutionPreviewSequence'
 
-type Kind = 'concept' | 'nuxt'
+type Kind = 'concept' | 'nuxt' | 'next'
 type PlaybackMode = 'playing' | 'paused' | 'finished'
 
 // Replay UI の再描画で Motion の対象 DOM を差し替えない。
 const conceptPreviewHtml = { __html: architectureConceptMarkup }
 const nuxtPreviewHtml = { __html: nuxtExecutionPreviewMarkup }
+const nextPreviewHtml = { __html: nextExecutionPreviewMarkup }
 
 function createConceptSequence(): AnimationSequence {
   const enter = { opacity: [0, 1], y: [4, 0] }
@@ -31,6 +32,8 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
 
   const [scope, animate] = useAnimate<HTMLButtonElement>()
   const isConcept = kind === 'concept'
+  const framework = kind === 'next' ? 'Next.js' : 'Nuxt'
+  const executionPreviewHtml = kind === 'next' ? nextPreviewHtml : nuxtPreviewHtml
   const shellRef = useRef<HTMLDivElement>(null)
   const playbackAction = useRef<() => void>(() => {})
   const [controlMode, setControlMode] = useState<PlaybackMode>('playing')
@@ -94,7 +97,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
         return
       }
 
-      const sequence = isConcept ? createConceptSequence() : createNuxtExecutionSequence(preview, code!)
+      const sequence = isConcept ? createConceptSequence() : createExecutionPreviewSequence(preview, code!)
       if (!sequence) {
         return
       }
@@ -231,11 +234,11 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
             ref={scope}
             type="button"
             className={isConcept ? 'sample-card sample-card--wide sample-card--architecture' : 'sample-card'}
-            data-sample={isConcept ? 'sample-architecture' : 'sample-nuxt'}
+            data-sample={isConcept ? 'sample-architecture' : 'sample-' + kind}
             data-sample-title={isConcept ? 'Architecture Concept' : 'Query / Command Execution'}
             aria-haspopup="dialog"
         >
-          <span className="sample-kicker">{isConcept ? 'Concept diagram' : 'TypeScript · Nuxt'}</span>
+          <span className="sample-kicker">{isConcept ? 'Concept diagram' : 'TypeScript · ' + framework}</span>
           <span className="sample-title">{isConcept ? 'Architecture Concept' : 'Query / Command Execution'}</span>
           {isConcept
               ? <span className="sample-preview"
@@ -244,7 +247,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
                 />
               : <span className="sample-preview sample-preview--code" aria-hidden="true">
                   <code className="sample-code"
-                        dangerouslySetInnerHTML={nuxtPreviewHtml}
+                        dangerouslySetInnerHTML={executionPreviewHtml}
                   />
                 </span>
           }
@@ -253,7 +256,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
         <button
             type="button"
             className="sample-replay"
-            aria-label={controlLabel + (isConcept ? ' Architecture Concept animation' : ' Nuxt execution animation')}
+            aria-label={controlLabel + (isConcept ? ' Architecture Concept animation' : ' ' + framework + ' execution animation')}
             title={controlLabel}
             onClick={() => playbackAction.current()}
         >

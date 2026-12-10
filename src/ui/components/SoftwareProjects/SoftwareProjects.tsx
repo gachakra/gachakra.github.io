@@ -68,22 +68,7 @@ export function SoftwareProjects() {
               <ArchitectureSamplePreview kind="concept"/>
               <ArchitectureSamplePreview kind="nuxt"/>
 
-              <button
-                  type="button"
-                  className="sample-card"
-                  data-sample="sample-next"
-                  data-sample-title="Query Execution"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">TypeScript · Next.js</span>
-                <span className="sample-title">Query Execution</span>
-                <span className="sample-preview sample-preview--code" aria-hidden="true">
-                  <code className="sample-code"
-                        dangerouslySetInnerHTML={{ __html: "<span class=\"syntax-keyword\">const</span> useCase = <span class=\"syntax-function\">useTravelPlanListUseCase</span>()\n<span class=\"syntax-keyword\">const</span> {\n  data,\n  isPending: loading,\n  isSuccess,\n  isError:   failed,\n  failureId,\n  refresh:   refreshPlans,\n} = <span class=\"syntax-function\">useQueryExecution</span>(useCase)" }}
-                  />
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <ArchitectureSamplePreview kind="next"/>
             </div>
           </article>
 

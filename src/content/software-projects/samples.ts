@@ -1,4 +1,4 @@
-import { architectureConceptMarkup, nuxtExecutionScriptMarkup } from './architectureSamples'
+import { architectureConceptMarkup, nextExecutionScriptMarkup, nuxtExecutionScriptMarkup } from './architectureSamples'
 
 // Authored static sample markup. Keep whitespace for code display and copying.
 export const samples = [
@@ -8,7 +8,7 @@ export const samples = [
   },
   {
     "id": "sample-next",
-    "html": "\n    <pre class=\"project-code\"><code><span class=\"syntax-keyword\">const</span> useCase = <span class=\"syntax-function\">useTravelPlanListUseCase</span>()\n<span class=\"syntax-keyword\">const</span> {\n  data,\n  isPending: loading,\n  isSuccess,\n  isError:   failed,\n  failureId,\n  refresh:   refreshPlans,\n} = <span class=\"syntax-function\">useQueryExecution</span>(useCase)</code></pre>\n    <p class=\"sample-source\"><a href=\"https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture/blob/main/src/ui/components/TravelPlan/PlanList/PlanList.tsx\" target=\"_blank\" rel=\"noopener noreferrer\">Source on GitHub<span class=\"external-link-mark\" aria-hidden=\"true\">↗️</span></a></p>\n"
+    "html": `\n    <pre class="project-code"><code>${nextExecutionScriptMarkup}</code></pre>\n    <p lang="ja" data-language="ja" hidden>一覧取得と新規作成を一画面に組み合わせた掲載用の例です。取得中の再取得競合制御や Form 操作は省略しています。</p>\n    <p lang="en" data-language="en">An illustrative combination of list and create operations in one screen. Refresh coordination during a pending query and form actions are omitted.</p>\n    <p class="sample-source">Based on <a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture/blob/58a4f3407cb44d5b8cc83aeee1a07f05cbb5add7/src/ui/components/TravelPlan/PlanList/PlanList.tsx" target="_blank" rel="noopener noreferrer">PlanList<span class="external-link-mark" aria-hidden="true">↗️</span></a> / <a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture/blob/58a4f3407cb44d5b8cc83aeee1a07f05cbb5add7/src/ui/components/TravelPlan/PlanCreate/PlanCreate.tsx" target="_blank" rel="noopener noreferrer">PlanCreate<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
   },
   {
     "id": "sample-byte-unit",

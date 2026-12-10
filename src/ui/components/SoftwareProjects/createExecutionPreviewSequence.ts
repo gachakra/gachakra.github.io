@@ -1,7 +1,7 @@
 import type { AnimationSequence } from 'motion/react'
 
 // 現在の可読範囲を Reveal し終えてから、次の範囲へ移動する。
-export function createNuxtExecutionSequence(preview: HTMLElement, code: HTMLElement): AnimationSequence | null {
+export function createExecutionPreviewSequence(preview: HTMLElement, code: HTMLElement): AnimationSequence | null {
 
   const lineHeight = parseFloat(getComputedStyle(code).lineHeight)
   const height = code.scrollHeight

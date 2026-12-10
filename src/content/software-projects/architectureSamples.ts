@@ -1,4 +1,4 @@
-// The concept diagram is shared by the preview and the legacy dialog template.
+// The concept diagram is shared by the preview and dialog.
 export const architectureConceptMarkup = `
   <span class="architecture-concept">
     <span class="concept-flow">
@@ -35,6 +35,22 @@ export const nuxtExecutionScriptMarkup = nuxtExecutionScriptBlocks.join('\n\n\n'
 export const nuxtExecutionPreviewMarkup = nuxtExecutionScriptBlocks
     .map(block => '<span class="execution-block">' + block.replace(
         /class="syntax-function">(createQueryExecution|createCommandExecution|computed|watch|refresh)<\/span>/g,
+        'class="syntax-function execution-signal">$1</span>',
+    ) + '</span>')
+    .join('')
+
+// PlanList と PlanCreate の現行 API (58a4f34) に基づく合成例。実際の単一画面の抜粋ではない。
+const nextExecutionScriptBlocks = [
+  "<span class=\"syntax-comment\">/* ===== Command / Query Executions ===== */</span>\n\n<span class=\"syntax-keyword\">const</span> planListQuery = <span class=\"syntax-function\">useQueryExecution</span>(<span class=\"syntax-function\">useTravelPlanListUseCase</span>())\n<span class=\"syntax-keyword\">const</span> planCreateCommand = <span class=\"syntax-function\">useCommandExecution</span>(<span class=\"syntax-function\">useTravelPlanCreateUseCase</span>())",
+  "<span class=\"syntax-comment\">/* ===== View Model / Derived State ===== */</span>\n\n<span class=\"syntax-keyword\">const</span> plans = planListQuery.data ?? []\n\n<span class=\"syntax-keyword\">const</span> isFetching = planListQuery.isPending\n<span class=\"syntax-keyword\">const</span> isCreating = planCreateCommand.isPending\n<span class=\"syntax-keyword\">const</span> isLoading = isFetching || isCreating",
+  "<span class=\"syntax-comment\">/* ===== Synchronization / Reactions ===== */</span>\n\n<span class=\"syntax-keyword\">const</span> notifiedFailure = useRef&lt;<span class=\"syntax-type\">symbol</span> | <span class=\"syntax-keyword\">undefined</span>&gt;(<span class=\"syntax-keyword\">undefined</span>)\n\n<span class=\"syntax-function\">useEffect</span>(<span class=\"syntax-keyword\">function</span> <span class=\"syntax-function\">notifyPlanListQueryFailure</span>() {\n  <span class=\"syntax-keyword\">if</span> (planListQuery.failureId === <span class=\"syntax-keyword\">undefined</span> || notifiedFailure.current === planListQuery.failureId) {\n    <span class=\"syntax-keyword\">return</span>\n  }\n\n  notifiedFailure.current = planListQuery.failureId\n  <span class=\"syntax-function\">notifyError</span>(<span class=\"syntax-string\">'旅行プランを取得できませんでした。'</span>)\n}, [planListQuery.failureId])\n\n<span class=\"syntax-function\">useCommandWatcher</span>(planCreateCommand, {\n  onSuccess: () =&gt; {\n    <span class=\"syntax-function\">notifySuccess</span>(<span class=\"syntax-string\">'旅行プランを作成しました。'</span>)\n    planListQuery.<span class=\"syntax-function\">refresh</span>()\n  },\n  onFailure: uiError =&gt; {\n    <span class=\"syntax-function\">notifyError</span>(uiError.userMessage)\n  },\n})",
+]
+
+export const nextExecutionScriptMarkup = nextExecutionScriptBlocks.join('\n\n\n')
+
+export const nextExecutionPreviewMarkup = nextExecutionScriptBlocks
+    .map(block => '<span class="execution-block">' + block.replace(
+        /class="syntax-function">(useQueryExecution|useCommandExecution|useEffect|useCommandWatcher|refresh)<\/span>/g,
         'class="syntax-function execution-signal">$1</span>',
     ) + '</span>')
     .join('')
