@@ -18,6 +18,19 @@ export function createLibraryCodeSequence(
   }
 
   const maxOffset = Math.max(0, height - readableHeight)
+
+  // Overlay は個別の強調を行わず、Code 全体を下から一定速度で流す。
+  if (kind === 'uri-overlay') {
+    const start = preview.clientHeight
+    const duration = (start + maxOffset) / 32
+
+    return [
+      [code, { y: [start, start] }, { at: 0, duration: .01 }],
+      [code, { y: [start, -maxOffset] }, { at: .01, duration, ease: 'linear' }],
+      [code, { y: [-maxOffset, -maxOffset] }, { at: .01 + duration, duration: .85 }],
+    ]
+  }
+
   const sequence: AnimationSequence = [
     [code, { y: [0, 0] }, { at: 0, duration: .01 }],
   ]
@@ -98,42 +111,6 @@ export function createLibraryCodeSequence(
       highlight(Array.from(line.querySelectorAll<HTMLElement>('.syntax-function')).slice(1, 2), .65)
       time += .8
     })
-  }
-  else {
-    // Base と Patch を異なる方向から表示し、Overlay の結果を下から重ねる。
-    sequence.push([lines, { opacity: [0, 0] }, { at: 0, duration: .01 }])
-    for (let index = 0; index < lines.length; index++) {
-      follow(index)
-      const line = lines[index]
-      if (index < 2) {
-        sequence.push([line, { opacity: [0, 1], x: [index === 0 ? -8 : 8, 0] },
-          { at: time, duration: .45, ease: 'easeOut' }])
-        time += .65
-      }
-      else {
-        sequence.push([line, { opacity: [0, 1], y: [5, 0] }, { at: time, duration: .4, ease: 'easeOut' }])
-        time += .45
-        if (line.textContent?.trim()) {
-          const result = Array.from(line.querySelectorAll<HTMLElement>('.syntax-string')).at(-1)
-          if (result) {
-            // 長い結果文字列は、右側に隠れたまま強調しない。
-            const left = line.getBoundingClientRect().left
-            const bounds = result.getBoundingClientRect()
-            const shift = Math.max(0, Math.min(bounds.left - left, bounds.right - left - preview.clientWidth))
-            if (shift > 0) {
-              sequence.push([line, { x: [0, -shift] }, { at: time, duration: .65, ease: 'easeInOut' }])
-              time += .65
-            }
-            highlight([result], .75)
-            time += .85
-            if (shift > 0) {
-              sequence.push([line, { x: [-shift, 0] }, { at: time, duration: .5, ease: 'easeInOut' }])
-              time += .5
-            }
-          }
-        }
-      }
-    }
   }
 
   // 末尾を読める状態で一呼吸置く。Repeat と静的表示への復帰は呼出側。
