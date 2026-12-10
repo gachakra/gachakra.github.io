@@ -434,8 +434,7 @@
 
 .uri-composition-group .uri-legend {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, auto));
-  justify-content: center;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 5px 0;
   margin-top: 0;
 }
@@ -452,7 +451,7 @@
 /* Legend が折り返す場合は、各行の左端に境界線を残さない。 */
 @container (max-width: 390px) {
   .uri-composition-group .uri-legend {
-    grid-template-columns: repeat(4, minmax(0, auto));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .uri-composition-group .uri-legend > span:nth-child(5) {
@@ -462,7 +461,7 @@
 
 @container (max-width: 230px) {
   .uri-composition-group .uri-legend {
-    grid-template-columns: repeat(2, minmax(0, auto));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .uri-composition-group .uri-legend > span:nth-child(odd) {
