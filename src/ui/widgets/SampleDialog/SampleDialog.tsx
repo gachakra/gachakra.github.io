@@ -1,6 +1,24 @@
-export function SampleDialog() {
+'use client'
+
+import { useLayoutEffect, useRef } from 'react'
+import type { Sample } from '@/content/software-projects/samples'
+import { bindSampleDialog } from './bindSampleDialog'
+
+export function SampleDialog({ samples }: { samples: readonly Sample[] }) {
+
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  // Server から届いた Content と同じ Commit で Listener を更新する。
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    if (dialog) {
+      return bindSampleDialog(dialog, samples)
+    }
+  }, [samples])
+
   return (
       <dialog
+          ref={dialogRef}
           className="sample-dialog"
           id="sample-dialog"
           aria-labelledby="sample-dialog-title"

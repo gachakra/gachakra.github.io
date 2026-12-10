@@ -1,3 +1,5 @@
+import { AnimatedSamplePreview } from './AnimatedSamplePreview'
+
 export function SoftwareProjects() {
   return (
       <section className="software-projects inner-container" aria-labelledby="software-projects-title">
@@ -63,60 +65,10 @@ export function SoftwareProjects() {
             </div>
 
             <div className="sample-gallery" aria-label="Architecture samples">
-              <button
-                  type="button"
-                  className="sample-card sample-card--wide"
-                  data-sample="sample-architecture"
-                  data-sample-title="Architecture Concept"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">Concept diagram</span>
-                <span className="sample-title">Architecture Concept</span>
-                <span className="sample-preview" aria-hidden="true">
-                  <span className="concept-flow">
-                    <span className="concept-node">Imperative CQ UseCases</span>
-                    <span className="concept-arrow">↓</span>
-                    <span className="concept-node">Reactive Execution State</span>
-                    <span className="concept-arrow">↓</span>
-                    <span className="concept-node">Declarative UI</span>
-                  </span>
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="concept"/>
+              <AnimatedSamplePreview kind="nuxt"/>
 
-              <button
-                  type="button"
-                  className="sample-card"
-                  data-sample="sample-nuxt"
-                  data-sample-title="Query / Command Execution"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">TypeScript · Nuxt</span>
-                <span className="sample-title">Query / Command Execution</span>
-                <span className="sample-preview sample-preview--code" aria-hidden="true">
-                  <code className="sample-code"
-                        dangerouslySetInnerHTML={{ __html: "<span class=\"syntax-keyword\">const</span> planFindQuery = <span class=\"syntax-function\">createQueryExecution</span>(\n  <span class=\"syntax-string\">`travel-plan:detail:${planId}`</span>,\n  planFindUseCase,\n  () =&gt; ({ id: planId }),\n  { initial: <span class=\"syntax-string\">'server'</span> },\n)\n\n<span class=\"syntax-keyword\">const</span> planUpdateCommand =\n  <span class=\"syntax-function\">createCommandExecution</span>(planUpdateUseCase)" }}
-                  />
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
-
-              <button
-                  type="button"
-                  className="sample-card"
-                  data-sample="sample-next"
-                  data-sample-title="Query Execution"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">TypeScript · Next.js</span>
-                <span className="sample-title">Query Execution</span>
-                <span className="sample-preview sample-preview--code" aria-hidden="true">
-                  <code className="sample-code"
-                        dangerouslySetInnerHTML={{ __html: "<span class=\"syntax-keyword\">const</span> useCase = <span class=\"syntax-function\">useTravelPlanListUseCase</span>()\n<span class=\"syntax-keyword\">const</span> {\n  data,\n  isPending: loading,\n  isSuccess,\n  isError:   failed,\n  failureId,\n  refresh:   refreshPlans,\n} = <span class=\"syntax-function\">useQueryExecution</span>(useCase)" }}
-                  />
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="next"/>
             </div>
           </article>
 
@@ -162,77 +114,11 @@ export function SoftwareProjects() {
             </div>
 
             <div className="sample-gallery" aria-label="EnumEx samples">
-              <button
-                  type="button"
-                  className="sample-card"
-                  data-sample="sample-byte-unit"
-                  data-sample-title="ByteUnit"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">PHP · Playing with Bits</span>
-                <span className="sample-title">ByteUnit</span>
-                <span className="sample-preview sample-preview--code" aria-hidden="true">
-                  <code className="sample-code"
-                        dangerouslySetInnerHTML={{ __html: "<span class=\"syntax-keyword\">enum</span> <span class=\"syntax-type\">ByteUnit</span>: <span class=\"syntax-keyword\">int</span> {\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">BYTE</span>     = <span class=\"syntax-number\">1</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">KIBIBYTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">10</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">MEBIBYTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">20</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">GIBIBYTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">30</span>;\n}\n\n<span class=\"syntax-comment\">// Same case, different behavior</span>\n<span class=\"syntax-comment\">// '1,048,576' / '0x100000'</span>" }}
-                  />
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="byte-unit"/>
 
-              <button
-                  type="button"
-                  className="sample-card"
-                  data-sample="sample-file-permission"
-                  data-sample-title="FilePermission"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">PHP · Playing with Bits</span>
-                <span className="sample-title">FilePermission</span>
-                <span className="sample-preview sample-preview--code" aria-hidden="true">
-                  <code className="sample-code"
-                        dangerouslySetInnerHTML={{ __html: "<span class=\"syntax-keyword\">enum</span> <span class=\"syntax-type\">FilePermission</span>: <span class=\"syntax-keyword\">int</span> {\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">READ</span>    = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">0</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">WRITE</span>   = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">1</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">EXECUTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">2</span>;\n}\n\n<span class=\"syntax-comment\">// Context-specific selection</span>\n<span class=\"syntax-comment\">// ['READ', 'WRITE']</span>\n<span class=\"syntax-comment\">// ['EXECUTE']</span>" }}
-                  />
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="file-permission"/>
 
-              <button
-                  type="button"
-                  className="sample-card sample-card--wide"
-                  data-sample="sample-enum-abstractions"
-                  data-sample-title="Core Abstractions"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">Concept diagram</span>
-                <span className="sample-title">Core Abstractions</span>
-                <span className="sample-preview" aria-hidden="true">
-                  <span className="enum-abstractions">
-                    <span>
-                      <span className="enum-shape enum-shape--case">
-                        <i/>
-                      </span>
-                      <span>Case</span>
-                    </span>
-                    <span>
-                      <span className="enum-shape">
-                        <i/>
-                        <i/>
-                        <i/>
-                      </span>
-                      <span>Collection</span>
-                    </span>
-                    <span>
-                      <span className="enum-shape">
-                        <i/>
-                        <i className="enum-other"/>
-                        <i/>
-                      </span>
-                      <span>Composite</span>
-                    </span>
-                  </span>
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="enum-abstractions"/>
             </div>
           </article>
 
@@ -241,51 +127,43 @@ export function SoftwareProjects() {
               <h4>PHP UriEx</h4>
               <p lang="ja"
                  data-language="ja"
-                 hidden><strong>One URI, multiple compositions.</strong> PHP 8.5 以降を対象とした、イミュータブルな URI オブジェクト、コンポーネント単位の操作、構造的な URI の組み立てを扱うライブラリです。開発中。</p>
+                 hidden><strong>One URI, multiple compositions.</strong> PHP 8.5 以降（ext-uri）を対象とした、イミュータブルな URI オブジェクト、コンポーネント単位の操作、構造的な URI の組み立てを扱うライブラリです。</p>
               <p lang="en"
-                 data-language="en"><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later. Under active development.</p>
+                 data-language="en"><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later (ext-uri).</p>
               <p lang="ja"
                  data-language="ja"
                  hidden
               >
-                未リリース。
+                PHP ネイティブの RFC 3986 URI 実装をベースに、URI を単なる文字列ではなく構造化された値として扱います。
               </p>
-              <p lang="en" data-language="en">Not yet released.</p>
+              <p lang="en"
+                 data-language="en">Built on PHP's native RFC 3986 URI implementation, UriEx treats a URI as a structured value rather than just a string.</p>
+              <ul lang="ja"
+                  data-language="ja"
+                  hidden
+              >
+                <li><strong>Composition</strong> — 一つの URI から用途に応じた構成要素を選択し、Origin や Path_Query などの URI を組み立てる。</li>
+                <li><strong>Replacement / Overlay</strong> — 構成要素を明示的に置換する操作と、存在する構成要素だけを重ねる操作を区別し、元の URI を変更せずに新たな値を得る。</li>
+                <li><strong>Behavioral Policies / Comparison</strong> — URI の構造と振る舞いを分離し、表記や構築時の Policy と、比較対象・比較条件を明示的に扱う。</li>
+              </ul>
+              <ul lang="en" data-language="en">
+                <li><strong>Composition</strong> — Select components of one URI to construct values for different purposes, such as Origin and Path_Query.</li>
+                <li><strong>Replacement / Overlay</strong> — Distinguish exact component replacement from applying only present components, producing new values without modifying the original URI.</li>
+                <li><strong>Behavioral Policies / Comparison</strong> — Separate URI structure from behavior, with explicit representation, construction policies, comparison scopes and conditions.</li>
+              </ul>
               <p>
                 <a href="https://github.com/gachakra/php-uriex"
                    target="_blank"
-                   rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐙</span></a>
+                   rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐙</span></a> / <a href="https://packagist.org/packages/notonza/php-uriex" target="_blank" rel="noopener noreferrer">Packagist<span className="repository-link-mark repository-link-mark--packagist" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐘</span></a>
               </p>
             </div>
 
             <div className="sample-gallery" aria-label="UriEx samples">
-              <button
-                  type="button"
-                  className="sample-card sample-card--wide"
-                  data-sample="sample-uri-components"
-                  data-sample-title="URI Composition"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">Concept diagram · Unreleased</span>
-                <span className="sample-title">URI Composition</span>
-                <span className="sample-preview" aria-hidden="true">
-                  <span className="uri-example">
-                    <span className="uri-scheme">https://</span>
-                    <span className="uri-host">example.com</span>
-                    <span className="uri-path">/plans</span>
-                    <span className="uri-query">?sort=date</span>
-                    <span className="uri-fragment">#details</span>
-                  </span>
-                  <span className="uri-legend">
-                    <span className="uri-scheme">Scheme</span>
-                    <span className="uri-host">Host</span>
-                    <span className="uri-path">Path</span>
-                    <span className="uri-query">Query</span>
-                    <span className="uri-fragment">Fragment</span>
-                  </span>
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="uri-components"/>
+
+              <AnimatedSamplePreview kind="uri-route-comparison"/>
+
+              <AnimatedSamplePreview kind="uri-overlay"/>
             </div>
           </article>
 

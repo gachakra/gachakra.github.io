@@ -47,6 +47,65 @@
     min-width: 0;
 }
 
+.sample-animation-shell {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sample-animation-shell--wide {
+  grid-column: 1 / -1;
+}
+
+.sample-animation-shell > .sample-card {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Replay は拡大 Button と Sibling にし、元の Card の寸法を変えない。 */
+.sample-replay {
+  position: absolute;
+  bottom: 3px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--theme-sample-border);
+  border-radius: 4px;
+  background: var(--theme-sample-background);
+  color: var(--theme-sample-accent);
+  cursor: pointer;
+}
+
+.sample-replay[hidden] {
+  display: none;
+}
+
+.sample-replay:hover {
+  border-color: var(--theme-sample-accent);
+}
+
+.sample-replay:focus-visible {
+  outline: 3px solid var(--theme-sample-accent);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .sample-replay {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample-replay {
+    display: none;
+  }
+}
+
 .sample-card {
     color-scheme: var(--theme-sample-color-scheme);
     position: relative;
@@ -110,6 +169,20 @@
     mask-image: linear-gradient(to bottom, black 78%, transparent);
 }
 
+/* Execution Preview は下端まで Code に使い、拡大 Icon の領域だけを残す。 */
+.sample-card:is([data-sample="sample-nuxt"], [data-sample="sample-next"]) {
+  padding-bottom: 8px;
+}
+
+.sample-card:is([data-sample="sample-nuxt"], [data-sample="sample-next"]) .sample-preview--code {
+  --execution-fade-height: 12px;
+  mask-image: linear-gradient(to bottom, black calc(100% - var(--execution-fade-height)), transparent);
+}
+
+.sample-card:is([data-sample="sample-nuxt"], [data-sample="sample-next"]) .sample-open {
+  margin-top: -4px;
+}
+
 .sample-code,
 .project-code {
     display: block;
@@ -117,6 +190,22 @@
     font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
     white-space: pre;
     tab-size: 4;
+}
+
+/* 短い PHP Sample の行単位の演出でも、空行を同じ行高で保持する。 */
+.sample-code-line {
+  display: block;
+  min-height: 1.5em;
+}
+
+/* Block の領域を固定し、Code 内の空行と Preview の Clipping を維持する。 */
+.execution-block {
+  display: block;
+  width: max-content;
+}
+
+.execution-block + .execution-block {
+  margin-top: 3em;
 }
 
 .sample-open {
@@ -149,6 +238,102 @@
 .concept-arrow {
     color: var(--theme-sample-accent);
     line-height: 1;
+}
+
+/* 3段の実行 Flow と、全段を横断する2つの Semantics を別の軸で表す。 */
+/* 横向きのラベルも切らずに収めるため、この Preview の高さは内容に従う。 */
+.sample-card.sample-card--architecture {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.sample-card--architecture .sample-preview {
+  flex: 1 0 auto;
+  min-height: min-content;
+  overflow: visible;
+}
+
+.architecture-concept {
+  display: grid;
+  grid-template-columns: minmax(82px, .35fr) minmax(0, 1fr) minmax(82px, .35fr);
+  grid-template-areas: "error flow value";
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  max-width: 474px;
+  margin-inline: auto;
+}
+
+.architecture-concept .concept-flow {
+  grid-area: flow;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.architecture-concept .concept-node {
+  overflow-wrap: anywhere;
+}
+
+.concept-semantics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 5px 4px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.concept-semantics-label {
+  min-width: 0;
+}
+
+.concept-semantics-label > span {
+  display: block;
+}
+
+.concept-semantics--error {
+  grid-area: error;
+  color: var(--theme-syntax-keyword);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.concept-semantics--value {
+  grid-area: value;
+  color: var(--theme-syntax-variable);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.sample-diagram .concept-semantics {
+  font-size: 14px;
+  padding: 8px 6px;
+}
+
+/* Touch-first / narrow viewport では横長の Bar とし、全文を必要に応じて折り返す。 */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .architecture-concept {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "flow" "error" "value";
+    gap: 6px;
+    max-width: 418px;
+  }
+
+  .architecture-concept .concept-flow {
+    margin-bottom: 4px;
+    justify-content: center;
+  }
+
+  .concept-semantics {
+    display: block;
+  }
+
+  .concept-semantics-label > span {
+    display: inline;
+  }
 }
 
 .enum-abstractions {
@@ -213,6 +398,125 @@
     font-size: 12px;
 }
 
+/* URI の文字列と Legend は従来の配色を維持し、Composition の関係を追加する。 */
+.sample-card.sample-card--uri-composition {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.sample-card--uri-composition .sample-preview {
+  flex: 1 0 auto;
+  overflow: visible;
+}
+
+.uri-composition {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 0;
+  text-align: center;
+}
+
+.uri-composition-heading {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.uri-composition-arrow {
+  color: var(--theme-sample-muted);
+  line-height: 1;
+}
+
+.uri-composition-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--theme-sample-border);
+  border-radius: 4px;
+  container-type: inline-size;
+}
+
+.uri-composition-group .uri-legend {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px 0;
+  margin-top: 0;
+}
+
+.uri-composition-group .uri-legend > span {
+  padding-inline: 6px;
+  overflow-wrap: anywhere;
+}
+
+.uri-composition-group .uri-legend > span + span {
+  border-inline-start: 1px solid var(--theme-sample-border);
+}
+
+/* Legend が折り返す場合は、各行の左端に境界線を残さない。 */
+@container (max-width: 390px) {
+  .uri-composition-group .uri-legend {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .uri-composition-group .uri-legend > span:nth-child(5) {
+    border-inline-start: 0;
+  }
+}
+
+@container (max-width: 230px) {
+  .uri-composition-group .uri-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .uri-composition-group .uri-legend > span:nth-child(odd) {
+    border-inline-start: 0;
+  }
+}
+
+.uri-composition-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.uri-composition-result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 4px;
+  font-size: 12px;
+}
+
+.uri-composition-result + .uri-composition-result {
+  border-inline-start: 1px solid var(--theme-sample-border);
+}
+
+/* 横に並べられない幅では、境界線も縦から横へ切り替える。 */
+@container (max-width: 330px) {
+  .uri-composition-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uri-composition-result + .uri-composition-result {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--theme-sample-border);
+  }
+}
+
+.uri-composition-value {
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.sample-diagram .uri-composition-value {
+  font-size: 14px;
+}
+
+.uri-userinfo { color: var(--theme-syntax-comment); }
+.uri-port { color: var(--theme-syntax-number); }
 .uri-scheme, .syntax-type { color: var(--theme-syntax-type); }
 .uri-host, .syntax-function { color: var(--theme-syntax-function); }
 .uri-path, .syntax-variable { color: var(--theme-syntax-variable); }

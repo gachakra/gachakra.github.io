@@ -37,6 +37,7 @@
         text-decoration: none;
         cursor: pointer;
         --contact-mail-duration: 360ms;
+        --contact-plane-entrance-duration: 320ms;
         --contact-mail-address-delay: 60ms;
         --contact-mail-easing: cubic-bezier(0.16, 1, 0.3, 1);
         /* Stay at the viewport bottom until the footer row reaches the mark. */
@@ -126,23 +127,25 @@
     }
 
     .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane {
-        transform: translate(0.5px, -3px);
+        transform: translate(0.5px, -6px);
         opacity: 1;
+        transition-duration: var(--contact-mail-duration), var(--contact-plane-entrance-duration);
     }
 }
 
 /* Animate the inner SVG separately from the entrance transform, so the
    hover target, optical X offset and footer docking coordinates stay fixed. */
-/* Keep the 1.9s ascent and 3.1s descent. The stronger easing slows
-   the motion near both turning points without inserting a pause. */
+/* 折り返しで速度を緩め、停止時間を設けずに浮遊させる。
+   Mobile の振幅は維持し、Desktop の初期上昇分だけ振幅を調整する。 */
 @keyframes contact-plane-drift {
     0%, 100% { transform: translateY(0); }
-    38% { transform: translateY(-9px); }
+    38% { transform: translateY(var(--contact-plane-drift-height, -9px)); }
 }
 
 @media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane > svg {
-        animation: contact-plane-drift 5s cubic-bezier(0.65, 0, 0.35, 1) var(--contact-mail-duration) infinite;
+        --contact-plane-drift-height: -8px;
+        animation: contact-plane-drift 5.5s cubic-bezier(0.72, 0, 0.28, 1) var(--contact-plane-entrance-duration) infinite;
     }
 }
 
