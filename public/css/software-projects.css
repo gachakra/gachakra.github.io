@@ -458,6 +458,8 @@
   font-size: 14px;
 }
 
+.uri-userinfo { color: var(--theme-syntax-comment); }
+.uri-port { color: var(--theme-syntax-number); }
 .uri-scheme, .syntax-type { color: var(--theme-syntax-type); }
 .uri-host, .syntax-function { color: var(--theme-syntax-function); }
 .uri-path, .syntax-variable { color: var(--theme-syntax-variable); }
