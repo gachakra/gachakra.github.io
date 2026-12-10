@@ -192,6 +192,12 @@
     tab-size: 4;
 }
 
+/* 短い PHP Sample の行単位の演出でも、空行を同じ行高で保持する。 */
+.sample-code-line {
+  display: block;
+  min-height: 1.5em;
+}
+
 /* Block の領域を固定し、Code 内の空行と Preview の Clipping を維持する。 */
 .execution-block {
   display: block;

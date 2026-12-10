@@ -3,16 +3,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAnimate } from 'motion/react'
 import type { AnimationSequence } from 'motion/react'
-import { architectureConceptMarkup, nextExecutionPreviewMarkup, nuxtExecutionPreviewMarkup } from '@/content/software-projects/architectureSamples'
+import { samplePreviews } from './samplePreviews'
+import type { SamplePreviewKind } from './samplePreviews'
 import { createExecutionPreviewSequence } from './createExecutionPreviewSequence'
+import { createEnumAbstractionsSequence, createUriCompositionSequence } from './createLibraryDiagramSequence'
+import { createLibraryCodeSequence } from './createLibraryCodeSequence'
 
-type Kind = 'concept' | 'nuxt' | 'next'
 type PlaybackMode = 'playing' | 'paused' | 'finished'
-
-// Replay UI の再描画で Motion の対象 DOM を差し替えない。
-const conceptPreviewHtml = { __html: architectureConceptMarkup }
-const nuxtPreviewHtml = { __html: nuxtExecutionPreviewMarkup }
-const nextPreviewHtml = { __html: nextExecutionPreviewMarkup }
 
 function createConceptSequence(): AnimationSequence {
   const enter = { opacity: [0, 1], y: [4, 0] }
@@ -28,12 +25,26 @@ function createConceptSequence(): AnimationSequence {
   ]
 }
 
-export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
+function createPreviewSequence(kind: SamplePreviewKind, preview: HTMLElement, code: HTMLElement | null) {
+  switch (kind) {
+    case 'concept':
+      return createConceptSequence()
+    case 'enum-abstractions':
+      return createEnumAbstractionsSequence()
+    case 'uri-components':
+      return createUriCompositionSequence()
+    case 'nuxt':
+    case 'next':
+      return code ? createExecutionPreviewSequence(preview, code) : null
+    default:
+      return code ? createLibraryCodeSequence(kind, preview, code) : null
+  }
+}
+
+export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
 
   const [scope, animate] = useAnimate<HTMLButtonElement>()
-  const isConcept = kind === 'concept'
-  const framework = kind === 'next' ? 'Next.js' : 'Nuxt'
-  const executionPreviewHtml = kind === 'next' ? nextPreviewHtml : nuxtPreviewHtml
+  const sample = samplePreviews[kind]
   const shellRef = useRef<HTMLDivElement>(null)
   const playbackAction = useRef<() => void>(() => {})
   const [controlMode, setControlMode] = useState<PlaybackMode>('playing')
@@ -67,7 +78,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
       active = null
       previous?.stop()
 
-      card.querySelectorAll<HTMLElement>('.concept-node, .concept-arrow, .concept-semantics, .sample-code, .execution-block, .execution-signal')
+      card.querySelectorAll<HTMLElement>('.sample-preview, .sample-preview *')
           .forEach(element => {
             for (const property of ['opacity', 'transform', 'clip-path', 'text-shadow']) {
               element.style.removeProperty(property)
@@ -97,14 +108,14 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
         return
       }
 
-      const sequence = isConcept ? createConceptSequence() : createExecutionPreviewSequence(preview, code!)
+      const sequence = createPreviewSequence(kind, preview, code)
       if (!sequence) {
         return
       }
 
       const timeline: ReturnType<typeof animate> = animate(sequence, {
         defaultTransition: { duration: .4, ease: 'easeOut' },
-        repeat: 1,
+        repeat: sample.diagram ? 2 : 1,
         repeatDelay: 2,
         onComplete: () => {
           if (active !== timeline) {
@@ -224,30 +235,30 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
       playbackAction.current = () => {}
       reset()
     }
-  }, [scope, animate, isConcept])
+  }, [scope, animate, kind, sample.diagram])
 
   return (
       <div ref={shellRef}
-           className={isConcept ? 'sample-animation-shell sample-animation-shell--wide' : 'sample-animation-shell'}
+           className={sample.diagram ? 'sample-animation-shell sample-animation-shell--wide' : 'sample-animation-shell'}
       >
         <button
             ref={scope}
             type="button"
-            className={isConcept ? 'sample-card sample-card--wide sample-card--architecture' : 'sample-card'}
-            data-sample={isConcept ? 'sample-architecture' : 'sample-' + kind}
-            data-sample-title={isConcept ? 'Architecture Concept' : 'Query / Command Execution'}
+            className={sample.diagram ? ('sample-card sample-card--wide ' + sample.className).trim() : 'sample-card'}
+            data-sample={sample.id}
+            data-sample-title={sample.title}
             aria-haspopup="dialog"
         >
-          <span className="sample-kicker">{isConcept ? 'Concept diagram' : 'TypeScript · ' + framework}</span>
-          <span className="sample-title">{isConcept ? 'Architecture Concept' : 'Query / Command Execution'}</span>
-          {isConcept
+          <span className="sample-kicker">{sample.kicker}</span>
+          <span className="sample-title">{sample.title}</span>
+          {sample.diagram
               ? <span className="sample-preview"
                       aria-hidden="true"
-                      dangerouslySetInnerHTML={conceptPreviewHtml}
+                      dangerouslySetInnerHTML={sample.html}
                 />
               : <span className="sample-preview sample-preview--code" aria-hidden="true">
                   <code className="sample-code"
-                        dangerouslySetInnerHTML={executionPreviewHtml}
+                        dangerouslySetInnerHTML={sample.html}
                   />
                 </span>
           }
@@ -256,7 +267,7 @@ export function ArchitectureSamplePreview({ kind }: { kind: Kind }) {
         <button
             type="button"
             className="sample-replay"
-            aria-label={controlLabel + (isConcept ? ' Architecture Concept animation' : ' ' + framework + ' execution animation')}
+            aria-label={controlLabel + ' ' + sample.title + ' (' + sample.kicker + ') animation'}
             title={controlLabel}
             onClick={() => playbackAction.current()}
         >

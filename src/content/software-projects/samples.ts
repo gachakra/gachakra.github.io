@@ -1,4 +1,5 @@
 import { architectureConceptMarkup, nextExecutionScriptMarkup, nuxtExecutionScriptMarkup } from './architectureSamples'
+import { enumAbstractionsMarkup } from './enumSamples'
 import { uriCompositionMarkup, uriOverlayMarkup, uriRouteComparisonMarkup } from './uriSamples'
 
 export interface Sample {
@@ -26,7 +27,7 @@ export const samples = [
   },
   {
     "id": "sample-enum-abstractions",
-    "html": "\n    <div class=\"sample-diagram\"><span class=\"enum-abstractions\"><span><span class=\"enum-shape enum-shape--case\"><i></i></span><span>Case</span></span><span><span class=\"enum-shape\"><i></i><i></i><i></i></span><span>Collection</span></span><span><span class=\"enum-shape\"><i></i><i class=\"enum-other\"></i><i></i></span><span>Composite</span></span></span></div><dl class=\"abstraction-details\"><dt>Case</dt><dd>Wraps one native case.</dd><dt>Collection</dt><dd>Represents all declared cases of one enum.</dd><dt>Composite</dt><dd>Retains a sequence of native cases.</dd></dl>\n    <p class=\"sample-source\"><a href=\"https://github.com/gachakra/php-enumex/blob/main/README.md#core-native-enum-abstractions\" target=\"_blank\" rel=\"noopener noreferrer\">Source on GitHub<span class=\"external-link-mark\" aria-hidden=\"true\">↗️</span></a></p>\n"
+    "html": `\n    <div class="sample-diagram">${enumAbstractionsMarkup}</div><dl class="abstraction-details"><dt>Case</dt><dd>Wraps one native case.</dd><dt>Collection</dt><dd>Represents all declared cases of one enum.</dd><dt>Composite</dt><dd>Retains a sequence of native cases.</dd></dl>\n    <p class="sample-source"><a href="https://github.com/gachakra/php-enumex/blob/main/README.md#core-native-enum-abstractions" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
   },
   {
     "id": "sample-architecture",

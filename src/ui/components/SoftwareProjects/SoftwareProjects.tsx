@@ -1,5 +1,4 @@
-import { uriCompositionMarkup, uriOverlayMarkup, uriRouteComparisonMarkup } from '@/content/software-projects/uriSamples'
-import { ArchitectureSamplePreview } from './ArchitectureSamplePreview'
+import { AnimatedSamplePreview } from './AnimatedSamplePreview'
 
 export function SoftwareProjects() {
   return (
@@ -66,10 +65,10 @@ export function SoftwareProjects() {
             </div>
 
             <div className="sample-gallery" aria-label="Architecture samples">
-              <ArchitectureSamplePreview kind="concept"/>
-              <ArchitectureSamplePreview kind="nuxt"/>
+              <AnimatedSamplePreview kind="concept"/>
+              <AnimatedSamplePreview kind="nuxt"/>
 
-              <ArchitectureSamplePreview kind="next"/>
+              <AnimatedSamplePreview kind="next"/>
             </div>
           </article>
 
@@ -115,77 +114,11 @@ export function SoftwareProjects() {
             </div>
 
             <div className="sample-gallery" aria-label="EnumEx samples">
-              <button
-                  type="button"
-                  className="sample-card"
-                  data-sample="sample-byte-unit"
-                  data-sample-title="ByteUnit"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">PHP · Playing with Bits</span>
-                <span className="sample-title">ByteUnit</span>
-                <span className="sample-preview sample-preview--code" aria-hidden="true">
-                  <code className="sample-code"
-                        dangerouslySetInnerHTML={{ __html: "<span class=\"syntax-keyword\">enum</span> <span class=\"syntax-type\">ByteUnit</span>: <span class=\"syntax-keyword\">int</span> {\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">BYTE</span>     = <span class=\"syntax-number\">1</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">KIBIBYTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">10</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">MEBIBYTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">20</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">GIBIBYTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">30</span>;\n}\n\n<span class=\"syntax-comment\">// Same case, different behavior</span>\n<span class=\"syntax-comment\">// '1,048,576' / '0x100000'</span>" }}
-                  />
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="byte-unit"/>
 
-              <button
-                  type="button"
-                  className="sample-card"
-                  data-sample="sample-file-permission"
-                  data-sample-title="FilePermission"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">PHP · Playing with Bits</span>
-                <span className="sample-title">FilePermission</span>
-                <span className="sample-preview sample-preview--code" aria-hidden="true">
-                  <code className="sample-code"
-                        dangerouslySetInnerHTML={{ __html: "<span class=\"syntax-keyword\">enum</span> <span class=\"syntax-type\">FilePermission</span>: <span class=\"syntax-keyword\">int</span> {\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">READ</span>    = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">0</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">WRITE</span>   = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">1</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">EXECUTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">2</span>;\n}\n\n<span class=\"syntax-comment\">// Context-specific selection</span>\n<span class=\"syntax-comment\">// ['READ', 'WRITE']</span>\n<span class=\"syntax-comment\">// ['EXECUTE']</span>" }}
-                  />
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="file-permission"/>
 
-              <button
-                  type="button"
-                  className="sample-card sample-card--wide"
-                  data-sample="sample-enum-abstractions"
-                  data-sample-title="Core Abstractions"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">Concept diagram</span>
-                <span className="sample-title">Core Abstractions</span>
-                <span className="sample-preview" aria-hidden="true">
-                  <span className="enum-abstractions">
-                    <span>
-                      <span className="enum-shape enum-shape--case">
-                        <i/>
-                      </span>
-                      <span>Case</span>
-                    </span>
-                    <span>
-                      <span className="enum-shape">
-                        <i/>
-                        <i/>
-                        <i/>
-                      </span>
-                      <span>Collection</span>
-                    </span>
-                    <span>
-                      <span className="enum-shape">
-                        <i/>
-                        <i className="enum-other"/>
-                        <i/>
-                      </span>
-                      <span>Composite</span>
-                    </span>
-                  </span>
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="enum-abstractions"/>
             </div>
           </article>
 
@@ -226,55 +159,11 @@ export function SoftwareProjects() {
             </div>
 
             <div className="sample-gallery" aria-label="UriEx samples">
-              <button
-                  type="button"
-                  className="sample-card sample-card--wide sample-card--uri-composition"
-                  data-sample="sample-uri-components"
-                  data-sample-title="URI Composition"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">Concept diagram</span>
-                <span className="sample-title">URI Composition</span>
-                <span className="sample-preview"
-                      aria-hidden="true"
-                      dangerouslySetInnerHTML={{ __html: uriCompositionMarkup }}
-                />
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="uri-components"/>
 
-              <button
-                  type="button"
-                  className="sample-card"
-                  data-sample="sample-uri-route-comparison"
-                  data-sample-title="Route Comparison"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">PHP · HttpUri</span>
-                <span className="sample-title">Route Comparison</span>
-                <span className="sample-preview sample-preview--code" aria-hidden="true">
-                  <code className="sample-code"
-                        dangerouslySetInnerHTML={{ __html: uriRouteComparisonMarkup }}
-                  />
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="uri-route-comparison"/>
 
-              <button
-                  type="button"
-                  className="sample-card"
-                  data-sample="sample-uri-overlay"
-                  data-sample-title="Presence-based Overlay"
-                  aria-haspopup="dialog"
-              >
-                <span className="sample-kicker">PHP · HttpUri</span>
-                <span className="sample-title">Presence-based Overlay</span>
-                <span className="sample-preview sample-preview--code" aria-hidden="true">
-                  <code className="sample-code"
-                        dangerouslySetInnerHTML={{ __html: uriOverlayMarkup }}
-                  />
-                </span>
-                <span className="sample-open" aria-hidden="true">↗️</span>
-              </button>
+              <AnimatedSamplePreview kind="uri-overlay"/>
             </div>
           </article>
 
