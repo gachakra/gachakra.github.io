@@ -1,9 +1,11 @@
 // 現行の URI 図を README の Composition と対応させる。Preview と Dialog で共有する。
 export const uriCompositionMarkup = `
 <span class="uri-composition">
-  <span class="uri-composition-heading">One URI</span>
-  <span class="uri-example"><span class="uri-scheme">https://</span><span class="uri-userinfo">reader@</span><span class="uri-host">example.com</span><span class="uri-port">:8443</span><span class="uri-path">/products/</span><span class="uri-query">?page=2</span><span class="uri-fragment">#details</span></span>
-  <span class="uri-legend"><span class="uri-scheme">Scheme</span><span class="uri-userinfo">UserInfo</span><span class="uri-host">Host</span><span class="uri-port">Port</span><span class="uri-path">Path</span><span class="uri-query">Query</span><span class="uri-fragment">Fragment</span></span>
+  <span class="uri-composition-group">
+    <span class="uri-composition-heading">One URI</span>
+    <span class="uri-example"><span class="uri-scheme">https://</span><span class="uri-userinfo">reader@</span><span class="uri-host">example.com</span><span class="uri-port">:8443</span><span class="uri-path">/products/</span><span class="uri-query">?page=2</span><span class="uri-fragment">#details</span></span>
+    <span class="uri-legend"><span class="uri-scheme">Scheme</span><span class="uri-userinfo">UserInfo</span><span class="uri-host">Host</span><span class="uri-port">Port</span><span class="uri-path">Path</span><span class="uri-query">Query</span><span class="uri-fragment">Fragment</span></span>
+  </span>
   <span class="uri-composition-arrow" aria-hidden="true">↓</span>
   <span class="uri-composition-group">
     <span class="uri-composition-heading">Multiple compositions</span>
