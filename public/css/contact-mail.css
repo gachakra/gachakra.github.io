@@ -37,7 +37,7 @@
         text-decoration: none;
         cursor: pointer;
         --contact-mail-duration: 360ms;
-        --contact-plane-entrance-duration: 280ms;
+        --contact-plane-entrance-duration: 320ms;
         --contact-mail-address-delay: 60ms;
         --contact-mail-easing: cubic-bezier(0.16, 1, 0.3, 1);
         /* Stay at the viewport bottom until the footer row reaches the mark. */
