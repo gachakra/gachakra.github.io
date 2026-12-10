@@ -28,7 +28,8 @@ export function createLibraryCodeSequence(
     if ((index + 1) * lineHeight <= offset + readableHeight + .5) {
       return
     }
-    const next = Math.min(maxOffset, Math.max(offset, (index - 1) * lineHeight))
+    const overlap = readableHeight >= 2 * lineHeight ? 1 : 0
+    const next = Math.min(maxOffset, Math.max(offset, (index - overlap) * lineHeight))
     if (next > offset) {
       sequence.push([code, { y: [-offset, -next] }, { at: time, duration: .55, ease: 'easeInOut' }])
       offset = next
@@ -113,8 +114,23 @@ export function createLibraryCodeSequence(
         sequence.push([line, { opacity: [0, 1], y: [5, 0] }, { at: time, duration: .4, ease: 'easeOut' }])
         time += .45
         if (line.textContent?.trim()) {
-          highlight(Array.from(line.querySelectorAll<HTMLElement>('.syntax-string')).slice(-1), .75)
-          time += .85
+          const result = Array.from(line.querySelectorAll<HTMLElement>('.syntax-string')).at(-1)
+          if (result) {
+            // 長い結果文字列は、右側に隠れたまま強調しない。
+            const left = line.getBoundingClientRect().left
+            const bounds = result.getBoundingClientRect()
+            const shift = Math.max(0, Math.min(bounds.left - left, bounds.right - left - preview.clientWidth))
+            if (shift > 0) {
+              sequence.push([line, { x: [0, -shift] }, { at: time, duration: .65, ease: 'easeInOut' }])
+              time += .65
+            }
+            highlight([result], .75)
+            time += .85
+            if (shift > 0) {
+              sequence.push([line, { x: [-shift, 0] }, { at: time, duration: .5, ease: 'easeInOut' }])
+              time += .5
+            }
+          }
         }
       }
     }
