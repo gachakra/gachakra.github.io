@@ -166,6 +166,10 @@
 
 .sample-preview--code {
     display: block;
+    /* Keep measured code line heights stable when mobile browsers inflate text.
+       Limit the adjustment to clipped previews; do not restrict page zoom. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     mask-image: linear-gradient(to bottom, black 78%, transparent);
 }
 
