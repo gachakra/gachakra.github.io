@@ -1,13 +1,16 @@
 # Artwork image optimization
 
-The published gallery uses generated WebP files. The original PNGs are no
-longer tracked in the current site tree. For local generation, place
-HITUJI.png, SARU.png, USAGI.png and TATSU.png temporarily in image/.
-The generator reads the originals without modifying them. Keep a separate
-backup, and remove the temporary originals after generation rather than
-committing them. Earlier public Git revisions still contain the PNGs.
-The local static server serves files in its document root, including any
-temporary originals; remove them before serving the site to untrusted clients.
+The React gallery uses generated WebP files under `public/image/artworks/`.
+The original PNGs are no longer tracked in the current site tree. Keep
+HITUJI.png, SARU.png, USAGI.png and TATSU.png in a separate local source
+directory outside this repository, and pass that directory explicitly
+to the generator. Original PNGs are never modified. Earlier public Git
+revisions still contain the PNGs. Never put originals in public/ or
+serve them from any local document root.
+
+During migration, the old root HTML and image/ tree remain an unchanged
+reference. The generator now updates only the React gallery manifest
+(`src/content/artworks/artworks.ts`) and its published WebP files.
 
 ## Generate and inspect locally
 
@@ -16,8 +19,9 @@ From the repository root:
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install 'Pillow>=11.0'
-.venv/bin/python scripts/optimize-artwork.py --width 1500
-python3 -m http.server 8081 --bind 127.0.0.1
+.venv/bin/python scripts/optimize-artwork.py --source-dir /path/to/originals --width 1500
+npm run build
+python3 -m http.server 8081 --bind 127.0.0.1 --directory out
 ```
 
 Open http://127.0.0.1:8081/. On macOS, use a LAN-only server binding
@@ -30,13 +34,11 @@ encoded file; ties prefer the original resolution. A resized candidate
 may be larger because resampling creates new colors. When the full
 variant wins, the same asset serves both list and zoom without an
 extra full-image request. Only resized winners get a separate preview
-file and data-full-src attribute. Re-running the generator accepts PNG,
-preview WebP, and full WebP image tags, and removes obsolete
-generator-owned NAME-preview.webp files after updating HTML. It validates decoded RGBA
+file and fullSrc manifest property (rendered as data-full-src). The generator validates the expected catalog and manifest shape, and removes obsolete
+generator-owned NAME-preview.webp files after updating the manifest. It validates decoded RGBA
 pixel equality and ICC profile equality and rejects unsupported source
 modes or ambiguous color metadata. It does not claim pixel equality
-between original and resized previews. Generated image tags include
-intrinsic dimensions and descriptive alt text. List images are eager loaded; when a separate resized preview is selected,
+between original and resized previews. The manifest records intrinsic dimensions and descriptive alt text for the gallery. List images are eager loaded; when a separate resized preview is selected,
 the full-resolution image is requested only when opened.
 If an original is smaller than the requested preview width it is not enlarged.
 
@@ -47,6 +49,5 @@ DPR, total network transfer, layout stability, opening/closing an image
 before the full image loads, and the existing business-card zoom behavior.
 Check actual image metadata/color appearance; lossless pixel comparison
 is not a guarantee of identical color rendering in every browser.
-Only commit generated WebPs and HTML after evaluation; never commit the
-original PNGs. Do not merge or deploy changes until the owner accepts the
+Only commit generated WebPs and the React gallery manifest after evaluation; never commit the original PNGs. Do not merge or deploy changes until the owner accepts the
 comparison.

@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Generate artwork WebP variants and update the four gallery image tags.
+"""Generate artwork WebP variants and update the React gallery manifest.
 
-Run manually with the four source PNGs in the local image/ directory.
+Run manually with the four source PNGs in an external source directory.
 Original PNGs are never modified. A failed validation stops before writing
-HTML. Review and commit only generated files.
+output files or the manifest. Review and commit only generated files.
 """
 
 import argparse
 from io import BytesIO
 from pathlib import Path
-import re
+import json
 
 from PIL import Image, features
 
 ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "public"
+ARTWORK_DIR = PUBLIC / "image" / "artworks"
+MANIFEST = ROOT / "src" / "content" / "artworks" / "artworks.ts"
+MANIFEST_DECLARATION = "export const artworks: readonly Artwork[] = "
 ARTWORK = {
     "HITUJI": "Sheep illustration",
     "SARU": "Monkey illustration",
@@ -38,20 +42,47 @@ def encode_lossless(image, icc_profile):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-dir", type=Path, required=True, help="Directory outside the repository containing original PNGs")
     parser.add_argument("--width", type=int, default=1500, help="Maximum width of the resized candidate in pixels")
     args = parser.parse_args()
     if args.width <= 0:
         parser.error("--width must be positive")
     if not features.check("webp"):
         raise RuntimeError("Pillow must include WebP support")
-    index = ROOT / "index.html"
-    html = index.read_text(encoding="utf-8")
+    source_dir = args.source_dir.resolve()
+    if source_dir.is_relative_to(ROOT):
+        parser.error("--source-dir must be outside the repository")
+    if not source_dir.is_dir():
+        parser.error("--source-dir must be an existing directory")
+
+    # Preserve the TypeScript declaration and reject unexpected manifest entries
+    # rather than silently replacing authored content or new artwork metadata.
+    manifest = MANIFEST.read_text(encoding="utf-8")
+    prefix, marker, body = manifest.partition(MANIFEST_DECLARATION)
+    if not marker:
+        raise ValueError("Artwork manifest declaration not found")
+    existing = json.loads(body)
+    if not isinstance(existing, list) or len(existing) != len(ARTWORK):
+        raise ValueError("Artwork manifest does not match the generator catalog")
+    for item, (name, alt) in zip(existing, ARTWORK.items()):
+        full_url = f"/image/artworks/{name}-full.webp"
+        preview_url = f"/image/artworks/{name}-preview.webp"
+        if not isinstance(item, dict) or set(item) - {"src", "width", "height", "alt", "fullSrc"}:
+            raise ValueError(f"{name}: unexpected artwork manifest shape")
+        if item.get("alt") != alt or item.get("src") not in (full_url, preview_url):
+            raise ValueError(f"{name}: unexpected artwork manifest entry")
+        if item.get("fullSrc") != (full_url if item["src"] == preview_url else None):
+            raise ValueError(f"{name}: unexpected full-resolution URL")
+
+    entries = []
     outputs = {}
     unused_previews = []
     totals = [0, 0, 0]
     print(f'{"Image":<10} {"Original":>12} {"Full WebP":>12} {"List WebP":>12}  Dimensions')
     for name, alt in ARTWORK.items():
-        original = ROOT / "image" / f"{name}.png"
+        original = source_dir / f"{name}.png"
+        if original.resolve().is_relative_to(ROOT):
+            raise ValueError(f"{name}: original must be outside the repository")
         with Image.open(original) as source:
             # WebP stores 8-bit pixels. Do not silently quantize higher bit depth.
             if source.mode not in ("1", "L", "LA", "P", "RGB", "RGBA"):
@@ -74,38 +105,37 @@ def main():
             height = max(1, round(preview.height * args.width / preview.width))
             preview = preview.resize((args.width, height), Image.Resampling.LANCZOS)
         small = full if preview.size == rgba.size else encode_lossless(preview, profile)
-        full_path = f"image/{name}-full.webp"
-        preview_path = f"image/{name}-preview.webp"
-        outputs[ROOT / full_path] = full
+        full_path = f"/image/artworks/{name}-full.webp"
+        preview_path = f"/image/artworks/{name}-preview.webp"
+        outputs[ARTWORK_DIR / f"{name}-full.webp"] = full
         # Resampling can introduce colors that compress poorly. Prefer the
         # original resolution whenever it is no larger than the resized variant.
         if len(full) <= len(small):
             preview = rgba
             small = full
             selected_path = full_path
-            full_attribute = ""
-            unused_previews.append(ROOT / preview_path)
+            unused_previews.append(ARTWORK_DIR / f"{name}-preview.webp")
         else:
             selected_path = preview_path
-            full_attribute = f'data-full-src="{full_path}" '
-            outputs[ROOT / preview_path] = small
-        tag = (
-            f'<img class="mm-columns__img zoomable" src="{selected_path}" '
-            f'{full_attribute}width="{preview.width}" height="{preview.height}" '
-            f'decoding="async" alt="{alt}"/>'
-        )
-        pattern = rf'<img class="mm-columns__img zoomable" src="image/{name}(?:\.png|-(?:preview|full)\.webp)"[^>]*>'
-        html, count = re.subn(pattern, lambda _: tag, html)
-        if count != 1:
-            raise ValueError(f"{name}: expected one gallery image tag, found {count}")
+            outputs[ARTWORK_DIR / f"{name}-preview.webp"] = small
+        entry = {
+            "src": selected_path,
+            "width": preview.width,
+            "height": preview.height,
+            "alt": alt,
+        }
+        if selected_path != full_path:
+            entry["fullSrc"] = full_path
+        entries.append(entry)
         sizes = (original.stat().st_size, len(full), len(small))
         totals = [a + b for a, b in zip(totals, sizes)]
         print(f"{name:<10} {sizes[0]:>12,} {sizes[1]:>12,} {sizes[2]:>12,}  {rgba.width}x{rgba.height} -> {preview.width}x{preview.height}  ({selected_path})")
+    ARTWORK_DIR.mkdir(parents=True, exist_ok=True)
     for path, data in outputs.items():
         path.write_bytes(data)
-    index.write_text(html, encoding="utf-8")
+    MANIFEST.write_text(prefix + marker + json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # Only remove obsolete generator-owned preview files after validation
-    # and writing the new HTML. Never remove the source PNGs.
+    # and writing the new manifest. Never remove the source PNGs.
     for path in unused_previews:
         path.unlink(missing_ok=True)
     print(f'{"Total":<10} {totals[0]:>12,} {totals[1]:>12,} {totals[2]:>12,}')

@@ -1,0 +1,340 @@
+/* Page and sample palettes are independent: the gallery deliberately
+   contrasts with the page, rather than matching its background.
+   Illustrations and business cards keep their original colors. */
+:root,
+:root[data-theme="gofun"] {
+    color-scheme: light;
+    --theme-page-background: #fffffc;
+    --theme-page-text: #39352d;
+    --theme-link: #3e624a;
+    --theme-accent: #486b53;
+    --theme-border: #b5ad9e;
+    --theme-monochrome-icon-filter: none;
+    --theme-social-monochrome: #000;
+    --theme-accent-background: #395951;
+    --theme-facebook-plate-extension: 3px;
+    /* Contact palette B2: the envelope reuses two of the plane colors. */
+    --theme-contact-plane-fold: #354b50;
+    --theme-contact-plane-left: #234f70;
+    --theme-contact-plane-right: #25909d;
+    --theme-contact-envelope: var(--theme-contact-plane-fold);
+    --theme-contact-envelope-bottom: var(--theme-contact-plane-right);
+}
+
+:root[data-theme="sakura"] {
+    color-scheme: light;
+    --theme-page-background: #fbe9ec;
+    /* Keep the Instagram gradient, with a quieter tone against Sakura. */
+    --theme-social-instagram-filter: saturate(0.78) brightness(0.78);
+    --theme-page-text: #523d3b;
+    --theme-link: #68405b;
+    --theme-accent: #68405b;
+    --theme-border: #a98585;
+    --theme-monochrome-icon-filter: none;
+    --theme-accent-background: #395951;
+    /* Contact palette B1: the envelope reuses two of the plane colors. */
+    --theme-contact-plane-fold: #68405b;
+    --theme-contact-plane-left: #97345f;
+    --theme-contact-plane-right: #c14f85;
+    --theme-contact-envelope: var(--theme-contact-plane-fold);
+    --theme-contact-envelope-bottom: var(--theme-contact-plane-right);
+}
+
+:root[data-theme="seiji-a"] {
+    color-scheme: light;
+    --theme-page-background: #afc9bf;
+    --theme-page-text: #2d4940;
+    --theme-link: #1c413a;
+    --theme-accent: #1c413a;
+    --theme-border: #77998c;
+    --theme-monochrome-icon-filter: none;
+    --theme-accent-background: #395951;
+    /* Contact palette B2: the envelope reuses two of the plane colors. */
+    --theme-contact-plane-fold: #1c413a;
+    --theme-contact-plane-left: #174a67;
+    --theme-contact-plane-right: #16756d;
+    --theme-contact-envelope: var(--theme-contact-plane-fold);
+    --theme-contact-envelope-bottom: var(--theme-contact-plane-right);
+}
+
+:root[data-theme="aitetsu"] {
+    color-scheme: dark;
+    --theme-page-background: #283b44;
+    --theme-page-text: #e4e9eb;
+    --theme-link: #92c7c3;
+    --theme-accent: #92c7c3;
+    --theme-border: #526c76;
+    --theme-monochrome-icon-filter: invert(1);
+    --theme-social-monochrome: #fff;
+    --theme-accent-background: transparent;
+    --theme-facebook-plate-extension: 0px;
+    /* Contact palette B1: the envelope reuses two of the plane colors. */
+    --theme-contact-plane-fold: #719ead;
+    --theme-contact-plane-left: #45d9de;
+    --theme-contact-plane-right: #b1f2ea;
+    --theme-contact-envelope: var(--theme-contact-plane-right);
+    --theme-contact-envelope-bottom: var(--theme-contact-plane-left);
+}
+
+:root[data-theme="sumi"] {
+    color-scheme: dark;
+    --theme-page-background: #292929;
+    --theme-page-text: #e5e3de;
+    --theme-link: #a6c8b5;
+    --theme-accent: #a6c8b5;
+    --theme-border: #626262;
+    --theme-monochrome-icon-filter: invert(1);
+    --theme-social-monochrome: #fff;
+    --theme-accent-background: transparent;
+    --theme-facebook-plate-extension: 0px;
+    /* Contact palette B0: the envelope reuses two of the plane colors. */
+    --theme-contact-plane-fold: #568d7b;
+    --theme-contact-plane-left: #64bfa3;
+    --theme-contact-plane-right: #b9ead1;
+    --theme-contact-envelope: var(--theme-contact-plane-right);
+    --theme-contact-envelope-bottom: var(--theme-contact-plane-left);
+}
+
+/* Gallery palettes shared by related page themes. */
+/* Original dark gallery on near-white pages. */
+:root,
+:root[data-theme="gofun"] {
+    --theme-sample-background: #20242c;
+    --theme-code-background: #181c23;
+    --theme-sample-text: #f1f3f5;
+    --theme-sample-muted: #b9c1cd;
+    --theme-sample-link: #9cdcfe;
+    --theme-sample-accent: #80cbc4;
+    --theme-sample-border: #363c47;
+    --theme-syntax-type: #80cbc4;
+    --theme-syntax-function: #e9d49a;
+    --theme-syntax-variable: #9cdcfe;
+    --theme-syntax-string: #f1b79c;
+    --theme-syntax-keyword: #d5b4f3;
+    --theme-syntax-number: #b5cea8;
+    --theme-syntax-comment: #a3b798;
+    --theme-code-text: #e3e7ed;
+    --theme-diagram-other: #b39ddb;
+    --theme-sample-color-scheme: dark;
+}
+
+/* Blue-toned gallery against pink pages. */
+:root[data-theme="sakura"] {
+    --theme-sample-background: #25343d;
+    --theme-code-background: #19272e;
+    --theme-sample-text: #e0e8e9;
+    --theme-sample-muted: #b0c3c9;
+    --theme-syntax-type: #92c7c3;
+    --theme-syntax-function: #e5d4a5;
+    --theme-syntax-variable: #a5cde7;
+    --theme-syntax-string: #edbc95;
+    --theme-syntax-keyword: #d0b4e8;
+    --theme-syntax-number: #bdce98;
+    --theme-syntax-comment: #a8c1ac;
+    --theme-sample-link: #92c7c3;
+    --theme-sample-accent: #92c7c3;
+    --theme-sample-border: #526c76;
+    --theme-code-text: var(--theme-sample-text);
+    --theme-diagram-other: var(--theme-syntax-keyword);
+    --theme-sample-color-scheme: dark;
+}
+
+/* Sakura-toned gallery against the celadon page. */
+:root[data-theme="seiji-a"] {
+    --theme-sample-background: #faf3f5;
+    --theme-code-background: #f5e9ed;
+    --theme-sample-text: #432f32;
+    --theme-sample-muted: #5b4246;
+    --theme-syntax-type: #254d41;
+    --theme-syntax-function: #68461b;
+    --theme-syntax-variable: #354d71;
+    --theme-syntax-string: #70401f;
+    --theme-syntax-keyword: #67305f;
+    --theme-syntax-number: #40532b;
+    --theme-syntax-comment: #414938;
+    --theme-sample-link: #68405b;
+    --theme-sample-accent: #68405b;
+    --theme-sample-border: #d3bfc5;
+    --theme-code-text: var(--theme-sample-text);
+    --theme-diagram-other: #39796c;
+    --theme-sample-color-scheme: light;
+}
+
+/* Cool white gallery against dark blue. */
+:root[data-theme="aitetsu"] {
+    --theme-sample-background: #f3f3f2;
+    --theme-code-background: #e5e6e7;
+    --theme-sample-text: #30343c;
+    --theme-sample-muted: #4b5057;
+    --theme-syntax-type: #305c50;
+    --theme-syntax-function: #65440f;
+    --theme-syntax-variable: #305675;
+    --theme-syntax-string: #78441f;
+    --theme-syntax-keyword: #633578;
+    --theme-syntax-number: #3f5428;
+    --theme-syntax-comment: #47543e;
+    --theme-sample-link: #355d7a;
+    --theme-sample-accent: #355d7a;
+    --theme-sample-border: #a5a9ae;
+    --theme-code-text: var(--theme-sample-text);
+    --theme-diagram-other: var(--theme-syntax-keyword);
+    --theme-sample-color-scheme: light;
+}
+
+/* Warm beige gallery against charcoal. */
+:root[data-theme="sumi"] {
+    --theme-sample-background: #eeeae0;
+    --theme-code-background: #e8e3d7;
+    --theme-sample-text: #39352d;
+    --theme-sample-muted: #5e594f;
+    --theme-syntax-type: #365f54;
+    --theme-syntax-function: #755012;
+    --theme-syntax-variable: #315b76;
+    --theme-syntax-string: #824b22;
+    --theme-syntax-keyword: #793967;
+    --theme-syntax-number: #46602b;
+    --theme-syntax-comment: #526045;
+    --theme-sample-link: #3e624a;
+    --theme-sample-accent: #486b53;
+    --theme-sample-border: #b5ad9e;
+    --theme-code-text: var(--theme-sample-text);
+    --theme-diagram-other: var(--theme-syntax-keyword);
+    --theme-sample-color-scheme: light;
+}
+
+html {
+    background-color: var(--theme-page-background);
+    color: var(--theme-page-text);
+}
+
+body {
+    background-color: var(--theme-page-background);
+    color: var(--theme-page-text);
+}
+
+a {
+    color: var(--theme-link);
+}
+
+a:focus-visible,
+.language-switch button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.site-preferences {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.theme-switch {
+    display: grid;
+    grid-template-columns: repeat(5, 26px);
+    justify-content: end;
+    gap: 4px;
+}
+
+.theme-switch button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.theme-switch button[aria-pressed="true"] {
+    /* Keep the swatch itself the same size when the selection changes. */
+    border-color: currentColor;
+    box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.theme-switch button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.theme-swatch {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid #858585;
+    background-color: var(--swatch-color);
+}
+
+.theme-switch button[data-select-theme="gofun"] {
+    --swatch-color: #fffffc;
+}
+
+.theme-switch button[data-select-theme="sakura"] {
+    --swatch-color: #fbe9ec;
+}
+
+.theme-switch button[data-select-theme="seiji-a"] {
+    --swatch-color: #afc9bf;
+}
+
+.theme-switch button[data-select-theme="aitetsu"] {
+    --swatch-color: #283b44;
+}
+
+.theme-switch button[data-select-theme="sumi"] {
+    --swatch-color: #292929;
+}
+
+/* Only monochrome marks need inversion on dark themes. */
+.icon-list img.monochrome-icon {
+    filter: var(--theme-monochrome-icon-filter);
+}
+
+/* The mobile controls share one row: language on the left, colors on the
+   right. 44px hit areas are independent of the visible swatch diameter. */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    .site-preferences {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .theme-switch {
+        grid-template-columns: repeat(5, 44px);
+        gap: 2px;
+        flex-shrink: 0;
+    }
+
+    .theme-switch button {
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+    }
+}
+
+/* Preserve one row down to 320px without horizontal overflow. */
+@media (max-width: 359px) {
+    .theme-switch {
+        grid-template-columns: repeat(5, 38px);
+    }
+
+    .theme-switch button {
+        width: 38px;
+        height: 44px;
+        padding: 5px;
+    }
+
+    .theme-swatch {
+        width: 26px;
+        height: 26px;
+    }
+}

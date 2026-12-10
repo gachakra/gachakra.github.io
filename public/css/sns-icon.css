@@ -1,0 +1,455 @@
+
+
+/* Styles for SNS Icon Section */
+.sns-icons {
+    text-align: center;
+    margin: 52px 0 40px;
+}
+
+.icon-list {
+    margin-top: 20px;
+}
+
+.icon-list a {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+.icon-list img {
+    width: 80px; /* Adjust the size of the icons as needed */
+}
+
+@media (min-width: 769px) {
+    .icon-list img {
+        max-width: 45%;
+        margin-bottom: 20px; /* Add space between images on wider screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .icon-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(44px, 56px));
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .icon-list a {
+        display: grid;
+        place-items: center;
+        min-height: 48px;
+        margin: 0;
+    }
+
+    .icon-list img {
+        width: 40px;
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* A marginal navigation, not another preferences group. Anchoring it to
+   the sticky header keeps its top edge below the actual header height.
+   Follow the business-card two-column breakpoint (769px). On narrower
+   desktops, use the available side margin for the link targets without
+   covering the artwork or the project sample gallery. */
+.social-rail {
+    display: none;
+}
+
+@media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) {
+    .social-rail {
+        display: flex;
+        position: absolute;
+        top: calc(100% - 12px);
+        right: calc((100% - 100vw) / 2 + 12px);
+        flex-direction: column;
+        align-items: center;
+        width: min(44px, calc(5vw - 12px));
+        color: var(--theme-page-text);
+    }
+
+    .social-rail::before {
+        content: "";
+        width: 1px;
+        /* Extend upward without moving the label and link centers. */
+        height: 64px;
+        margin-bottom: 12px;
+        background: currentColor;
+    }
+
+    .social-rail-title {
+        writing-mode: vertical-rl;
+        text-orientation: sideways;
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.2em;
+        margin-bottom: 12px;
+    }
+
+    .social-rail a {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 44px;
+        color: inherit;
+    }
+
+    .social-rail a:hover {
+        color: var(--theme-accent);
+    }
+
+    .social-rail a:focus-visible {
+        outline-offset: -2px;
+    }
+
+    .social-rail-icon {
+        display: block;
+        width: 22px;
+        height: 22px;
+    }
+
+    .social-rail-icon:not(.social-rail-icon--instagram):not(.social-rail-icon--facebook) {
+        background: var(--theme-social-monochrome);
+        -webkit-mask: var(--social-icon-image) center / contain no-repeat;
+        mask: var(--social-icon-image) center / contain no-repeat;
+    }
+
+    .social-rail-icon--github {
+        --social-icon-image: url('../image/brands/github-mark.png');
+    }
+
+    /* A quiet background plane, slightly larger than the adjacent mark
+       on light themes. The original white asset stays unmodified. */
+    .social-rail-icon--facebook {
+        width: calc(20px + var(--theme-facebook-plate-extension));
+        height: calc(20px + var(--theme-facebook-plate-extension));
+        border-radius: 3px;
+        background-color: var(--theme-accent-background);
+        background-image: url('../image/brands/Facebook_Logo_Secondary.png');
+        background-position: center;
+        background-size: 20px 20px;
+        background-repeat: no-repeat;
+    }
+
+    .social-rail-icon--x {
+        --social-icon-image: url('../image/brands/x-logo.svg');
+        width: 20px;
+        height: 20px;
+    }
+
+    .social-rail-icon--instagram {
+        background: url('../image/brands/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
+        filter: var(--theme-social-instagram-filter, none);
+    }
+}
+
+/* Before the description column narrows at 1100px, the project gallery
+   ends 40px from the content viewport edge. Keep the rail in that gutter.
+   The visible marks remain 22px; targets are still 44px tall and at least
+   26.45px wide at the 769px breakpoint. */
+@media (min-width: 769px) and (width < 1100px) and (min-height: 480px) and (hover: hover) and (pointer: fine) {
+    .social-rail {
+        width: min(28px, calc(5vw - 12px));
+    }
+}
+
+/* Preserve the established full-size rail on wide desktops. */
+@media (min-width: 1280px) and (min-height: 480px) and (hover: hover) and (pointer: fine) {
+    .social-rail {
+        right: calc((100% - 100vw) / 2 + 16px);
+        width: 44px;
+    }
+}
+
+/* Keep GitHub and X black or white even on hover; the surrounding
+   navigation and Instagram retain their own color treatments. */
+.card-social-link--github,
+.card-social-link--x,
+.footer-social-link--github,
+.footer-social-link--x {
+    --social-mark-color: var(--theme-social-monochrome);
+}
+
+/* The business-card navigation is the mobile counterpart of the rail. */
+.card-social,
+.footer-social-title {
+    display: none;
+}
+
+/* End the page with a horizontal counterpart to the marginal navigation.
+   The former footer rule runs into the right-aligned social links; the
+   copyright keeps its own line. Mobile uses a centered interruption
+   in the footer rule, instead of the right-aligned composition. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .sns-icons {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        /* Preserve the editorial left edge. Extend the rule and move
+           EXTERNAL and the four marks together to match the contact pitch
+           when the desktop contact is available. */
+        position: relative;
+        width: calc(2 * var(--editorial-half-width) + var(--editorial-end-extension) + var(--contact-footer-extension, 0px));
+        left: calc(50% - var(--editorial-half-width));
+        margin: 36px 0 0;
+    }
+
+    .sns-icons::before {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--theme-border);
+        transform: translateY(3px);
+    }
+
+    .footer-social-title {
+        display: block;
+        flex-shrink: 0;
+        color: var(--theme-page-text);
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.2em;
+        /* Optical alignment slightly below the icon centers. */
+        transform: translateY(3px);
+    }
+
+    .sns-icons .icon-list {
+        display: flex;
+        align-items: center;
+        /* Keep the established icon-center positions and hit areas while
+           reducing only the visible marks. */
+        gap: 14px;
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .sns-icons .footer-social-link {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        color: var(--theme-page-text);
+    }
+
+    .sns-icons .footer-social-link:hover {
+        color: var(--theme-accent);
+    }
+
+    .sns-icons .footer-social-link img {
+        width: 27px;
+        max-width: none;
+        height: auto;
+        margin: 0;
+    }
+
+    .sns-icons .footer-social-link--facebook img {
+        width: 27px;
+    }
+
+    .footer-social-link:not(.footer-social-link--facebook) img {
+        display: none;
+    }
+
+    .footer-social-link:not(.footer-social-link--facebook)::before {
+        content: "";
+        width: 27px;
+        height: 27px;
+        background: var(--social-mark-color, currentColor);
+        -webkit-mask: var(--footer-icon-image) center / contain no-repeat;
+        mask: var(--footer-icon-image) center / contain no-repeat;
+    }
+
+    .footer-social-link--github {
+        --footer-icon-image: url('../image/brands/github-mark.png');
+    }
+
+    .footer-social-link--instagram {
+        --footer-icon-image: url('../image/brands/Instagram_Glyph_Gradient-160.png');
+    }
+
+    .footer-social-link--x {
+        --footer-icon-image: url('../image/brands/x-logo.svg');
+    }
+
+    .footer-social-link--x:not(.footer-social-link--facebook)::before {
+        width: 25px;
+        height: 25px;
+    }
+
+    .site-footer {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 0px;
+    }
+}
+
+/* Keep visible marks separate from the 52px touch targets.
+   The upper navigation is unruled; the closing navigation interrupts
+   the horizontal footer rule with the four marks at its center. */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .card-social {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 32px;
+    }
+
+    .card-social .icon-list,
+    .sns-icons .icon-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* Open the social rhythm slightly while preserving the marks
+           and their 52px hit areas. */
+        gap: 9px;
+        margin: 0;
+    }
+
+    .card-social .icon-list a,
+    .sns-icons .icon-list a {
+        display: grid;
+        place-items: center;
+        flex: 0 0 52px;
+        width: 52px;
+        height: 52px;
+        min-height: 52px;
+        margin: 0;
+        color: var(--theme-page-text);
+    }
+
+    .card-social .icon-list img,
+    .sns-icons .icon-list img {
+        width: 30px;
+        max-width: none;
+        height: auto;
+        margin: 0;
+    }
+
+    /* Preserve the icon centers and hit areas while enlarging only the
+       upper Facebook background plane on light themes. */
+    .card-social .card-social-link--facebook img {
+        box-sizing: border-box;
+        width: calc(28px + var(--theme-facebook-plate-extension));
+        height: calc(28px + var(--theme-facebook-plate-extension));
+        padding: calc(var(--theme-facebook-plate-extension) / 2);
+        border-radius: 3px;
+        background-color: var(--theme-accent-background);
+        object-fit: contain;
+    }
+
+    .sns-icons .footer-social-link--facebook img {
+        width: 30px;
+    }
+
+    /* Mirror the desktop rail and footer color treatments. */
+    .card-social-link:not(.card-social-link--facebook) img,
+    .sns-icons .footer-social-link:not(.footer-social-link--facebook) img {
+        display: none;
+    }
+
+    .card-social-link:not(.card-social-link--facebook)::before,
+    .sns-icons .footer-social-link:not(.footer-social-link--facebook)::before {
+        content: "";
+        width: 30px;
+        height: 30px;
+        background: var(--social-mark-color, currentColor);
+        -webkit-mask: var(--mobile-social-image) center / contain no-repeat;
+        mask: var(--mobile-social-image) center / contain no-repeat;
+    }
+
+    .card-social-link--github,
+    .footer-social-link--github {
+        --mobile-social-image: url('../image/brands/github-mark.png');
+    }
+
+    .card-social-link--x,
+    .footer-social-link--x {
+        --mobile-social-image: url('../image/brands/x-logo.svg');
+    }
+
+    .card-social-link--x:not(.card-social-link--facebook)::before,
+    .sns-icons .footer-social-link--x:not(.footer-social-link--facebook)::before {
+        width: 28px;
+        height: 28px;
+    }
+
+    .footer-social-link--instagram {
+        --mobile-social-image: url('../image/brands/Instagram_Glyph_Gradient-160.png');
+    }
+
+    .card-social-link--instagram:not(.card-social-link--facebook)::before {
+        background: url('../image/brands/Instagram_Glyph_Gradient-160.png') center / contain no-repeat;
+        -webkit-mask: none;
+        mask: none;
+        filter: var(--theme-social-instagram-filter, none);
+    }
+
+    .card-social-title,
+    .footer-social-title {
+        display: block;
+        color: var(--theme-page-text);
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.2em;
+        text-align: center;
+    }
+
+    .card-social-title {
+        margin-top: 4px;
+    }
+
+    .sns-icons {
+        margin: 28px 0 0;
+    }
+
+    .sns-icons .icon-list::before,
+    .sns-icons .icon-list::after {
+        content: "";
+        flex: 1 1 0;
+        height: 1px;
+        background: var(--theme-border);
+    }
+
+    .sns-icons .icon-list::before {
+        margin-right: 8px;
+    }
+
+    .sns-icons .icon-list::after {
+        margin-left: 8px;
+    }
+
+    .footer-social-title {
+        margin-bottom: 2px;
+    }
+
+    .site-footer {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 12px;
+    }
+}
+
+/* Lift only the visible mark, never the hit target. Keep brand colors,
+   the rail axis and footer measurements intact. Touch remains static. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .social-rail a > .social-rail-icon,
+    .card-social .icon-list a > img,
+    .sns-icons .icon-list a > img,
+    .card-social .icon-list a::before,
+    .sns-icons .icon-list a::before {
+        transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .social-rail a:is(:hover, :focus-visible) > .social-rail-icon,
+    .card-social .icon-list a:is(:hover, :focus-visible) > img,
+    .sns-icons .icon-list a:is(:hover, :focus-visible) > img,
+    .card-social .icon-list a:is(:hover, :focus-visible)::before,
+    .sns-icons .icon-list a:is(:hover, :focus-visible)::before {
+        transform: translateY(-2px);
+    }
+}

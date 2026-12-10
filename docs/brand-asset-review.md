@@ -12,6 +12,8 @@ The site uses these marks as destination identifiers, not as its own identity.
 | X | `x-logo.svg`; profile links; black/white CSS masks. | [Brand Toolkit](https://about.x.com/en/who-we-are/brand-toolkit) and its [Brand Quick Guide](https://about.x.com/content/dam/about-twitter/x/brand-toolkit/x-brand-guidelines.pdf) prescribe black/white treatments, legibility and clear space. Verify asset origin, theme backgrounds and spacing, and authorization for this usage and repository distribution. |
 | Packagist.org | `packagist-elephant.png`; package destination marker, scaled to 1em, no asset modification recorded. | [Source and upstream MIT notice](packagist-artwork-notice.md). A separate public Packagist.org elephant logo policy was not located; the Private Packagist product's brand guidance is not evidence of permission for this mark. Application of the software license to the image and trademark permission remain unconfirmed. |
 
+The React migration groups these same files under `public/image/brands/`; the original `image/` tree remains a legacy reference. The asset bytes, observed use and unresolved rights questions are unchanged by that relocation.
+
 The current source contains additional unused Instagram and Facebook logo variants.
 Neither the approved-download provenance of the stored social assets nor independent
 redistribution rights for them have been established. A link-use allowance does not
