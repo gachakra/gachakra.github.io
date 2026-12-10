@@ -193,20 +193,13 @@ export function SoftwareProjects() {
               <h4>PHP UriEx</h4>
               <p lang="ja"
                  data-language="ja"
-                 hidden><strong>One URI, multiple compositions.</strong> PHP 8.5 以降を対象とした、イミュータブルな URI オブジェクト、コンポーネント単位の操作、構造的な URI の組み立てを扱うライブラリです。開発中。</p>
+                 hidden><strong>One URI, multiple compositions.</strong> PHP 8.5 以降（ext-uri）を対象とした、イミュータブルな URI オブジェクト、コンポーネント単位の操作、構造的な URI の組み立てを扱うライブラリです。</p>
               <p lang="en"
-                 data-language="en"><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later. Under active development.</p>
-              <p lang="ja"
-                 data-language="ja"
-                 hidden
-              >
-                未リリース。
-              </p>
-              <p lang="en" data-language="en">Not yet released.</p>
+                 data-language="en"><strong>One URI, multiple compositions.</strong> Immutable URI objects, component-level operations, and structured composition for PHP 8.5 and later (ext-uri).</p>
               <p>
                 <a href="https://github.com/gachakra/php-uriex"
                    target="_blank"
-                   rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐙</span></a>
+                   rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐙</span></a> / <a href="https://packagist.org/packages/notonza/php-uriex" target="_blank" rel="noopener noreferrer">Packagist<span className="repository-link-mark repository-link-mark--packagist" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐘</span></a>
               </p>
             </div>
 
@@ -218,7 +211,7 @@ export function SoftwareProjects() {
                   data-sample-title="URI Composition"
                   aria-haspopup="dialog"
               >
-                <span className="sample-kicker">Concept diagram · Unreleased</span>
+                <span className="sample-kicker">Concept diagram</span>
                 <span className="sample-title">URI Composition</span>
                 <span className="sample-preview" aria-hidden="true">
                   <span className="uri-example">
