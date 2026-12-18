@@ -116,7 +116,7 @@ export function SoftwareProjects() {
             <div className="sample-gallery" aria-label="EnumEx samples">
               <AnimatedSamplePreview kind="byte-unit"/>
 
-              <AnimatedSamplePreview kind="file-permission"/>
+              <AnimatedSamplePreview kind="combat-combo"/>
 
               <AnimatedSamplePreview kind="enum-abstractions"/>
             </div>

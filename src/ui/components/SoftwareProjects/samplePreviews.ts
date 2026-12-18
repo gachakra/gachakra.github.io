@@ -1,7 +1,7 @@
 import {
   architectureConceptMarkup, nextExecutionPreviewMarkup, nuxtExecutionPreviewMarkup,
 } from '@/content/software-projects/architectureSamples'
-import { byteUnitPreviewMarkup, enumAbstractionsMarkup, filePermissionPreviewMarkup } from '@/content/software-projects/enumSamples'
+import { byteUnitPreviewMarkup, combatComboMarkup, enumAbstractionsMarkup } from '@/content/software-projects/enumSamples'
 import { uriCompositionMarkup, uriOverlayMarkup, uriRouteComparisonMarkup } from '@/content/software-projects/uriSamples'
 
 // Preview の行単位の演出に限って Span を追加する。Dialog のコードと Copy 内容は変更しない。
@@ -27,9 +27,9 @@ export const samplePreviews = {
     id: 'sample-byte-unit', title: 'ByteUnit', kicker: 'PHP · Playing with Bits',
     diagram: false, className: '', html: { __html: codeLines(byteUnitPreviewMarkup) },
   },
-  'file-permission': {
-    id: 'sample-file-permission', title: 'FilePermission', kicker: 'PHP · Playing with Bits',
-    diagram: false, className: '', html: { __html: codeLines(filePermissionPreviewMarkup) },
+  'combat-combo': {
+    id: 'sample-combat-combo', title: 'CombatCombo', kicker: 'PHP · Playing with Combinations',
+    diagram: false, className: '', html: { __html: codeLines(combatComboMarkup) },
   },
   'enum-abstractions': {
     id: 'sample-enum-abstractions', title: 'Core Abstractions', kicker: 'Concept diagram',

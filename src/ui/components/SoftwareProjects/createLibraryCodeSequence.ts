@@ -1,9 +1,9 @@
 import type { AnimationSequence } from 'motion/react'
 import type { SamplePreviewKind } from './samplePreviews'
 
-type LibraryCodeKind = Extract<SamplePreviewKind, 'byte-unit' | 'file-permission' | 'uri-route-comparison' | 'uri-overlay'>
+type LibraryCodeKind = Extract<SamplePreviewKind, 'byte-unit' | 'combat-combo' | 'uri-route-comparison' | 'uri-overlay'>
 
-// 短い PHP Sample でも、表示領域から外れた行は読み進める際に Scroll させる。
+// PHP Sample は表示領域から外れた行を読み進める際に Scroll させる。
 export function createLibraryCodeSequence(
     kind: LibraryCodeKind, preview: HTMLElement, code: HTMLElement,
 ): AnimationSequence | null {
@@ -28,6 +28,17 @@ export function createLibraryCodeSequence(
       [code, { y: [start, start] }, { at: 0, duration: .01 }],
       [code, { y: [start, -maxOffset] }, { at: .01, duration, ease: 'linear' }],
       [code, { y: [-maxOffset, -maxOffset] }, { at: .01 + duration, duration: .85 }],
+    ]
+  }
+
+  // CombatCombo は長い定義から Policy の指定と結果までを連続して見せる。
+  if (kind === 'combat-combo') {
+    const duration = maxOffset / 40
+
+    return [
+      [code, { y: [0, 0] }, { at: 0, duration: .85 }],
+      [code, { y: [0, -maxOffset] }, { at: .85, duration, ease: 'linear' }],
+      [code, { y: [-maxOffset, -maxOffset] }, { at: .85 + duration, duration: 2 }],
     ]
   }
 
@@ -70,30 +81,6 @@ export function createLibraryCodeSequence(
         time += .42
       }
       time += .08
-    })
-  }
-  else if (kind === 'file-permission') {
-    // 定義を残したまま、READ / WRITE と EXECUTE の選択を交互に見せる。
-    const granted = lines.slice(1, 3)
-    const denied = lines.slice(3, 4)
-    follow(2)
-    sequence.push([denied, { opacity: [1, .32] }, { at: time, duration: .3 }])
-    highlight(granted, .95)
-    time += 1.05
-    follow(3)
-    sequence.push([denied, { opacity: [.32, 1] }, { at: time, duration: .3 }])
-    sequence.push([granted, { opacity: [1, .32] }, { at: time, duration: .3 }])
-    highlight(denied, .95)
-    time += 1.05
-    sequence.push([granted, { opacity: [.32, 1] }, { at: time, duration: .3 }])
-    time += .3
-    lines.forEach((line, index) => {
-      if (index < 6 || !line.textContent?.trim()) {
-        return
-      }
-      follow(index)
-      highlight([line], .8)
-      time += .85
     })
   }
   else if (kind === 'uri-route-comparison') {
