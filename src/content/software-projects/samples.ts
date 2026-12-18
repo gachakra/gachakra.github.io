@@ -1,6 +1,6 @@
 import { architectureConceptMarkup, nextExecutionScriptMarkup, nuxtExecutionScriptMarkup } from './architectureSamples'
 import { combatComboMarkup, enumAbstractionsMarkup } from './enumSamples'
-import { uriCompositionMarkup, uriOverlayMarkup, uriRouteComparisonMarkup } from './uriSamples'
+import { uriCompositionMarkup, uriLegacyDialogMarkup, uriPathQueryDialogMarkup } from './uriSamples'
 
 export interface Sample {
   readonly id: string
@@ -38,11 +38,11 @@ export const samples = [
     "html": `\n    <div class="sample-diagram">${uriCompositionMarkup}</div>\n    <p lang="ja" data-language="ja" hidden>一つの URI から異なる用途の構成を選択する概念図です。元の URI は変更されません。</p>\n    <p lang="en" data-language="en">Select different compositions from one URI without modifying the original value.</p>\n    <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/cac51ef28c184f25d6d0f2209ca9ba6881c6ddff/README.md" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
   },
   {
-    "id": "sample-uri-route-comparison",
-    "html": `\n    <pre class="project-code"><code>${uriRouteComparisonMarkup}</code></pre>\n    <p lang="ja" data-language="ja" hidden>Trailing Slash の比較条件と、比較対象の構成要素は独立しています。 Import と Bootstrap は省略しています。</p>\n    <p lang="en" data-language="en">Trailing-slash comparison conditions and component selection are independent. Imports and bootstrap omitted.</p>\n    <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/cac51ef28c184f25d6d0f2209ca9ba6881c6ddff/examples/HttpUri/RouteComparison.php" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
+    "id": "sample-uri-legacy",
+    "html": `\n    <pre class="project-code"><code>${uriLegacyDialogMarkup}</code></pre>\n    <p lang="ja" data-language="ja" hidden>同じ入力から、Policy に応じて異なる URI を構成できます。</p>\n    <p lang="en" data-language="en">Same input, different policies, different URI values.</p>\n    <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/v1.2.0/examples/HttpUri/PublishingReferences.php" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
   },
   {
-    "id": "sample-uri-overlay",
-    "html": `\n    <pre class="project-code"><code>${uriOverlayMarkup}</code></pre>\n    <p lang="ja" data-language="ja" hidden>存在する構成要素だけを重ね、明示的に空の Query も区別します。 Import と Bootstrap は省略しています。</p>\n    <p lang="en" data-language="en">Overlay applies present components and preserves the distinction of an explicitly empty query. Imports and bootstrap omitted.</p>\n    <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/cac51ef28c184f25d6d0f2209ca9ba6881c6ddff/examples/HttpUri/Overlay.php" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
+    "id": "sample-uri-path-query",
+    "html": `\n    <pre class="project-code"><code>${uriPathQueryDialogMarkup}</code></pre>\n    <p lang="ja" data-language="ja" hidden>一つの検索 URI から異なる用途の URI を構成します。既存フィルタの表記を失わず、パスとクエリを独立して操作できます。</p>\n    <p lang="en" data-language="en">One search, multiple compositions. Transform path and query components independently without losing the original spelling of retained fields.</p>\n    <p class="sample-source"><a href="https://github.com/gachakra/php-uriex/blob/v1.2.0/examples/HttpUri/CatalogExport.php" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
   }
 ] as const satisfies readonly Sample[]

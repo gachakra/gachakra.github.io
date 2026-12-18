@@ -161,9 +161,9 @@ export function SoftwareProjects() {
             <div className="sample-gallery" aria-label="UriEx samples">
               <AnimatedSamplePreview kind="uri-components"/>
 
-              <AnimatedSamplePreview kind="uri-route-comparison"/>
+              <AnimatedSamplePreview kind="uri-legacy"/>
 
-              <AnimatedSamplePreview kind="uri-overlay"/>
+              <AnimatedSamplePreview kind="uri-path-query"/>
             </div>
           </article>
 
