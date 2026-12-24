@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <link href="/css/theme.css" rel="stylesheet"/>
           <link href="/css/base.css?v=6" rel="stylesheet"/>
           <link href="/css/business-card.css" rel="stylesheet"/>
-          <link href="/css/home-layout.css" rel="stylesheet"/>
+          <link href="/css/home-layout.css?v=20" rel="stylesheet"/>
           <link href="/css/mm-columns.css" rel="stylesheet"/>
           <link href="/css/enlarge-image.css" rel="stylesheet"/>
           <link href="/css/software-projects.css?v=21" rel="stylesheet"/>
