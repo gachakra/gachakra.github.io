@@ -11,11 +11,21 @@ export interface Sample {
 export const samples = [
   {
     "id": "sample-nuxt",
-    "html": `\n    <pre class="project-code"><code>${nuxtExecutionScriptMarkup}</code></pre>\n    <p class="sample-source"><a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture/blob/main/README.md#what-this-looks-like-in-uiui-でどう見えるか" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
+    "html": `
+    <pre class="project-code"><code>${nuxtExecutionScriptMarkup}</code></pre>
+    <p lang="ja" data-language="ja" hidden>既存の旅行プランをもとに新しいプランを作る例です。元のプランを再取得しても、編集中の内容は残ります。複数の実装を組み合わせ、プラン ID ごとにコンポーネントを再マウントする想定です。表示部分は省略しています。</p>
+    <p lang="en" data-language="en">This example combines existing APIs to create a new plan from an earlier one. Refreshing the original leaves edits intact. It assumes a fresh component for each plan ID and omits the view.</p>
+    <p class="sample-source">Based on <a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture/blob/9286fdc09d1519b0c6cc426d781e8e4aac67ff67/app/ui/pages/travel-plans/%5Bid%5D/edit.vue" target="_blank" rel="noopener noreferrer">Edit<span class="external-link-mark" aria-hidden="true">↗️</span></a> / <a href="https://github.com/gachakra/nuxt-cq-usecase-to-ui-state-architecture/blob/9286fdc09d1519b0c6cc426d781e8e4aac67ff67/app/ui/pages/travel-plans/new.vue" target="_blank" rel="noopener noreferrer">Create<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>
+    `
   },
   {
     "id": "sample-next",
-    "html": `\n    <pre class="project-code"><code>${nextExecutionScriptMarkup}</code></pre>\n    <p lang="ja" data-language="ja" hidden>一覧取得と新規作成を一画面に組み合わせた掲載用の例です。取得中の再取得競合制御や Form 操作は省略しています。</p>\n    <p lang="en" data-language="en">An illustrative combination of list and create operations in one screen. Refresh coordination during a pending query and form actions are omitted.</p>\n    <p class="sample-source">Based on <a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture/blob/58a4f3407cb44d5b8cc83aeee1a07f05cbb5add7/src/ui/components/TravelPlan/PlanList/PlanList.tsx" target="_blank" rel="noopener noreferrer">PlanList<span class="external-link-mark" aria-hidden="true">↗️</span></a> / <a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture/blob/58a4f3407cb44d5b8cc83aeee1a07f05cbb5add7/src/ui/components/TravelPlan/PlanCreate/PlanCreate.tsx" target="_blank" rel="noopener noreferrer">PlanCreate<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>\n`
+    "html": `
+    <pre class="project-code"><code>${nextExecutionScriptMarkup}</code></pre>
+    <p lang="ja" data-language="ja" hidden>既存の旅行プランをもとに新しいプランを作る例です。元のプランを再取得しても、編集中の内容は残ります。複数の実装を組み合わせ、プラン ID ごとにコンポーネントを再マウントする想定です。表示部分は省略しています。</p>
+    <p lang="en" data-language="en">This example combines existing APIs to create a new plan from an earlier one. Refreshing the original leaves edits intact. It assumes a fresh component for each plan ID and omits the view.</p>
+    <p class="sample-source">Based on <a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture/blob/64f6daf9d2e73886af8ebf6e82eb834b5e5ce13c/src/ui/components/TravelPlan/PlanDetail/PlanDetail.tsx" target="_blank" rel="noopener noreferrer">Detail<span class="external-link-mark" aria-hidden="true">↗️</span></a> / <a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture/blob/64f6daf9d2e73886af8ebf6e82eb834b5e5ce13c/src/framework/cq-execution/query/useQueryWatcher.ts" target="_blank" rel="noopener noreferrer">Query watcher<span class="external-link-mark" aria-hidden="true">↗️</span></a> / <a href="https://github.com/gachakra/next-cq-usecase-to-ui-state-architecture/blob/64f6daf9d2e73886af8ebf6e82eb834b5e5ce13c/src/ui/components/TravelPlan/PlanCreate/PlanCreate.tsx" target="_blank" rel="noopener noreferrer">Create<span class="external-link-mark" aria-hidden="true">↗️</span></a></p>
+    `
   },
   {
     "id": "sample-byte-unit",

@@ -21,36 +21,159 @@ export const architectureConceptMarkup = `
   </span>
 `
 
-// Excerpt from the Nuxt README (b6130c8b), grouped by its authored section boundaries.
-// Omit the script wrapper, Inputs, Dependencies, Actions and line comments; inline the UseCase factories.
-// The excerpt assumes planId is already defined.
-const nuxtExecutionScriptBlocks = [
-  "<span class=\"syntax-comment\">/* ===== Command / Query Executions ===== */</span>\n\n<span class=\"syntax-keyword\">const</span> planFindQuery = <span class=\"syntax-function\">createQueryExecution</span>(\n  <span class=\"syntax-string\">`travel-plan:detail:${planId}`</span>,\n  <span class=\"syntax-function\">useTravelPlanFindUseCase</span>(),\n  () =&gt; ({ id: planId }),\n  { initial: <span class=\"syntax-string\">'server'</span> },\n)\n\n<span class=\"syntax-keyword\">const</span> planUpdateCommand = <span class=\"syntax-function\">createCommandExecution</span>(<span class=\"syntax-function\">useTravelPlanUpdateUseCase</span>())",
-  "<span class=\"syntax-comment\">/* ===== View Model / Derived State ===== */</span>\n\n<span class=\"syntax-keyword\">const</span> form = ref&lt;<span class=\"syntax-type\">TravelPlanContentForm</span>&gt;(<span class=\"syntax-type\">TravelPlanContentForm</span>.<span class=\"syntax-keyword\">new</span>())\n<span class=\"syntax-keyword\">const</span> plan = <span class=\"syntax-function\">computed</span>(() =&gt; planFindQuery.data.value)\n\n<span class=\"syntax-keyword\">const</span> isFetching = <span class=\"syntax-function\">computed</span>(() =&gt; planFindQuery.isPending.value)\n<span class=\"syntax-keyword\">const</span> isSaving = <span class=\"syntax-function\">computed</span>(() =&gt; planUpdateCommand.isPending.value)\n<span class=\"syntax-keyword\">const</span> isLoading = <span class=\"syntax-function\">computed</span>(() =&gt; isFetching.value || isSaving.value)\n\n<span class=\"syntax-keyword\">const</span> errorMessage = <span class=\"syntax-function\">computed</span>(\n  () =&gt; planUpdateCommand.uiErrorMessage.value ?? planFindQuery.uiErrorMessage.value,\n)",
-  "<span class=\"syntax-comment\">/* ===== Synchronization / Reactions ===== */</span>\n\nplanFindQuery.<span class=\"syntax-function\">watch</span>({\n  <span class=\"syntax-function\">onDataUpdated</span>(plan) {\n    form.value = <span class=\"syntax-type\">TravelPlanContentForm</span>.<span class=\"syntax-function\">fromPlan</span>(plan)\n  },\n  <span class=\"syntax-function\">onFailure</span>(error) {\n    <span class=\"syntax-keyword\">if</span> (<span class=\"syntax-keyword\">import</span>.meta.client) {\n      toast.<span class=\"syntax-function\">error</span>(error.userMessage)\n    }\n  },\n})\n\nplanUpdateCommand.<span class=\"syntax-function\">watch</span>({\n  <span class=\"syntax-function\">onSuccess</span>() {\n    toast.<span class=\"syntax-function\">success</span>(<span class=\"syntax-string\">'更新しました。'</span>)\n    <span class=\"syntax-keyword\">void</span> planFindQuery.<span class=\"syntax-function\">refresh</span>()\n  },\n  <span class=\"syntax-function\">onFailure</span>(error) {\n    toast.<span class=\"syntax-function\">error</span>(error.userMessage)\n  },\n})",
+// Both illustrations use the public Find and Create APIs. The caller mounts
+// a fresh component for each plan ID so drafts never cross plan boundaries.
+// The dialog wraps the same preview blocks with imports and a submit action.
+function executionPreview(blocks: string[]) {
+  return blocks.map(block => '<span class="execution-block">' + block.replace(
+      /class="syntax-function">(createQueryExecution|createCommandExecution|useQueryExecution|useCommandExecution|watch|useQueryWatcher|useCommandWatcher|onDataUpdated|onSuccess)<\/span>/g,
+      'class="syntax-function execution-signal">$1</span>',
+  ) + '</span>').join('')
+}
+
+function executionScript(start: string, blocks: string[], end: string) {
+  const body = blocks.join('\n\n').replace(/^(?=.)/gm, '  ')
+  return [start, body, end].join('\n\n')
+}
+
+const nuxtExecutionBlocks = [
+  `<span class="syntax-comment">// Query / Command</span>
+<span class="syntax-keyword">const</span> findQuery = <span class="syntax-function">createQueryExecution</span>(
+  <span class="syntax-string">\`travel-plan:copy:\${planId}\`</span>,
+  <span class="syntax-function">useTravelPlanFindUseCase</span>(),
+  () =&gt; planId,
+  { initial: <span class="syntax-string">'server'</span> },
+)
+<span class="syntax-keyword">const</span> createCommand = <span class="syntax-function">createCommandExecution</span>(
+  <span class="syntax-function">useTravelPlanCreateUseCase</span>(),
+)`,
+
+  `<span class="syntax-comment">// Editable draft</span>
+<span class="syntax-keyword">const</span> draft = <span class="syntax-function">ref</span>&lt;<span class="syntax-type">TravelPlanContentForm</span>&gt;()
+<span class="syntax-keyword">const</span> canEdit = <span class="syntax-function">computed</span>(() =&gt;
+  draft.value !== <span class="syntax-keyword">undefined</span>
+  &amp;&amp; !createCommand.isPending.value
+  &amp;&amp; !createCommand.isSuccess.value
+)`,
+
+  `<span class="syntax-comment">// Keep edits across refreshes</span>
+findQuery.<span class="syntax-function">watch</span>({
+  <span class="syntax-function">onDataUpdated</span>(plan) {
+    draft.value ??=
+      <span class="syntax-type">TravelPlanContentForm</span>.<span class="syntax-function">fromPlan</span>(plan)
+  },
+  <span class="syntax-function">onFailure</span>(error) {
+    <span class="syntax-keyword">if</span> (<span class="syntax-keyword">import</span>.meta.client) {
+      <span class="syntax-function">notify</span>(error.userMessage)
+    }
+  },
+})`,
+
+  `<span class="syntax-comment">// Creation feedback</span>
+createCommand.<span class="syntax-function">watch</span>({
+  <span class="syntax-function">onSuccess</span>() {
+    <span class="syntax-function">notify</span>(<span class="syntax-string">'旅行プランを作成しました。'</span>)
+  },
+  <span class="syntax-function">onFailure</span>(error) {
+    <span class="syntax-function">notify</span>(error.userMessage)
+  },
+})`,
 ]
 
-export const nuxtExecutionScriptMarkup = nuxtExecutionScriptBlocks.join('\n\n\n')
+export const nuxtExecutionPreviewMarkup = executionPreview(nuxtExecutionBlocks)
 
-export const nuxtExecutionPreviewMarkup = nuxtExecutionScriptBlocks
-    .map(block => '<span class="execution-block">' + block.replace(
-        /class="syntax-function">(createQueryExecution|createCommandExecution|computed|watch|refresh)<\/span>/g,
-        'class="syntax-function execution-signal">$1</span>',
-    ) + '</span>')
-    .join('')
+export const nuxtExecutionScriptMarkup = executionScript(
+    `<span class="syntax-keyword">import</span> { computed, ref } from <span class="syntax-string">'vue'</span>
+<span class="syntax-keyword">import</span> type { <span class="syntax-type">TravelPlanId</span> } from <span class="syntax-string">'~/contexts/TravelPlanner/kernel/TravelPlan/domain/ids/TravelPlanId'</span>
+<span class="syntax-keyword">import</span> { <span class="syntax-type">TravelPlanContentForm</span> } from <span class="syntax-string">'~/contexts/TravelPlanner/kernel/TravelPlan/presentation/view-models/TravelPlanContentForm'</span>
+<span class="syntax-keyword">import</span> { useTravelPlanFindUseCase } from <span class="syntax-string">'~/contexts/TravelPlanner/kernel/TravelPlan/usecases/useTravelPlanFindUseCase'</span>
+<span class="syntax-keyword">import</span> { useTravelPlanCreateUseCase } from <span class="syntax-string">'~/contexts/TravelPlanner/kernel/TravelPlan/usecases/useTravelPlanCreateUseCase'</span>
+<span class="syntax-keyword">import</span> { createQueryExecution } from <span class="syntax-string">'~/framework/cq-execution/query/createQueryExecution'</span>
+<span class="syntax-keyword">import</span> { createCommandExecution } from <span class="syntax-string">'~/framework/cq-execution/command/createCommandExecution'</span>
 
-// PlanList と PlanCreate の現行 API (58a4f34) に基づく合成例。実際の単一画面の抜粋ではない。
-const nextExecutionScriptBlocks = [
-  "<span class=\"syntax-comment\">/* ===== Command / Query Executions ===== */</span>\n\n<span class=\"syntax-keyword\">const</span> planListQuery = <span class=\"syntax-function\">useQueryExecution</span>(<span class=\"syntax-function\">useTravelPlanListUseCase</span>())\n<span class=\"syntax-keyword\">const</span> planCreateCommand = <span class=\"syntax-function\">useCommandExecution</span>(<span class=\"syntax-function\">useTravelPlanCreateUseCase</span>())",
-  "<span class=\"syntax-comment\">/* ===== View Model / Derived State ===== */</span>\n\n<span class=\"syntax-keyword\">const</span> plans = planListQuery.data ?? []\n\n<span class=\"syntax-keyword\">const</span> isFetching = planListQuery.isPending\n<span class=\"syntax-keyword\">const</span> isCreating = planCreateCommand.isPending\n<span class=\"syntax-keyword\">const</span> isLoading = isFetching || isCreating",
-  "<span class=\"syntax-comment\">/* ===== Synchronization / Reactions ===== */</span>\n\n<span class=\"syntax-keyword\">const</span> notifiedFailure = useRef&lt;<span class=\"syntax-type\">symbol</span> | <span class=\"syntax-keyword\">undefined</span>&gt;(<span class=\"syntax-keyword\">undefined</span>)\n\n<span class=\"syntax-function\">useEffect</span>(<span class=\"syntax-keyword\">function</span> <span class=\"syntax-function\">notifyPlanListQueryFailure</span>() {\n  <span class=\"syntax-keyword\">if</span> (planListQuery.failureId === <span class=\"syntax-keyword\">undefined</span> || notifiedFailure.current === planListQuery.failureId) {\n    <span class=\"syntax-keyword\">return</span>\n  }\n\n  notifiedFailure.current = planListQuery.failureId\n  <span class=\"syntax-function\">notifyError</span>(<span class=\"syntax-string\">'旅行プランを取得できませんでした。'</span>)\n}, [planListQuery.failureId])\n\n<span class=\"syntax-function\">useCommandWatcher</span>(planCreateCommand, {\n  onSuccess: () =&gt; {\n    <span class=\"syntax-function\">notifySuccess</span>(<span class=\"syntax-string\">'旅行プランを作成しました。'</span>)\n    planListQuery.<span class=\"syntax-function\">refresh</span>()\n  },\n  onFailure: uiError =&gt; {\n    <span class=\"syntax-function\">notifyError</span>(uiError.userMessage)\n  },\n})",
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-function">usePlanCopy</span>(planId: <span class="syntax-type">TravelPlanId</span>, notify: (message: <span class="syntax-keyword">string</span>) =&gt; <span class="syntax-keyword">void</span>) {`,
+    nuxtExecutionBlocks,
+    `  <span class="syntax-comment">// Create a new plan</span>
+  <span class="syntax-keyword">async</span> <span class="syntax-keyword">function</span> <span class="syntax-function">createPlan</span>() {
+    <span class="syntax-keyword">const</span> form = draft.value
+    <span class="syntax-keyword">if</span> (!canEdit.value || !form || !<span class="syntax-type">TravelPlanContentForm</span>.<span class="syntax-function">isValid</span>(form)) {
+      <span class="syntax-keyword">return</span>
+    }
+    <span class="syntax-keyword">await</span> createCommand.<span class="syntax-function">execute</span>(<span class="syntax-type">TravelPlanContentForm</span>.<span class="syntax-function">toInput</span>(form))
+  }
+
+  <span class="syntax-keyword">return</span> { findQuery, draft, canEdit, createPlan }
+}`,
+)
+
+const nextExecutionBlocks = [
+  `<span class="syntax-comment">// Query / Command</span>
+<span class="syntax-keyword">const</span> findQuery = <span class="syntax-function">useQueryExecution</span>(
+  <span class="syntax-function">useTravelPlanFindUseCase</span>(planId),
+)
+<span class="syntax-keyword">const</span> createCommand = <span class="syntax-function">useCommandExecution</span>(
+  <span class="syntax-function">useTravelPlanCreateUseCase</span>(),
+)`,
+
+  `<span class="syntax-comment">// Editable draft</span>
+<span class="syntax-keyword">const</span> [draft, setDraft] =
+  <span class="syntax-function">useState</span>&lt;<span class="syntax-type">TravelPlanContentForm</span>&gt;()
+<span class="syntax-keyword">const</span> submitting = <span class="syntax-function">useRef</span>(<span class="syntax-keyword">false</span>)
+<span class="syntax-keyword">const</span> canEdit = draft !== <span class="syntax-keyword">undefined</span>
+  &amp;&amp; !createCommand.isPending
+  &amp;&amp; !createCommand.isSuccess`,
+
+  `<span class="syntax-comment">// Keep edits across refreshes</span>
+<span class="syntax-function">useQueryWatcher</span>(findQuery, {
+  <span class="syntax-function">onDataUpdated</span>(plan) {
+    <span class="syntax-function">setDraft</span>(current =&gt;
+      current ??
+      <span class="syntax-type">TravelPlanContentForm</span>.<span class="syntax-function">fromPlan</span>(plan)
+    )
+  },
+  <span class="syntax-function">onFailure</span>(error) {
+    <span class="syntax-function">notify</span>(error.userMessage)
+  },
+})`,
+
+  `<span class="syntax-comment">// Creation feedback</span>
+<span class="syntax-function">useCommandWatcher</span>(createCommand, {
+  <span class="syntax-function">onSuccess</span>() {
+    <span class="syntax-function">notify</span>(<span class="syntax-string">'旅行プランを作成しました。'</span>)
+  },
+  <span class="syntax-function">onFailure</span>(error) {
+    submitting.current = <span class="syntax-keyword">false</span>
+    <span class="syntax-function">notify</span>(error.userMessage)
+  },
+})`,
 ]
 
-export const nextExecutionScriptMarkup = nextExecutionScriptBlocks.join('\n\n\n')
+export const nextExecutionPreviewMarkup = executionPreview(nextExecutionBlocks)
 
-export const nextExecutionPreviewMarkup = nextExecutionScriptBlocks
-    .map(block => '<span class="execution-block">' + block.replace(
-        /class="syntax-function">(useQueryExecution|useCommandExecution|useEffect|useCommandWatcher|refresh)<\/span>/g,
-        'class="syntax-function execution-signal">$1</span>',
-    ) + '</span>')
-    .join('')
+export const nextExecutionScriptMarkup = executionScript(
+    `<span class="syntax-string">'use client'</span>
+
+<span class="syntax-keyword">import</span> { useRef, useState } from <span class="syntax-string">'react'</span>
+<span class="syntax-keyword">import</span> type { <span class="syntax-type">TravelPlanId</span> } from <span class="syntax-string">'@/contexts/TravelPlanner/kernel/TravelPlan/domain/ids/TravelPlanId'</span>
+<span class="syntax-keyword">import</span> { <span class="syntax-type">TravelPlanContentForm</span> } from <span class="syntax-string">'@/contexts/TravelPlanner/kernel/TravelPlan/presentation/view-models/TravelPlanContentForm'</span>
+<span class="syntax-keyword">import</span> { useTravelPlanFindUseCase } from <span class="syntax-string">'@/contexts/TravelPlanner/kernel/TravelPlan/usecases/useTravelPlanFindUseCase'</span>
+<span class="syntax-keyword">import</span> { useTravelPlanCreateUseCase } from <span class="syntax-string">'@/contexts/TravelPlanner/kernel/TravelPlan/usecases/useTravelPlanCreateUseCase'</span>
+<span class="syntax-keyword">import</span> { useQueryExecution } from <span class="syntax-string">'@/framework/cq-execution/query/useQueryExecution'</span>
+<span class="syntax-keyword">import</span> { useCommandExecution } from <span class="syntax-string">'@/framework/cq-execution/command/useCommandExecution'</span>
+<span class="syntax-keyword">import</span> { useQueryWatcher } from <span class="syntax-string">'@/framework/cq-execution/query/useQueryWatcher'</span>
+<span class="syntax-keyword">import</span> { useCommandWatcher } from <span class="syntax-string">'@/framework/cq-execution/command/useCommandWatcher'</span>
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-function">usePlanCopy</span>(planId: <span class="syntax-type">TravelPlanId</span>, notify: (message: <span class="syntax-keyword">string</span>) =&gt; <span class="syntax-keyword">void</span>) {`,
+    nextExecutionBlocks,
+    `  <span class="syntax-comment">// Create a new plan</span>
+  <span class="syntax-keyword">function</span> <span class="syntax-function">createPlan</span>() {
+    <span class="syntax-keyword">if</span> (submitting.current || !canEdit || !draft || !<span class="syntax-type">TravelPlanContentForm</span>.<span class="syntax-function">isValid</span>(draft)) {
+      <span class="syntax-keyword">return</span>
+    }
+    submitting.current = <span class="syntax-keyword">true</span>
+    <span class="syntax-keyword">void</span> createCommand.<span class="syntax-function">execute</span>(<span class="syntax-type">TravelPlanContentForm</span>.<span class="syntax-function">toInput</span>(draft))
+  }
+
+  <span class="syntax-keyword">return</span> { findQuery, draft, setDraft, canEdit, createPlan }
+}`,
+)
