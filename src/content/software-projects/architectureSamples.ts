@@ -142,7 +142,6 @@ const nextExecutionBlocks = [
     <span class="syntax-function">notify</span>(<span class="syntax-string">'旅行プランを作成しました。'</span>)
   },
   <span class="syntax-function">onFailure</span>(error) {
-    submitting.current = <span class="syntax-keyword">false</span>
     <span class="syntax-function">notify</span>(error.userMessage)
   },
 })`,
@@ -159,6 +158,7 @@ export const nextExecutionScriptMarkup = executionScript(
 <span class="syntax-keyword">import</span> { useTravelPlanFindUseCase } from <span class="syntax-string">'@/contexts/TravelPlanner/kernel/TravelPlan/usecases/useTravelPlanFindUseCase'</span>
 <span class="syntax-keyword">import</span> { useTravelPlanCreateUseCase } from <span class="syntax-string">'@/contexts/TravelPlanner/kernel/TravelPlan/usecases/useTravelPlanCreateUseCase'</span>
 <span class="syntax-keyword">import</span> { useQueryExecution } from <span class="syntax-string">'@/framework/cq-execution/query/useQueryExecution'</span>
+<span class="syntax-keyword">import</span> { <span class="syntax-type">CommandExecutionCompletionType</span> } from <span class="syntax-string">'@/framework/cq-execution/command/CommandExecutionCompletion'</span>
 <span class="syntax-keyword">import</span> { useCommandExecution } from <span class="syntax-string">'@/framework/cq-execution/command/useCommandExecution'</span>
 <span class="syntax-keyword">import</span> { useQueryWatcher } from <span class="syntax-string">'@/framework/cq-execution/query/useQueryWatcher'</span>
 <span class="syntax-keyword">import</span> { useCommandWatcher } from <span class="syntax-string">'@/framework/cq-execution/command/useCommandWatcher'</span>
@@ -166,12 +166,18 @@ export const nextExecutionScriptMarkup = executionScript(
 <span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-function">usePlanCopy</span>(planId: <span class="syntax-type">TravelPlanId</span>, notify: (message: <span class="syntax-keyword">string</span>) =&gt; <span class="syntax-keyword">void</span>) {`,
     nextExecutionBlocks,
     `  <span class="syntax-comment">// Create a new plan</span>
-  <span class="syntax-keyword">function</span> <span class="syntax-function">createPlan</span>() {
+  <span class="syntax-keyword">async</span> <span class="syntax-keyword">function</span> <span class="syntax-function">createPlan</span>() {
     <span class="syntax-keyword">if</span> (submitting.current || !canEdit || !draft || !<span class="syntax-type">TravelPlanContentForm</span>.<span class="syntax-function">isValid</span>(draft)) {
       <span class="syntax-keyword">return</span>
     }
+    <span class="syntax-keyword">const</span> input = <span class="syntax-type">TravelPlanContentForm</span>.<span class="syntax-function">toInput</span>(draft)
     submitting.current = <span class="syntax-keyword">true</span>
-    <span class="syntax-keyword">void</span> createCommand.<span class="syntax-function">execute</span>(<span class="syntax-type">TravelPlanContentForm</span>.<span class="syntax-function">toInput</span>(draft))
+    <span class="syntax-keyword">const</span> completion = <span class="syntax-keyword">await</span> createCommand.<span class="syntax-function">execute</span>(input)
+
+    <span class="syntax-comment">// A watcher can miss a failure while Suspense hides this component.</span>
+    <span class="syntax-keyword">if</span> (completion.type === <span class="syntax-type">CommandExecutionCompletionType</span>.Failure) {
+      submitting.current = <span class="syntax-keyword">false</span>
+    }
   }
 
   <span class="syntax-keyword">return</span> { findQuery, draft, setDraft, canEdit, createPlan }
