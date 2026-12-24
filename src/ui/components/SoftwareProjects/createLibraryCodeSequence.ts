@@ -1,9 +1,9 @@
 import type { AnimationSequence } from 'motion/react'
 import type { SamplePreviewKind } from './samplePreviews'
 
-type LibraryCodeKind = Extract<SamplePreviewKind, 'byte-unit' | 'file-permission' | 'uri-route-comparison' | 'uri-overlay'>
+type LibraryCodeKind = Extract<SamplePreviewKind, 'byte-unit' | 'combat-combo' | 'uri-legacy' | 'uri-path-query'>
 
-// 短い PHP Sample でも、表示領域から外れた行は読み進める際に Scroll させる。
+// PHP Sample は表示領域から外れた行を読み進める際に Scroll させる。
 export function createLibraryCodeSequence(
     kind: LibraryCodeKind, preview: HTMLElement, code: HTMLElement,
 ): AnimationSequence | null {
@@ -19,8 +19,8 @@ export function createLibraryCodeSequence(
 
   const maxOffset = Math.max(0, height - readableHeight)
 
-  // Overlay は個別の強調を行わず、Code 全体を下から一定速度で流す。
-  if (kind === 'uri-overlay') {
+  // Path / Query は個別の強調を行わず、Code 全体を下から一定速度で流す。
+  if (kind === 'uri-path-query') {
     const start = preview.clientHeight
     const duration = (start + maxOffset) / 32
 
@@ -28,6 +28,17 @@ export function createLibraryCodeSequence(
       [code, { y: [start, start] }, { at: 0, duration: .01 }],
       [code, { y: [start, -maxOffset] }, { at: .01, duration, ease: 'linear' }],
       [code, { y: [-maxOffset, -maxOffset] }, { at: .01 + duration, duration: .85 }],
+    ]
+  }
+
+  // CombatCombo と Legacy URIs は入力から Policy の指定と結果までを連続して見せる。
+  if (kind === 'combat-combo' || kind === 'uri-legacy') {
+    const duration = maxOffset / 40
+
+    return [
+      [code, { y: [0, 0] }, { at: 0, duration: .85 }],
+      [code, { y: [0, -maxOffset] }, { at: .85, duration, ease: 'linear' }],
+      [code, { y: [-maxOffset, -maxOffset] }, { at: .85 + duration, duration: 2 }],
     ]
   }
 
@@ -70,46 +81,6 @@ export function createLibraryCodeSequence(
         time += .42
       }
       time += .08
-    })
-  }
-  else if (kind === 'file-permission') {
-    // 定義を残したまま、READ / WRITE と EXECUTE の選択を交互に見せる。
-    const granted = lines.slice(1, 3)
-    const denied = lines.slice(3, 4)
-    follow(2)
-    sequence.push([denied, { opacity: [1, .32] }, { at: time, duration: .3 }])
-    highlight(granted, .95)
-    time += 1.05
-    follow(3)
-    sequence.push([denied, { opacity: [.32, 1] }, { at: time, duration: .3 }])
-    sequence.push([granted, { opacity: [1, .32] }, { at: time, duration: .3 }])
-    highlight(denied, .95)
-    time += 1.05
-    sequence.push([granted, { opacity: [.32, 1] }, { at: time, duration: .3 }])
-    time += .3
-    lines.forEach((line, index) => {
-      if (index < 6 || !line.textContent?.trim()) {
-        return
-      }
-      follow(index)
-      highlight([line], .8)
-      time += .85
-    })
-  }
-  else if (kind === 'uri-route-comparison') {
-    // 入力の二つの URI を先に示し、比較式を横方向の Wipe で順に追加する。
-    const assertions = lines.slice(4)
-    sequence.push([assertions, { clipPath: ['inset(0 100% 0 0)', 'inset(0 100% 0 0)'] }, { at: 0, duration: .01 }])
-    follow(2)
-    highlight(lines.slice(0, 2), .9)
-    time += 1.05
-    assertions.forEach((line, index) => {
-      follow(index + 4)
-      sequence.push([line, { clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] },
-        { at: time, duration: .52, ease: 'easeOut' }])
-      time += .52
-      highlight(Array.from(line.querySelectorAll<HTMLElement>('.syntax-function')).slice(1, 2), .65)
-      time += .8
     })
   }
 

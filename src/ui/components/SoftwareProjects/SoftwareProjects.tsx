@@ -110,13 +110,18 @@ export function SoftwareProjects() {
                 <li><strong>Collection</strong> — Works with all declared cases of one enum, optionally extending their behavior through a shared wrapper factory.</li>
                 <li><strong>Composite</strong> — Combines multiple cases, potentially from different enum types, into one structured value with explicit order and duplicate policies.</li>
               </ul>
+              <p lang="ja"
+                 data-language="ja"
+                 hidden>EnumComposite を継承すると、共通の振る舞いを引き継ぎながら、ドメインごとに判定ルールや既定の Policy を定義できます。</p>
+              <p lang="en"
+                 data-language="en">Subclasses of EnumComposite can share behavior while defining their own domain rules and default policies.</p>
               <p><a href="https://github.com/gachakra/php-enumex" target="_blank" rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐈</span></a> / <a href="https://packagist.org/packages/notonza/php-enumex" target="_blank" rel="noopener noreferrer">Packagist<span className="repository-link-mark repository-link-mark--packagist" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐘</span></a></p>
             </div>
 
             <div className="sample-gallery" aria-label="EnumEx samples">
               <AnimatedSamplePreview kind="byte-unit"/>
 
-              <AnimatedSamplePreview kind="file-permission"/>
+              <AnimatedSamplePreview kind="combat-combo"/>
 
               <AnimatedSamplePreview kind="enum-abstractions"/>
             </div>
@@ -143,11 +148,13 @@ export function SoftwareProjects() {
                   hidden
               >
                 <li><strong>Composition</strong> — 一つの URI から用途に応じた構成要素を選択し、Origin や Path_Query などの URI を組み立てる。</li>
+                <li><strong>UriPath / UriQuery</strong> — パスとクエリを独立したイミュータブルな値として扱い、クエリの元の表記や順序、重複するキー、値のないフィールドを保つ。</li>
                 <li><strong>Replacement / Overlay</strong> — 構成要素を明示的に置換する操作と、存在する構成要素だけを重ねる操作を区別し、元の URI を変更せずに新たな値を得る。</li>
                 <li><strong>Behavioral Policies / Comparison</strong> — URI の構造と振る舞いを分離し、表記や構築時の Policy と、比較対象・比較条件を明示的に扱う。</li>
               </ul>
               <ul lang="en" data-language="en">
                 <li><strong>Composition</strong> — Select components of one URI to construct values for different purposes, such as Origin and Path_Query.</li>
+                <li><strong>UriPath / UriQuery</strong> — Work with paths and queries as independent immutable values, preserving the original spelling and order of query fields, including repeated keys and fields without values.</li>
                 <li><strong>Replacement / Overlay</strong> — Distinguish exact component replacement from applying only present components, producing new values without modifying the original URI.</li>
                 <li><strong>Behavioral Policies / Comparison</strong> — Separate URI structure from behavior, with explicit representation, construction policies, comparison scopes and conditions.</li>
               </ul>
@@ -156,14 +163,23 @@ export function SoftwareProjects() {
                    target="_blank"
                    rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐙</span></a> / <a href="https://packagist.org/packages/notonza/php-uriex" target="_blank" rel="noopener noreferrer">Packagist<span className="repository-link-mark repository-link-mark--packagist" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐘</span></a>
               </p>
+              <p>
+                <small>
+                  <a href="https://github.com/gachakra/kotlin-uriex"
+                     target="_blank"
+                     rel="noopener noreferrer">Kotlin UriEx</a>
+                  <span lang="ja" data-language="ja" hidden> も、ひっそり開発中です。</span>
+                  <span lang="en" data-language="en"> is quietly taking shape, too.</span>
+                </small>
+              </p>
             </div>
 
             <div className="sample-gallery" aria-label="UriEx samples">
               <AnimatedSamplePreview kind="uri-components"/>
 
-              <AnimatedSamplePreview kind="uri-route-comparison"/>
+              <AnimatedSamplePreview kind="uri-legacy"/>
 
-              <AnimatedSamplePreview kind="uri-overlay"/>
+              <AnimatedSamplePreview kind="uri-path-query"/>
             </div>
           </article>
 

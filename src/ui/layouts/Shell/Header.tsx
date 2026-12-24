@@ -1,9 +1,11 @@
 import { ThemeSwitch } from '@/ui/components/ThemeSwitch/ThemeSwitch'
+import { HeaderSignature } from './HeaderSignature'
 
 export function Header() {
   return (
       <header className="site-header">
 
+        <HeaderSignature/>
         <h1>
           <a className="site-title-link" href="/">
             <span className="site-title-name">
