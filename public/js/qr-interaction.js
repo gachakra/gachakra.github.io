@@ -4,8 +4,13 @@
     if (!link || !modules) return;
 
     // Derive stable particle offsets from the existing QR geometry.
-    // Never change the encoded matrix; finder rings and centers move as
-    // one mark. Bound the drift inside the transparent SVG viewBox.
+    // Finder rings and centers move together. Beyond the four quiet-zone
+    // modules, use up to four more in the page padding but only one
+    // towards the signature, which lifts into the gap.
+    const side = 29;
+    const margin = 8;
+    const bottomMargin = 5;
+    const spread = 1.6;
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
     for (const mark of modules.children) {
         const finder = mark.classList.contains('qr-particle-finder');
@@ -18,9 +23,10 @@
         const cx = x + width / 2;
         const cy = y + height / 2;
         const seed = Math.sin(cx * 139.3 + cy * 48.7);
-        const dx = clamp((cx - 14.5) * .28 + seed * 2.7, -3.5 - x, 32.5 - x - width);
-        const dy = clamp((cy - 14.5) * .25 + Math.cos(cx * 27 + cy * 11) * 2.5,
-            -3.5 - y, 32.5 - y - height);
+        const dx = clamp(((cx - side / 2) * .28 + seed * 2.7) * spread,
+            -margin - x, side + margin - x - width);
+        const dy = clamp(((cy - side / 2) * .25 + Math.cos(cx * 27 + cy * 11) * 2.5) * spread,
+            -margin - y, side + bottomMargin - y - height);
         mark.style.setProperty('--qr-dx', `${dx.toFixed(3)}px`);
         mark.style.setProperty('--qr-dy', `${dy.toFixed(3)}px`);
         mark.style.setProperty('--qr-particle-fade', (.02 + (1 - Math.abs(seed)) * .20).toFixed(3));

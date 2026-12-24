@@ -13,9 +13,11 @@ The QR SVG is displayed at up to 280px wide. The original 36px-wide の sits alo
 On fine-pointer devices, hover or keyboard focus lifts the QR by 2px,
 fades it to opacity 0.84, and disperses its individual marks with deterministic
 particle offsets. Finder rings and their centers move together. Marks drift
-out over 650ms and return over 850ms, staying inside the transparent SVG
-viewBox. The signature lifts 4px without fading or dispersing; the link hit
-area stays fixed. The resting QR geometry and palette are unchanged.
+out over 650ms and return over 850ms. During dispersion they can travel
+up to four modules beyond the SVG on the top and sides, within the 40px
+page padding. The bottom allows one extra module to leave space for the
+signature. It lifts 4px without fading or dispersing. The link hit area
+stays fixed, and the resting QR geometry and palette are unchanged.
 
 On touch devices, pressing anywhere on the QR/signature area, including
 the gap, immediately starts the same effect. Holding keeps the dispersed
