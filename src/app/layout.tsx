@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <link href="/css/software-projects.css?v=24" rel="stylesheet"/>
           <link href="/css/language.css" rel="stylesheet"/>
           <link href="/css/sns-icon.css?v=22" rel="stylesheet"/>
-          <link href="/css/contact-mail.css?v=6" rel="stylesheet"/>
+          <link href="/css/contact-mail.css?v=7" rel="stylesheet"/>
           <link href="/css/qr.css?v=4" rel="stylesheet"/>
           <link href="/css/privacy.css" rel="stylesheet"/>
           <link rel="stylesheet"
