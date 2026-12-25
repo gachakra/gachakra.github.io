@@ -23,12 +23,17 @@
 }
 
 @media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) {
+    /* 同じ重ね順なら、斜めのアドレスと重なる部分では DOM 上で後にある X が優先される。 */
+    .contact-mail.is-positioned,
+    .qr-page-content ~ .sns-icons .footer-social-link--x {
+        z-index: 9;
+    }
+
     .contact-mail.is-positioned {
         position: fixed;
         left: var(--contact-mail-x);
         top: var(--contact-mail-y);
         transform: translate(-50%, -50%);
-        z-index: 9;
         display: grid;
         place-items: center;
         width: var(--contact-mail-target-width, 44px);
@@ -89,8 +94,8 @@
         transition-delay: var(--contact-mail-address-delay);
     }
 
-    /* QR only. Pivot at the raised plane's centre, clearing the docked
-       footer X. Keep the 12px gap inside the same diagonal hover path. */
+    /* QR only. Pivot at the raised plane's centre and keep the 12px gap
+       inside the same diagonal hover path. */
     .contact-mail-address.is-diagonal {
         bottom: calc(50% + 6px);
         width: 24px;
