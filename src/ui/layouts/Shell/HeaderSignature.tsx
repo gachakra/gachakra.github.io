@@ -6,7 +6,7 @@ import { NotonzaSignature } from '@/ui/components/NotonzaSignature/NotonzaSignat
 
 // Keep the original descent timing and finish just above the envelope centre.
 const footerLift = 5
-const mobileDrop = 2
+const mobileDrop = 4
 
 function centreY(element: Element) {
   const rect = element.getBoundingClientRect()

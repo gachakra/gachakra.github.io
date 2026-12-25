@@ -33,7 +33,7 @@
 /* Match the 90vw gallery, including the scrollbar on desktop. The signature's
    centre excludes the small rz. Its visible area is based on the N's 19.5 × 23px box. */
 .header-signature {
-  --signature-width: 57.21px;
+  --signature-width: 59.55px;
   position: absolute;
   left: calc(50% - 45vw);
   top: calc(50% - 4px);

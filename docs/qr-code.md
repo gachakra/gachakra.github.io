@@ -32,9 +32,9 @@ resting code; dispersed states cannot be relied on for scanning.
 Browser/device gesture testing remains open.
 
 The shared header links to the QR page with の and a 13% rz suffix.
-The bounding box of の is approximately six times the area of the initial N on desktop and five times on mobile.
+The bounding box of の is approximately 6.5 times the area of the initial N on desktop and five times on mobile.
 On desktop its centre follows the left edge of the 90vw gallery. When the first artwork reaches the header, the mark descends towards the EXTERNAL rule and stops with its centre 5px above the envelope centre. The rule keeps its original length.
-On narrow or touch-first layouts the mark settles 2px lower over the first 12px of scrolling, then stays beside the wordmark. Its tap target stays in place. Reduced motion disables the scroll effect.
+On narrow or touch-first layouts the mark settles 4px lower over the first 12px of scrolling, then stays beside the wordmark. Its tap target stays in place. Reduced motion disables the scroll effect.
 
 The five theme palettes are defined in public/css/qr.css. Dark themes use inverted
 polarity to keep the background transparent. Some readers do not support
