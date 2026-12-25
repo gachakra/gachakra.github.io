@@ -32,16 +32,18 @@ resting code; dispersed states cannot be relied on for scanning.
 Browser/device gesture testing remains open.
 
 The shared header links to the QR page with の and a 13% rz suffix.
-The bounding box of の is approximately 6.5 times the area of the initial N on desktop and five times on mobile.
+The bounding box of の is approximately 6.5 times the area of the initial N on desktop.
+On narrow layouts, the wordmark starts above the middle of EN. The 26px title sits near the top edge while its full link stays in the header. The touch signature is still 45.7px wide.
 On desktop the mark descends gently from the first scroll. As the sheep enters the viewport from below, the mark accelerates along the gallery's left edge and settles 5px above the envelope centre, over the full EXTERNAL rule.
 When the left margin is narrow, the QR link shifts left and scales down just enough to clear the project text. The vertical timing stays the same.
 
 On narrow or touch-first layouts the drawing settles 4px lower within the link over the first 12px of scrolling. The mark and its QR link pass behind the preference controls on two trips.
+In a narrow desktop window, the mark slides left as it reaches the upper left corner of EN. On touch screens the card and social links still determine the shift. The background behind JP lets 15% of the stroke show through. Both language buttons keep their original hit areas.
 
-- The first follows the left margin of the business card. The link returns to the header as About Me approaches, turning earlier if the social controls need the space. It stays there through the profile and projects.
-- The second begins when the sheep reaches the header. The link pauses 16px above the visible bottom edge when space allows, then returns as About This Website approaches.
+- The first follows the left margin of the cards and social links. The approaching About Me heading turns the mark back up. The link stays at least 4px above the heading while moving, with extra space below the visible stroke. The mark stays home through the profile and projects.
+- The second begins when the sheep reaches the header. The link stays at least 16px above the bottom edge and returns before About This Website.
 
-Both directions follow the same scroll positions. Keyboard focus brings the mobile link back to the header. Pages without these sections skip the trips, and reduced motion disables all scroll effects on the mark.
+The small viewport height limits the descent and the large viewport height determines the end of the scroll range, keeping the path stable as browser controls appear and disappear. Browsers without registered CSS lengths fall back to the current viewport. Both directions follow the same scroll positions. Keyboard focus brings the mobile link back to the header. Pages without these sections skip the trips, and reduced motion disables all scroll effects on the mark.
 
 The five theme palettes are defined in public/css/qr.css. Dark themes use inverted
 polarity to keep the background transparent. Some readers do not support

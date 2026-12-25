@@ -54,21 +54,45 @@
   overflow: visible;
 }
 
+/* Resolve the two stable viewport sizes in pixels for the scroll path. */
+@property --signature-small-height {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --signature-large-height {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  /* Put the ink of the N above the gap between E and N. The two language
+     buttons are 44px wide (42px below 360px), with a 2px gap. */
   .site-header h1 {
-    margin-inline-start: clamp(70px, calc(23vw - 12px), 92px);
+    margin-inline-start: 66px;
+    position: relative;
+    top: -6px;
+  }
+
+  /* Raise the ink, keeping the full link inside the sticky header. */
+  .site-title-link > span {
+    translate: 0 -6px;
   }
 
   /* Move the QR link with the mark through the gallery. Only the small
      adjustment within the header is independent of the tap target. */
   .header-signature {
     --signature-width: 42.43px;
+    --signature-small-height: 100svh;
+    --signature-large-height: 100lvh;
     top: 0;
     left: 23px;
     width: 58px;
     height: 58px;
     align-items: start;
-    transform: translate(calc(-50% + var(--signature-shift, 0px)), var(--signature-travel, 0px))
+    transform: translate3d(calc(-50% + var(--signature-shift, 0px)), var(--signature-travel, 0px), 0)
         scale(var(--signature-scale, 1));
   }
 
@@ -76,16 +100,31 @@
     transform: translateX(-50%);
   }
 
-  /* Let the mark pass behind the controls, keeping JP/EN tappable. */
+  /* Keep the controls in front of the mark. Only the backing behind JP
+     lets the stroke show through, leaving the text and border at full opacity. */
   .site-header > .site-preferences {
     position: relative;
     z-index: 1;
+  }
+
+  .site-header .language-switch {
+    background: var(--theme-page-background);
+    background: color-mix(in srgb, var(--theme-page-background) 85%, transparent);
+  }
+
+  :where(.site-header) .language-switch [lang="en"] {
     background: var(--theme-page-background);
   }
 
   .header-signature-mark {
     margin-top: 4px;
     transform: translateY(var(--signature-drop, 0px));
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header h1 {
+    margin-inline-start: 63px;
   }
 }
 
@@ -172,12 +211,11 @@ html {
     }
 }
 
-/* Give the title a little more presence on touch-first devices without
-   changing the compact desktop-window layout. */
+/* Preserve the existing touch row and link height as the title gets smaller. */
 @media (hover: none) and (pointer: coarse) {
-    .site-header h1 {
-        font-size: 28px;
-    }
+  .site-title-link {
+    min-height: 44px;
+  }
 }
 
 .container > .business-card {
