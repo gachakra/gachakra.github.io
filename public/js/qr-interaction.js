@@ -3,60 +3,6 @@
     const modules = link?.querySelector('.qr-code-modules');
     if (!link || !modules) return;
 
-    // Derive stable particle offsets from the existing QR geometry.
-    // Finder rings and centers move together. Allow just one extra module
-    // towards the signature, which lifts into the gap.
-    const side = 29;
-    const quietZone = 4;
-    const maxMargin = quietZone + 4;
-    const bottomMargin = quietZone + 1;
-    const spread = 1.6;
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-    const horizontalOffsets = [];
-    for (const mark of modules.children) {
-        const finder = mark.classList.contains('qr-particle-finder');
-        const rect = finder ? mark.querySelector('.qr-finder') : mark;
-        const stroke = finder ? .5 : 0;
-        const x = Number(rect.getAttribute('x')) - stroke;
-        const y = Number(rect.getAttribute('y')) - stroke;
-        const width = Number(rect.getAttribute('width')) + 2 * stroke;
-        const height = Number(rect.getAttribute('height')) + 2 * stroke;
-        const cx = x + width / 2;
-        const cy = y + height / 2;
-        const seed = Math.sin(cx * 139.3 + cy * 48.7);
-        const dx = ((cx - side / 2) * .28 + seed * 2.7) * spread;
-        horizontalOffsets.push({ mark, x, width, dx });
-        const dy = clamp(((cy - side / 2) * .25 + Math.cos(cx * 27 + cy * 11) * 2.5) * spread,
-            -maxMargin - y, side + bottomMargin - y - height);
-        mark.style.setProperty('--qr-dy', `${dy.toFixed(3)}px`);
-        mark.style.setProperty('--qr-particle-fade', (.02 + (1 - Math.abs(seed)) * .20).toFixed(3));
-        mark.classList.add('qr-particle');
-    }
-
-    // The 40px padding is vertical only. Measure the fixed link, not the
-    // moving particles, and leave one CSS pixel for subpixel rounding.
-    function fitHorizontalTravel() {
-        const { left, right, width } = link.getBoundingClientRect();
-        if (!width) return;
-        const room = Math.min(left, document.documentElement.clientWidth - right);
-        const moduleWidth = width / (side + 2 * quietZone);
-        const margin = Math.min(maxMargin, quietZone + Math.max(0, room - 1) / moduleWidth);
-        for (const { mark, x, width: markWidth, dx } of horizontalOffsets) {
-            const offset = clamp(dx, -margin - x, side + margin - x - markWidth);
-            mark.style.setProperty('--qr-dx', `${offset.toFixed(3)}px`);
-        }
-    }
-
-    fitHorizontalTravel();
-    if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(fitHorizontalTravel).observe(link.parentElement);
-    } else {
-        window.addEventListener('resize', fitHorizontalTravel);
-    }
-
-    // The QR, signature and gap share one stable interaction area.
-    // Only fine-pointer desktop layouts retain the artwork's home link.
-    // Touch is decorative: press to disperse and release to restore.
     const desktop = window.matchMedia('(hover: hover) and (pointer: fine)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const homeHref = link.getAttribute('href');
@@ -64,17 +10,177 @@
     const movementTolerance = 10;
     let press = null;
     let touchClick = false;
+    let hovered = false;
+
+    // Work in the original 37-unit viewBox. The three finder rings travel
+    // more slowly and keep their centres. Accent dots catch the breeze first.
+    const particles = Array.from(modules.children, mark => {
+        const finder = mark.classList.contains('qr-particle-finder');
+        const rect = finder ? mark.querySelector('.qr-finder') : mark;
+        const x = +rect.getAttribute('x') + rect.getAttribute('width') / 2 - 14.5;
+        const y = +rect.getAttribute('y') + rect.getAttribute('height') / 2 - 14.5;
+        return { mark, finder, accent: mark.classList.contains('qr-accent'), x, y, dx: 0, dy: 0 };
+    });
+
+    const random = () => Math.random() * 2 - 1;
+    const returnTime = 230;
+    let frame = 0;
+    let returning = false;
+    let start = 0;
+    let theme = '';
+    let span = 0;
+
+    // Leave a square in the link while the SVG floats in viewport space.
+    // Even a particle far off screen must not enlarge the scrollable page.
+    function positionField() {
+        if (!link.classList.contains('is-in-flight')) return;
+        const { left, top, width } = link.getBoundingClientRect();
+        if (!width) return;
+        link.style.setProperty('--qr-left', left + 'px');
+        link.style.setProperty('--qr-top', top + 'px');
+        link.style.setProperty('--qr-size', width + 'px');
+        const viewport = document.documentElement;
+        span = Math.max(viewport.clientWidth, viewport.clientHeight) * 37 / width;
+    }
+
+    function release(dot) {
+        dot.fromX = dot.dx;
+        dot.fromY = dot.dy;
+        dot.angle = Math.atan2(dot.y, dot.x) + random() * .7;
+        dot.phase = Math.random() * 2 * Math.PI;
+        dot.speed = (.95 + random() * .38) * (dot.finder ? .45 : dot.accent ? 1.3 : 1);
+        // A few particles escape. The others keep moving near the artwork.
+        dot.far = !dot.finder && Math.random() < .23;
+        dot.range = dot.finder ? 8 : dot.far ? .98 + .29 * random() : 24 + 16 * random();
+    }
+
+    function place(dot, dx, dy) {
+        dot.dx = dx;
+        dot.dy = dy;
+        dot.mark.setAttribute('transform', `translate(${dx.toFixed(3)} ${dy.toFixed(3)})`);
+    }
+
+    function drift(dot, seconds, blend) {
+        const t = seconds * dot.speed;
+        const reach = dot.far ? dot.range * span : dot.range;
+        const r = reach * (1 - Math.exp(-t / (dot.far ? 7 : 3.6)));
+        const phase = dot.phase + t;
+        const sway = Math.sin(phase) + .45 * Math.sin(phase * 1.9);
+        const lift = Math.cos(phase * .8);
+        const angle = dot.angle;
+        let x, y;
+        switch (theme) {
+            case 'sakura': // Petals take a winding path down.
+                x = r * (.55 * Math.cos(angle) + .28 * sway);
+                y = r * (.8 + .28 * Math.sin(angle) + .09 * lift);
+                break;
+            case 'seiji-a': // Ripples moving to either side.
+                x = r * (Math.cos(angle) > 0 ? 1 : -1) * (.94 + .08 * lift);
+                y = r * (.36 * Math.sin(angle) + .23 * Math.sin(t * 1.4 - Math.abs(dot.x) * .25));
+                break;
+            case 'aitetsu': { // Rotate around the QR centre, not each mark.
+                const turn = .54 * t;
+                x = dot.x * (Math.cos(turn) - 1) - dot.y * Math.sin(turn) + r * Math.cos(angle + turn);
+                y = dot.y * (Math.cos(turn) - 1) + dot.x * Math.sin(turn) + r * Math.sin(angle + turn);
+                break;
+            }
+            case 'sumi': // A rising plume bends in the same light breeze.
+                x = r * (.19 * Math.cos(angle) + .15 * Math.sin(t * .78) + .09 * sway);
+                y = -r * (.94 + .16 * lift);
+                break;
+            default: // Gofun: expand in every direction.
+                x = r * (Math.cos(angle) + .11 * sway);
+                y = r * (Math.sin(angle) + .14 * lift);
+        }
+        place(dot, x + dot.fromX * blend, y + dot.fromY * blend);
+    }
+
+    function settle() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        returning = false;
+        link.classList.remove('is-dispersing', 'is-in-flight');
+        for (const dot of particles) {
+            dot.mark.removeAttribute('transform');
+            dot.dx = dot.dy = 0;
+        }
+    }
+
+    function draw(now) {
+        const elapsed = Math.max(0, now - start);
+        if (returning && elapsed >= returnTime) {
+            settle();
+            return;
+        }
+        const blend = Math.max(0, 1 - elapsed / returnTime) ** 3;
+        for (const dot of particles) {
+            if (returning) place(dot, dot.fromX * blend, dot.fromY * blend);
+            else drift(dot, elapsed / 1000, blend);
+        }
+        frame = requestAnimationFrame(draw);
+    }
+
+    function stopMotion() {
+        if (!frame) return;
+        if (reducedMotion.matches || document.hidden) {
+            settle();
+        } else if (!returning) {
+            returning = true;
+            link.classList.remove('is-dispersing');
+            start = performance.now();
+            for (const dot of particles) {
+                dot.fromX = dot.dx;
+                dot.fromY = dot.dy;
+            }
+        }
+    }
+
+    function syncMotion() {
+        const focused = desktop.matches && !touchClick && link.matches(':focus-visible');
+        if (reducedMotion.matches || document.hidden || !(press || focused || (desktop.matches && hovered))) {
+            stopMotion();
+            return;
+        }
+        const next = document.documentElement.dataset.theme || 'gofun';
+        if (frame && !returning && theme === next) return;
+
+        theme = next;
+        returning = false;
+        link.classList.add('is-in-flight', 'is-dispersing');
+        positionField();
+        for (const dot of particles) release(dot);
+        start = performance.now();
+        if (!frame) frame = requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', positionField);
+    window.addEventListener('scroll', positionField, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(positionField).observe(link.parentElement);
+    }
+    new MutationObserver(() => {
+        if (frame && !returning) syncMotion();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     function finishPress() {
+        if (!press) return;
         press = null;
-        link.classList.remove('is-qr-pressed');
+        syncMotion();
+    }
+
+    function reset() {
+        press = null;
+        hovered = false;
+        if (frame) settle();
     }
 
     function syncLinkCapability() {
-        finishPress();
+        reset();
         if (desktop.matches) {
             link.setAttribute('href', homeHref);
             link.setAttribute('aria-label', homeLabel);
+            hovered = !touchClick && link.matches(':hover');
+            syncMotion();
         } else {
             link.removeAttribute('href');
             link.removeAttribute('aria-label');
@@ -83,16 +189,36 @@
 
     syncLinkCapability();
     desktop.addEventListener('change', syncLinkCapability);
+    reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) press = null;
+        syncMotion();
+    });
+    link.addEventListener('focus', syncMotion);
+    link.addEventListener('blur', syncMotion);
+
+    function enter(event) {
+        if (event.pointerType === 'touch' || press || hovered) return;
+        hovered = true;
+        touchClick = false;
+        syncMotion();
+    }
+    link.addEventListener('pointerenter', enter);
+    link.addEventListener('pointermove', enter, { passive: true });
+    link.addEventListener('pointerleave', () => {
+        hovered = false;
+        syncMotion();
+    });
 
     link.addEventListener('pointerdown', event => {
         if (!event.isPrimary) return;
-        finishPress();
-        const isTouch = event.pointerType === 'touch';
-        link.classList.toggle('is-touch-input', isTouch);
-        touchClick = isTouch;
-        if (!isTouch || reducedMotion.matches) return;
-        press = { id: event.pointerId, x: event.clientX, y: event.clientY };
-        link.classList.add('is-qr-pressed');
+        if (event.pointerType !== 'touch') {
+            enter(event);
+            return;
+        }
+        hovered = false;
+        touchClick = true;
+        press = reducedMotion.matches ? null : { id: event.pointerId, x: event.clientX, y: event.clientY };
+        syncMotion();
     }, { passive: true });
 
     // Do not intercept the browser's scroll or pinch gestures.
@@ -117,19 +243,14 @@
         if (press && event.pointerId === press.id) finishPress();
     });
     window.addEventListener('scroll', finishPress, { capture: true, passive: true });
-    window.addEventListener('blur', finishPress);
-    window.addEventListener('pagehide', finishPress);
+    window.addEventListener('blur', reset);
+    window.addEventListener('pagehide', reset);
     window.addEventListener('pageshow', syncLinkCapability);
-    document.addEventListener('visibilitychange', finishPress);
-    reducedMotion.addEventListener('change', finishPress);
+    document.addEventListener('visibilitychange', reset);
 
     // On hybrids, a physical mouse or keyboard may still use the native
     // desktop link, but a touch must never activate it.
-    link.addEventListener('pointermove', event => {
-        if (event.pointerType === 'mouse') link.classList.remove('is-touch-input');
-    }, { passive: true });
     document.addEventListener('keydown', () => {
-        link.classList.remove('is-touch-input');
         touchClick = false;
     });
 

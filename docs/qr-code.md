@@ -10,26 +10,32 @@ modules retain their square geometry. The three finder rings have a rounded
 outer outline and two-tone centers. Sparse data modules use the accent color.
 The QR SVG is displayed at up to 280px wide. The original 36px-wide の sits alone below the QR code with 16px of extra space beyond the quiet zone. Its fill follows the theme accent; Gofun uses the softer #b85f54 accent for both the QR and signature.
 
-On fine-pointer devices, hover or keyboard focus lifts the QR by 2px,
-fades it to opacity 0.84, and disperses its individual marks with deterministic
-particle offsets. Finder rings and their centers move together. Marks drift
-out over 650ms and return over 850ms. During dispersion they can travel
-up to four modules beyond the SVG on the top and sides. The 40px padding
-is vertical. Horizontal travel is limited by the actual space beside the
-link, with 1px reserved for rounding. The bottom allows one extra module
-to leave space for the signature. It lifts 4px without fading or dispersing. The link hit area
-stays fixed, and the resting QR geometry and palette are unchanged.
+On fine-pointer devices, hover or keyboard focus lifts the QR by 2px and
+fades it to opacity 0.84. Each encounter changes the speed, direction and
+reach of the marks. Accent dots move a little faster on average. Each finder
+ring travels with its centre. The theme sets the overall motion.
 
-On touch devices, pressing anywhere on the QR/signature area, including
-the gap, immediately starts the same effect. Holding keeps the dispersed
-state; releasing restores the artwork without navigation. Movement beyond
-10px, scrolling, a second pointer, cancellation, or loss of visibility
-cancels the press. The artwork's home link is available only on fine-pointer
-desktop layouts; touch activation is also suppressed on hybrid devices.
-The separate localized home text link remains available on all devices.
-Reduced motion skips the touch animation. Scanning is intended for the
-resting code; dispersed states cannot be relied on for scanning.
-Browser/device gesture testing remains open.
+- Gofun spreads in all directions.
+- Sakura drifts down like petals.
+- Seiji sends waves to the left and right.
+- Aitetsu spirals around the centre.
+- Sumi rises like smoke.
+
+The original SVG moves into viewport space during flight. A square reserves
+its grid slot so the link stays put. Some marks travel beyond the screen
+while others float close to the original grid. The signature lifts 4px and
+stays below the link's square. On release the marks return from their current
+positions over 230ms. At rest the animation frame loop stops, the SVG returns
+to normal flow and the original matrix, quiet zone and palette remain intact.
+
+On touch devices, pressing the QR, signature or gap starts the same effect.
+Releasing restores the artwork without navigation. Movement beyond 10px,
+scrolling, a second pointer, cancellation or losing visibility cancels the
+press. The artwork links home only on fine-pointer desktop layouts. Touch
+activation is also suppressed on hybrid devices. The separate localized
+home text link remains available on all devices. Reduced motion keeps the
+QR still. Scan the resting code. Scanning during dispersion is unreliable.
+Browser and device gesture testing remains open.
 
 The shared header links to the QR page with の and a 13% rz suffix.
 The bounding box of の is approximately 6.5 times the area of the initial N on desktop.

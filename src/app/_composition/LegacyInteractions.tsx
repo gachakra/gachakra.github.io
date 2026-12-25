@@ -35,8 +35,8 @@ export function LegacyInteractions({ page }: { page: Page }) {
       ...(page === 'home' ? ['/js/enlarge-image.js'] : []),
       '/js/language.js',
       ...(page === 'home' ? ['/js/profile-alignment.js'] : []),
-      '/js/contact-mail.js',
-      ...(page === 'qr' ? ['/js/qr-interaction.js?v=3'] : []),
+      '/js/contact-mail.js?v=2',
+      ...(page === 'qr' ? ['/js/qr-interaction.js?v=5'] : []),
     ]
 
     void (async () => {

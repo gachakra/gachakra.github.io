@@ -89,6 +89,20 @@
         transition-delay: var(--contact-mail-address-delay);
     }
 
+    /* QR only. Pivot at the raised plane's centre, clearing the docked
+       footer X. Keep the 12px gap inside the same diagonal hover path. */
+    .contact-mail-address.is-diagonal {
+        bottom: calc(50% + 6px);
+        width: 24px;
+        padding-bottom: calc(22px + 12px);
+        transform-origin: 50% 100%;
+        transform: translateX(-50%) rotate(-45deg) translateY(6px);
+    }
+
+    .contact-mail.has-address-space.is-address-active .contact-mail-address.is-diagonal {
+        transform: translateX(-50%) rotate(-45deg) translateY(0);
+    }
+
     .contact-mail-mark {
         grid-area: 1 / 1;
         display: grid;
