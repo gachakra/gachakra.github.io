@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import { pageLinks } from '@/contexts/Notonza/pageLinks'
 import { NotonzaSignature } from '@/ui/components/NotonzaSignature/NotonzaSignature'
 
-// Keep the original descent timing and finish just above the envelope centre.
+// Finish just above the envelope centre.
 const footerLift = 5
 const mobileDrop = 4
 
@@ -49,28 +49,23 @@ export function HeaderSignature() {
 
       const bar = header.getBoundingClientRect()
       const origin = bar.top + bar.height / 2 - 4
-      const limit = document.documentElement.scrollHeight - document.documentElement.clientHeight
-      const remaining = Math.max(0, limit - scroll)
       const atHeader = origin + Math.min(scroll, 20)
       let y = atHeader
 
-      if (limit > 0 && contact?.classList.contains('is-positioned') && ruleLabel) {
-        // Project the existing EXTERNAL rule to the last scroll position. At the end
-        // use the actual envelope centre, including its clearance on short screens.
-        const envelope = centreY(contact)
-        const line = centreY(ruleLabel) - remaining
-        const stop = Math.min(envelope, Math.max(envelope - remaining, line))
-        const galleryStart = gallery ? scroll + gallery.getBoundingClientRect().top - bar.height : 0
-        // Leave enough scroll distance for the descent even if the whole
-        // gallery and footer fit on a tall monitor.
-        const runway = Math.max(bar.height, stop - atHeader)
-        const start = Math.max(0, Math.min(galleryStart, limit - runway))
+      if (gallery && contact?.classList.contains('is-positioned') && ruleLabel) {
+        const passed = bar.bottom - gallery.getBoundingClientRect().top
+        const limit = document.documentElement.scrollHeight - document.documentElement.clientHeight
+        const remaining = Math.max(0, limit - scroll)
+        const distance = passed + remaining
 
-        // Reach the gallery on its left edge, then settle over the uncut rule.
-        if (start > 0) {
-          y += (bar.bottom - atHeader) * ease((scroll - Math.max(0, start - 120)) / Math.min(120, start))
+        // Never borrow scroll distance from the project links. If less than one
+        // mark fits after the sheep reaches the header, avoid a sudden jump.
+        if (passed > 0 && distance >= link.offsetHeight) {
+          const envelope = centreY(contact)
+          const line = centreY(ruleLabel) - remaining
+          const stop = Math.min(envelope, Math.max(envelope - remaining, line))
+          y += (stop - footerLift - atHeader) * ease(passed / distance)
         }
-        y += (stop - footerLift - y) * ease((scroll - start) / (limit - start))
       }
 
       link.style.setProperty('--signature-drop', (y - origin) + 'px')
