@@ -1,7 +1,9 @@
 import {
   architectureConceptMarkup, nextExecutionPreviewMarkup, nuxtExecutionPreviewMarkup,
 } from '@/content/software-projects/architectureSamples'
-import { byteUnitPreviewLines, combatComboPreviewMarkup, enumAbstractionsMarkup } from '@/content/software-projects/enumSamples'
+import {
+  byteUnitPreviewLines, combatComboClassMarkup, combatEnumPreviewMarkup, enumAbstractionsMarkup,
+} from '@/content/software-projects/enumSamples'
 import { uriCompositionMarkup, uriLegacyMarkup, uriPathQueryMarkup } from '@/content/software-projects/uriSamples'
 
 // Preview の行単位の演出に限って Span を追加する。Dialog のコードと Copy 内容は変更しない。
@@ -17,7 +19,12 @@ const byteUnitLines = byteUnitPreviewLines.map(parts => {
 
 // 狭い Card でも Attack::Punch と Attack::Kick を見分けられるよう、
 // 先頭の空白だけをまとめて表示幅を調整する。コード文字列はそのまま保持する。
-const combatComboLines = codeLines(combatComboPreviewMarkup.replace(/^ +/gm, '<span class="combat-indent">$&</span>'))
+function combatLines(markup: string) {
+  return codeLines(markup.replace(/^ +/gm, '<span class="combat-indent">$&</span>'))
+}
+
+const combatComboLines = '<span class="combat-enums">' + combatLines(combatEnumPreviewMarkup) + '</span>'
+    + combatLines('\n' + combatComboClassMarkup)
 
 // 各 HTML Object は再生 Control の再描画でも同じ参照を保持する。
 export const samplePreviews = {

@@ -38,35 +38,62 @@ export function createLibraryCodeSequence(
   let time = .01
   let offset = 0
 
-  // 直前の技と順序を見比べられるよう、次の行に必要な分だけ送る。
   if (kind === 'combat-combo') {
-    sequence.push([lines, { opacity: [0, 0] }, { at: 0, duration: .01 }])
-    for (const [index, line] of lines.entries()) {
+    const enums = code.querySelector<HTMLElement>('.combat-enums')
+    if (!enums) {
+      return null
+    }
+
+    // 宣言と括弧を同時に出し、両方の Enum で同じ順番の case を一緒に見せる。
+    const cases = Array.from(enums.querySelectorAll<HTMLElement>('[data-combat-case]'))
+    const classLines = lines.filter(line => !enums.contains(line))
+    const glow = { textShadow: ['0 0 0px currentColor', '0 0 4px currentColor', '0 0 0px currentColor'] }
+    sequence.push([[...cases, ...classLines], { opacity: [0, 0] }, { at: 0, duration: .01 }])
+    sequence.push([enums, { opacity: [0, 1] }, { at: 0, duration: .22, ease: 'easeOut' }])
+    const names = Array.from(enums.querySelectorAll<HTMLElement>('.sample-code-line > .syntax-type'))
+    sequence.push([names, glow, { at: 0, duration: .52, ease: 'easeInOut' }])
+    time = .28
+    for (const index of new Set(cases.map(item => item.dataset.combatCase))) {
+      const pair = cases.filter(item => item.dataset.combatCase === index)
+      sequence.push([pair, { opacity: [0, 1] }, { at: time, duration: .2, ease: 'easeOut' }])
+      time += .27
+    }
+    time += .25
+
+    // 最初の match までは行送りと表示を重ね、以降は技の順序を見比べる時間を取る。
+    const top = code.getBoundingClientRect().top
+    let intro = true
+    for (const line of classLines) {
       if (!line.textContent?.trim()) {
-        time += .16
+        time += intro ? .06 : .16
         continue
       }
 
-      const target = Math.min(maxOffset, (index + 1 - pageLines) * lineHeight)
-      if (target > offset) {
-        sequence.push([code, { y: [-offset, -target] }, { at: time, duration: .18, ease: 'easeInOut' }])
-        time += .18
+      const accents = Array.from(line.querySelectorAll<HTMLElement>('.syntax-keyword, .syntax-type'))
+          .filter(token => ['match', 'Attack', 'Skill'].includes(token.textContent ?? ''))
+      const isMatch = accents.some(token => token.textContent === 'match')
+      const target = Math.min(maxOffset, line.getBoundingClientRect().bottom - top - readableHeight)
+      if (target > offset + .5) {
+        const duration = intro ? .14 : .18
+        sequence.push([code, { y: [-offset, -target] }, { at: time, duration, ease: 'easeInOut' }])
+        if (!intro || isMatch) {
+          time += duration
+        }
         offset = target
       }
 
-      sequence.push([line, { opacity: [0, 1] }, { at: time, duration: .26, ease: 'easeOut' }])
+      if (isMatch) {
+        intro = false
+      }
+      sequence.push([line, { opacity: [0, 1] }, { at: time, duration: intro ? .18 : .26, ease: 'easeOut' }])
 
-      // match で一拍置き、同じ行の Attack と Skill は同時に強調する。
-      const accents = Array.from(line.querySelectorAll<HTMLElement>('.syntax-keyword, .syntax-type'))
-          .filter(token => ['match', 'Attack', 'Skill'].includes(token.textContent ?? ''))
       if (accents.length) {
-        const duration = accents.some(token => token.textContent === 'match') ? .72 : .52
-        sequence.push([accents, { textShadow: ['0 0 0px currentColor', '0 0 4px currentColor', '0 0 0px currentColor'] },
-          { at: time, duration, ease: 'easeInOut' }])
+        const duration = isMatch ? .72 : .52
+        sequence.push([accents, glow, { at: time, duration, ease: 'easeInOut' }])
         time += duration
       }
       else {
-        time += .34
+        time += intro ? .2 : .34
       }
     }
     sequence.push([code, { y: [-offset, -offset] }, { at: time, duration: 2 }])

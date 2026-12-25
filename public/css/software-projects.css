@@ -214,6 +214,58 @@
   font-size: .5em;
 }
 
+/* 2列のまま両方の Enum を見せる。case が折り返すときは下端のフェードの上に
+   Skill まで残るように、隣の ByteUnit と同じ高さを確保する。 */
+.sample-gallery--enum .sample-animation-shell:not(.sample-animation-shell--wide) {
+  container-type: inline-size;
+}
+
+.sample-gallery--enum .sample-card:not(.sample-card--wide) {
+  min-height: 280px;
+}
+
+@container (max-width: 194px) {
+  .sample-gallery--enum .sample-card:not(.sample-card--wide) {
+    min-height: 316px;
+  }
+}
+
+/* スマホでは本文と見出しが小さく、2つの case が同じ行に収まる幅も変わる。 */
+@media (max-width: 440px) {
+  .sample-gallery--enum .sample-card:not(.sample-card--wide) {
+    min-height: 256px;
+  }
+
+  @container (max-width: 172px) {
+    .sample-gallery--enum .sample-card:not(.sample-card--wide) {
+      min-height: 288px;
+    }
+  }
+}
+
+.combat-enums {
+  display: block;
+  font-size: calc(1em - 1px);
+  line-height: 1.35;
+}
+
+.combat-enums .sample-code-line {
+  min-height: 0;
+}
+
+.combat-enums .sample-code-line:empty {
+  min-height: .5em;
+}
+
+.combat-enums .sample-code-line:has(> [data-combat-case]) {
+  white-space: normal;
+  padding-inline-start: 2ch;
+}
+
+.combat-enums [data-combat-case] {
+  white-space: nowrap;
+}
+
 /* キー入力で行幅が変わらないように、折り返しは意味のまとまりごとに決める。 */
 .byte-line {
   display: flex;
