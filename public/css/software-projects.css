@@ -263,6 +263,37 @@
   white-space: nowrap;
 }
 
+.combat-class,
+.combat-policy,
+.combat-results {
+  display: block;
+}
+
+.combat-policy .syntax-comment {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 狭い Card でも Preserve / Remove と得点を右端で切らずに見せる。 */
+@container (max-width: 284px) {
+  .combat-policy .sample-code-line,
+  .combat-results .sample-code-line {
+    white-space: normal;
+  }
+
+  .combat-policy .sample-code-line {
+    min-height: 0;
+    line-height: 1.25;
+  }
+
+  .combat-policy .combat-indent + .syntax-type,
+  .combat-results .syntax-variable {
+    display: block;
+  }
+}
+
 /* キー入力で行幅が変わらないように、折り返しは意味のまとまりごとに決める。 */
 .byte-line {
   display: flex;

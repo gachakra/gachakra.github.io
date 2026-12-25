@@ -2,7 +2,8 @@ import {
   architectureConceptMarkup, nextExecutionPreviewMarkup, nuxtExecutionPreviewMarkup,
 } from '@/content/software-projects/architectureSamples'
 import {
-  byteUnitPreviewLines, combatComboClassMarkup, combatEnumPreviewMarkup, enumAbstractionsMarkup,
+  byteUnitPreviewLines, combatComboClassMarkup, combatComboPolicies, combatComboResults,
+  combatEnumPreviewMarkup, enumAbstractionsMarkup,
 } from '@/content/software-projects/enumSamples'
 import { uriCompositionMarkup, uriLegacyMarkup, uriPathQueryMarkup } from '@/content/software-projects/uriSamples'
 
@@ -23,8 +24,12 @@ function combatLines(markup: string) {
   return codeLines(markup.replace(/^ +/gm, '<span class="combat-indent">$&</span>'))
 }
 
-const combatComboLines = '<span class="combat-enums">' + combatLines(combatEnumPreviewMarkup) + '</span>'
-    + combatLines('\n' + combatComboClassMarkup)
+const combatComboLines = [
+  '<span class="combat-enums">' + combatLines(combatEnumPreviewMarkup) + '</span>',
+  '<span class="combat-class">' + combatLines(combatComboClassMarkup) + '</span>',
+  ...combatComboPolicies.map(policy => '<span class="combat-policy">' + combatLines(policy) + '</span>'),
+  codeLines('') + '<span class="combat-results">' + combatLines(combatComboResults) + '</span>',
+].join(codeLines(''))
 
 // 各 HTML Object は再生 Control の再描画でも同じ参照を保持する。
 export const samplePreviews = {

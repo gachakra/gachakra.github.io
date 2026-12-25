@@ -46,9 +46,11 @@ export function createLibraryCodeSequence(
 
     // 宣言と括弧を同時に出し、両方の Enum で同じ順番の case を一緒に見せる。
     const cases = Array.from(enums.querySelectorAll<HTMLElement>('[data-combat-case]'))
-    const classLines = lines.filter(line => !enums.contains(line))
+    const classLines = Array.from(code.querySelectorAll<HTMLElement>('.combat-class > .sample-code-line'))
+    const policies = Array.from(code.querySelectorAll<HTMLElement>('.combat-policy'))
+    const results = Array.from(code.querySelectorAll<HTMLElement>('.combat-results > .sample-code-line'))
     const glow = { textShadow: ['0 0 0px currentColor', '0 0 4px currentColor', '0 0 0px currentColor'] }
-    sequence.push([[...cases, ...classLines], { opacity: [0, 0] }, { at: 0, duration: .01 }])
+    sequence.push([[...cases, ...classLines, ...policies, ...results], { opacity: [0, 0] }, { at: 0, duration: .01 }])
     sequence.push([enums, { opacity: [0, 1] }, { at: 0, duration: .22, ease: 'easeOut' }])
     const names = Array.from(enums.querySelectorAll<HTMLElement>('.sample-code-line > .syntax-type'))
     sequence.push([names, glow, { at: 0, duration: .52, ease: 'easeInOut' }])
@@ -61,10 +63,12 @@ export function createLibraryCodeSequence(
       }])
       time += .27
     }
-    time += .25
+    time += .31
 
     // 最初の match までは行送りと表示を重ね、以降は技の順序を見比べる時間を取る。
     const top = code.getBoundingClientRect().top
+    const targetFor = (element: HTMLElement) =>
+        Math.min(maxOffset, element.getBoundingClientRect().bottom - top - readableHeight)
     let intro = true
     for (const [index, line] of classLines.entries()) {
       if (!line.textContent?.trim()) {
@@ -72,22 +76,23 @@ export function createLibraryCodeSequence(
         continue
       }
 
-      // bonus() から先は一括で表示し、文字サイズにかかわらず毎秒 3.5 行で結果まで流す。
+      // bonus() から最初の Combo までは毎秒 3.5 行で流す。
       if (line.querySelector('.syntax-function')?.textContent === 'bonus') {
-        const duration = (maxOffset - offset) / (lineHeight * 3.5)
+        const target = Math.max(offset, targetFor(classLines[classLines.length - 1]))
+        const duration = (target - offset) / (lineHeight * 3.5)
         sequence.push([classLines.slice(index), { opacity: [0, 1] }, { at: time, duration: .18, ease: 'easeOut' }])
         if (duration > 0) {
-          sequence.push([code, { y: [-offset, -maxOffset] }, { at: time, duration, ease: 'linear' }])
+          sequence.push([code, { y: [-offset, -target] }, { at: time, duration, ease: 'linear' }])
         }
-        time += Math.max(.18, duration)
-        offset = maxOffset
+        time += Math.max(.18, duration) + .35
+        offset = target
         break
       }
 
       const accents = Array.from(line.querySelectorAll<HTMLElement>('.syntax-keyword, .syntax-type'))
           .filter(token => ['match', 'Attack', 'Skill'].includes(token.textContent ?? ''))
       const isMatch = accents.some(token => token.textContent === 'match')
-      const target = Math.min(maxOffset, line.getBoundingClientRect().bottom - top - readableHeight)
+      const target = targetFor(line)
       if (target > offset + .5) {
         const duration = intro ? .14 : .18
         sequence.push([code, { y: [-offset, -target] }, { at: time, duration, ease: 'easeInOut' }])
@@ -110,6 +115,27 @@ export function createLibraryCodeSequence(
       else {
         time += intro ? .2 : .34
       }
+    }
+
+    // 折り返しを含む実際の高さだけ先に送り、コメントから of() までを同時に出す。
+    function advanceTo(target: number) {
+      if (target > offset) {
+        sequence.push([code, { y: [-offset, -target] }, { at: time, duration: .32, ease: 'easeInOut' }])
+        time += .32
+        offset = target
+      }
+    }
+
+    for (const policy of policies) {
+      advanceTo(targetFor(policy))
+      sequence.push([policy, { opacity: [0, 1] }, { at: time, duration: .18, ease: 'easeOut' }])
+      time += 1.2
+    }
+
+    advanceTo(maxOffset)
+    for (const [index, result] of results.entries()) {
+      sequence.push([result, { opacity: [0, 1] }, { at: time, duration: .2, ease: 'easeOut' }])
+      time += index === results.length - 1 ? .2 : .4
     }
     sequence.push([code, { y: [-offset, -offset] }, { at: time, duration: 2 }])
     return sequence

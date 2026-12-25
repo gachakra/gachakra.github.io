@@ -136,25 +136,31 @@ export const combatComboClassMarkup = `<span class="syntax-keyword">final</span>
     <span class="syntax-type">Attack</span>::<span class="syntax-type">Punch</span>,
 ];
 
-<span class="syntax-variable">$dashFinisher</span> = <span class="syntax-type">CombatCombo</span>::<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);
+<span class="syntax-variable">$dashFinisher</span> = <span class="syntax-type">CombatCombo</span>::<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);`
 
-<span class="syntax-comment">// Freestyle: perform the chosen actions in any order, including every repeated action.</span>
+export const combatComboPolicies = [
+  `<span class="syntax-comment">// Freestyle: perform the chosen actions in any order, including every repeated action.</span>
 <span class="syntax-variable">$freestyleCombo</span> = <span class="syntax-type">CombatCombo</span>::<span class="syntax-function">as</span>(
     <span class="syntax-type">CompositeOrder</span>::<span class="syntax-type">Insensitive</span>,
     <span class="syntax-type">CompositeDuplicates</span>::<span class="syntax-type">Preserve</span>,
-)-&gt;<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);
+)-&gt;<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);`,
 
-<span class="syntax-comment">// Variety: reward distinct action types rather than repetitions; each is required once.</span>
+  `<span class="syntax-comment">// Variety: reward distinct action types rather than repetitions; each is required once.</span>
 <span class="syntax-variable">$varietyCombo</span> = <span class="syntax-type">CombatCombo</span>::<span class="syntax-function">as</span>(
     <span class="syntax-type">CompositeOrder</span>::<span class="syntax-type">Insensitive</span>,
     <span class="syntax-type">CompositeDuplicates</span>::<span class="syntax-type">Remove</span>,
-)-&gt;<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);
+)-&gt;<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);`,
+]
 
-
-<span class="syntax-variable">$dashFinisher</span>-&gt;<span class="syntax-function">bonus</span>();    <span class="syntax-comment">// 8_650</span>
+export const combatComboResults = `<span class="syntax-variable">$dashFinisher</span>-&gt;<span class="syntax-function">bonus</span>();    <span class="syntax-comment">// 8_650</span>
 <span class="syntax-variable">$freestyleCombo</span>-&gt;<span class="syntax-function">bonus</span>();  <span class="syntax-comment">// 2_750</span>
 <span class="syntax-variable">$varietyCombo</span>-&gt;<span class="syntax-function">bonus</span>();    <span class="syntax-comment">//   950</span>`
 
-export const combatComboMarkup = combatEnumDefinitions('dialog') + '\n\n' + combatComboClassMarkup
+export const combatComboMarkup = [
+  combatEnumDefinitions('dialog'),
+  combatComboClassMarkup,
+  ...combatComboPolicies,
+  '\n' + combatComboResults,
+].join('\n\n')
 
 export const enumAbstractionsMarkup = "<span class=\"enum-abstractions\"><span><span class=\"enum-shape enum-shape--case\"><i></i></span><span>Case</span></span><span><span class=\"enum-shape\"><i></i><i></i><i></i></span><span>Collection</span></span><span><span class=\"enum-shape\"><i></i><i class=\"enum-other\"></i><i></i></span><span>Composite</span></span></span>"
