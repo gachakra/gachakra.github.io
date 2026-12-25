@@ -15,6 +15,10 @@ const byteUnitLines = byteUnitPreviewLines.map(parts => {
   return '<span class="sample-code-line byte-line">' + content + '</span>'
 }).join('')
 
+// 狭い Card でも Attack::Punch と Attack::Kick を見分けられるよう、
+// 先頭の空白だけをまとめて表示幅を調整する。コード文字列はそのまま保持する。
+const combatComboLines = codeLines(combatComboPreviewMarkup.replace(/^ +/gm, '<span class="combat-indent">$&</span>'))
+
 // 各 HTML Object は再生 Control の再描画でも同じ参照を保持する。
 export const samplePreviews = {
   concept: {
@@ -35,7 +39,7 @@ export const samplePreviews = {
   },
   'combat-combo': {
     id: 'sample-combat-combo', title: 'CombatCombo', kicker: 'PHP · Playing with Combinations',
-    diagram: false, className: '', html: { __html: codeLines(combatComboPreviewMarkup) },
+    diagram: false, className: '', html: { __html: combatComboLines },
   },
   'enum-abstractions': {
     id: 'sample-enum-abstractions', title: 'Core Abstractions', kicker: 'Concept diagram',

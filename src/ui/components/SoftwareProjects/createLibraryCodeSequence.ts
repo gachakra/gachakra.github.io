@@ -32,22 +32,46 @@ export function createLibraryCodeSequence(
     ]
   }
 
-  // CombatCombo は入力から Policy の指定と結果までを連続して見せる。
-  if (kind === 'combat-combo') {
-    const duration = maxOffset / 40
-
-    return [
-      [code, { y: [0, 0] }, { at: 0, duration: .85 }],
-      [code, { y: [0, -maxOffset] }, { at: .85, duration, ease: 'linear' }],
-      [code, { y: [-maxOffset, -maxOffset] }, { at: .85 + duration, duration: 2 }],
-    ]
-  }
-
   const sequence: AnimationSequence = [
     [code, { y: [0, 0] }, { at: 0, duration: .01 }],
   ]
   let time = .01
   let offset = 0
+
+  // 直前の技と順序を見比べられるよう、次の行に必要な分だけ送る。
+  if (kind === 'combat-combo') {
+    sequence.push([lines, { opacity: [0, 0] }, { at: 0, duration: .01 }])
+    for (const [index, line] of lines.entries()) {
+      if (!line.textContent?.trim()) {
+        time += .16
+        continue
+      }
+
+      const target = Math.min(maxOffset, (index + 1 - pageLines) * lineHeight)
+      if (target > offset) {
+        sequence.push([code, { y: [-offset, -target] }, { at: time, duration: .18, ease: 'easeInOut' }])
+        time += .18
+        offset = target
+      }
+
+      sequence.push([line, { opacity: [0, 1] }, { at: time, duration: .26, ease: 'easeOut' }])
+
+      // match で一拍置き、同じ行の Attack と Skill は同時に強調する。
+      const accents = Array.from(line.querySelectorAll<HTMLElement>('.syntax-keyword, .syntax-type'))
+          .filter(token => ['match', 'Attack', 'Skill'].includes(token.textContent ?? ''))
+      if (accents.length) {
+        const duration = accents.some(token => token.textContent === 'match') ? .72 : .52
+        sequence.push([accents, { textShadow: ['0 0 0px currentColor', '0 0 4px currentColor', '0 0 0px currentColor'] },
+          { at: time, duration, ease: 'easeInOut' }])
+        time += duration
+      }
+      else {
+        time += .34
+      }
+    }
+    sequence.push([code, { y: [-offset, -offset] }, { at: time, duration: 2 }])
+    return sequence
+  }
 
   // Legacy URIs は可読範囲内で一行ずつ表示する。空行で区切れる場合は
   // 呼び出しと結果を一緒に残し、読み終えるまで次の範囲に送らない。
