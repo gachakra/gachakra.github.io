@@ -1,6 +1,25 @@
 import { NotonzaSignature } from '@/ui/components/NotonzaSignature/NotonzaSignature'
 import { Elsewhere } from '@/ui/components/SocialLinks/Elsewhere'
 
+// Start as soon as the artwork is parsed, independently of hydration and
+// the other page scripts. A failed request leaves the native link usable.
+const qrBootstrap = `(() => {
+  const link = document.querySelector('.qr-code-link');
+  const script = document.createElement('script');
+  const desktop = matchMedia('(hover: hover) and (pointer: fine)');
+
+  function preventPendingTap(event) {
+    if (event.pointerType === 'touch' || (event.detail > 0 && !desktop.matches)) {
+      event.preventDefault();
+    }
+  }
+
+  link.addEventListener('click', preventPendingTap);
+  script.src = '/js/qr-interaction.js?v=6';
+  script.onload = script.onerror = () => link.removeEventListener('click', preventPendingTap);
+  document.head.appendChild(script);
+})();`
+
 export function QRArtwork() {
   return (
       <section className="qr-page-content" aria-label="QR Code">
@@ -8,6 +27,7 @@ export function QRArtwork() {
           <a className="qr-code-link"
              href="/"
              aria-label="Visit notonza.dev"
+             suppressHydrationWarning
           >
             {/* QR version 3, error correction H. Transparent four-module quiet zone. */}
             <svg className="qr-code-img"
@@ -352,6 +372,7 @@ export function QRArtwork() {
             <NotonzaSignature variant="qr"/>
           </a>
         </div>
+        <script dangerouslySetInnerHTML={{ __html: qrBootstrap }}/>
         <p style={{ textAlign: 'center' }}
            lang="en"
            data-language="en"

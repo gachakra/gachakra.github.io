@@ -39,12 +39,17 @@ Releasing restores the artwork without navigation. Movement beyond 10px,
 scrolling, a second pointer, cancellation or losing visibility cancels the
 press.
 
-The artwork and home text are separate links in the static HTML. Both
-work on all devices while the QR script loads or if loading fails. Once
-the script runs, the artwork keeps its link only for a fine primary
-pointer with hover. The script also suppresses touch activation on
-hybrid devices. The home text link stays available. Reduced motion keeps the
-QR still. Scan the resting code. Scanning during dispersion is unreliable.
+The static HTML includes both the artwork link and the home text link.
+As soon as the browser parses the artwork, a small inline script requests
+the QR interaction script independently of hydration. Only taps on the
+artwork are suppressed while that request is pending. Mouse and keyboard
+navigation on desktop and the separate home text link remain available.
+
+If the request fails, the temporary tap guard is removed and the artwork
+links home on all devices. With scripting disabled, the native link also
+works. After a successful load, the artwork keeps its link only for a
+fine primary pointer with hover. Touch activation is also suppressed on
+hybrid devices. Reduced motion keeps the QR still. Scan the resting code. Scanning during dispersion is unreliable.
 Browser and device gesture testing remains open.
 
 The shared header links to the QR page with の and a 13% rz suffix.
