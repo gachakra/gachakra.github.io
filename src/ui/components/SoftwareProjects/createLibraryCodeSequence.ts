@@ -55,7 +55,10 @@ export function createLibraryCodeSequence(
     time = .28
     for (const index of new Set(cases.map(item => item.dataset.combatCase))) {
       const pair = cases.filter(item => item.dataset.combatCase === index)
-      sequence.push([pair, { opacity: [0, 1] }, { at: time, duration: .2, ease: 'easeOut' }])
+      sequence.push([pair, { opacity: [0, 1] }, { at: time, duration: .14, ease: 'easeOut' }])
+      sequence.push([pair, { y: [3, -2, 0] }, {
+        at: time, duration: .25, times: [0, .44, 1], ease: ['easeOut', 'easeInOut'],
+      }])
       time += .27
     }
     time += .25
@@ -63,18 +66,23 @@ export function createLibraryCodeSequence(
     // 最初の match までは行送りと表示を重ね、以降は技の順序を見比べる時間を取る。
     const top = code.getBoundingClientRect().top
     let intro = true
+    let timeScale = 1
     for (const line of classLines) {
       if (!line.textContent?.trim()) {
-        time += intro ? .06 : .16
+        time += intro ? .06 : .16 * timeScale
         continue
       }
 
+      // bonus() 以降は Policy と結果までテンポを上げる。match と最後の静止時間は維持する。
+      if (line.querySelector('.syntax-function')?.textContent === 'bonus') {
+        timeScale = .6
+      }
       const accents = Array.from(line.querySelectorAll<HTMLElement>('.syntax-keyword, .syntax-type'))
           .filter(token => ['match', 'Attack', 'Skill'].includes(token.textContent ?? ''))
       const isMatch = accents.some(token => token.textContent === 'match')
       const target = Math.min(maxOffset, line.getBoundingClientRect().bottom - top - readableHeight)
       if (target > offset + .5) {
-        const duration = intro ? .14 : .18
+        const duration = intro ? .14 : .18 * timeScale
         sequence.push([code, { y: [-offset, -target] }, { at: time, duration, ease: 'easeInOut' }])
         if (!intro || isMatch) {
           time += duration
@@ -85,15 +93,15 @@ export function createLibraryCodeSequence(
       if (isMatch) {
         intro = false
       }
-      sequence.push([line, { opacity: [0, 1] }, { at: time, duration: intro ? .18 : .26, ease: 'easeOut' }])
+      sequence.push([line, { opacity: [0, 1] }, { at: time, duration: intro ? .18 : .26 * timeScale, ease: 'easeOut' }])
 
       if (accents.length) {
-        const duration = isMatch ? .72 : .52
+        const duration = isMatch ? .72 : .52 * timeScale
         sequence.push([accents, glow, { at: time, duration, ease: 'easeInOut' }])
         time += duration
       }
       else {
-        time += intro ? .2 : .34
+        time += intro ? .2 : .34 * timeScale
       }
     }
     sequence.push([code, { y: [-offset, -offset] }, { at: time, duration: 2 }])

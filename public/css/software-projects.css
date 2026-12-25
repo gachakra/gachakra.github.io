@@ -230,31 +230,27 @@
   }
 }
 
-/* スマホでは本文と見出しが小さく、2つの case が同じ行に収まる幅も変わる。 */
+/* スマホでは余白と見出しが小さく、2つの case が同じ行に収まる幅も変わる。 */
 @media (max-width: 440px) {
   .sample-gallery--enum .sample-card:not(.sample-card--wide) {
-    min-height: 256px;
+    min-height: 264px;
   }
 
-  @container (max-width: 172px) {
+  @container (max-width: 188px) {
     .sample-gallery--enum .sample-card:not(.sample-card--wide) {
-      min-height: 288px;
+      min-height: 300px;
     }
   }
 }
 
 .combat-enums {
   display: block;
-  font-size: calc(1em - 1px);
+  font-size: 11px;
   line-height: 1.35;
 }
 
 .combat-enums .sample-code-line {
   min-height: 0;
-}
-
-.combat-enums .sample-code-line:empty {
-  min-height: .5em;
 }
 
 .combat-enums .sample-code-line:has(> [data-combat-case]) {
@@ -263,6 +259,7 @@
 }
 
 .combat-enums [data-combat-case] {
+  display: inline-block;
   white-space: nowrap;
 }
 

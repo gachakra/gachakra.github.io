@@ -85,7 +85,7 @@ function combatEnumDefinitions(view: 'preview' | 'dialog') {
     return `<span class="syntax-keyword">enum</span> <span class="syntax-type">${name}</span> {
     ${body}
 }`
-  }).join('\n\n')
+  }).join(view === 'preview' ? '\n' : '\n\n')
 }
 
 export const combatEnumPreviewMarkup = combatEnumDefinitions('preview')
