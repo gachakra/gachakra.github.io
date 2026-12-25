@@ -35,7 +35,7 @@ function createPreviewSequence(kind: SamplePreviewKind, preview: HTMLElement, co
       return createUriCompositionSequence()
     case 'nuxt':
     case 'next':
-      return code ? createExecutionPreviewSequence(preview, code) : null
+      return code ? createExecutionPreviewSequence(kind, preview, code) : null
     default:
       return code ? createLibraryCodeSequence(kind, preview, code) : null
   }
@@ -80,6 +80,10 @@ export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
 
       card.querySelectorAll<HTMLElement>('.sample-preview, .sample-preview *')
           .forEach(element => {
+            if (element.classList.contains('byte-part')) {
+              element.style.removeProperty('--typed')
+              element.style.removeProperty('--caret')
+            }
             for (const property of ['opacity', 'transform', 'clip-path', 'text-shadow']) {
               element.style.removeProperty(property)
             }

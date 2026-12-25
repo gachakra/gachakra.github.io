@@ -1,5 +1,36 @@
-// 既存の Preview 用の短い抜粋。Dialog の詳しい掲載コードとは区別する。
-export const byteUnitPreviewMarkup = "<span class=\"syntax-keyword\">enum</span> <span class=\"syntax-type\">ByteUnit</span>: <span class=\"syntax-keyword\">int</span> {\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">BYTE</span>     = <span class=\"syntax-number\">1</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">KIBIBYTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">10</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">MEBIBYTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">20</span>;\n    <span class=\"syntax-keyword\">case</span> <span class=\"syntax-type\">GIBIBYTE</span> = <span class=\"syntax-number\">1</span> &lt;&lt; <span class=\"syntax-number\">30</span>;\n}\n\n<span class=\"syntax-comment\">// Same case, different behavior</span>\n<span class=\"syntax-comment\">// '1,048,576' / '0x100000'</span>"
+// 狭い Preview でもシフト量を読めるよう、折り返してよい箇所で各行を分けておく。
+export const byteUnitPreviewLines = [
+  [
+    `<span class="syntax-keyword">enum</span> <span class="syntax-type">ByteUnit</span>:`,
+    ` <span class="syntax-keyword">int</span> {`,
+  ],
+  [
+    `    <span class="syntax-keyword">case</span> <span class="syntax-type">BYTE</span>`,
+    `     = <span class="syntax-number">1</span>;`,
+  ],
+  [
+    `    <span class="syntax-keyword">case</span> <span class="syntax-type">KIBIBYTE</span>`,
+    ` = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">10</span>;`,
+  ],
+  [
+    `    <span class="syntax-keyword">case</span> <span class="syntax-type">MEBIBYTE</span>`,
+    ` = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">20</span>;`,
+  ],
+  [
+    `    <span class="syntax-keyword">case</span> <span class="syntax-type">GIBIBYTE</span>`,
+    ` = <span class="syntax-number">1</span> &lt;&lt; <span class="syntax-number">30</span>;`,
+  ],
+  ['}'],
+  [],
+  [
+    `<span class="syntax-comment">// Same case, </span>`,
+    `<span class="syntax-comment">different behavior</span>`,
+  ],
+  [
+    `<span class="syntax-comment">// '1,048,576'</span>`,
+    `<span class="syntax-comment"> / '0x100000'</span>`,
+  ],
+] as const
 
 // v4.0.0 README の二つのコードブロックを結合した抜粋。Enum 定義は Dialog のみに掲載する。
 const combatComboEnumDefinitionsMarkup = `<span class="syntax-keyword">enum</span> <span class="syntax-type">Attack</span> {
