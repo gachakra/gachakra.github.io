@@ -58,7 +58,8 @@
     margin-inline-start: clamp(70px, calc(23vw - 12px), 92px);
   }
 
-  /* Only the artwork settles lower. Keep its tap target fixed beside the title. */
+  /* Move the QR link with the mark through the gallery. Only the small
+     adjustment within the header is independent of the tap target. */
   .header-signature {
     --signature-width: 42.43px;
     top: 0;
@@ -66,7 +67,18 @@
     width: 58px;
     height: 58px;
     align-items: start;
+    transform: translate(-50%, var(--signature-travel, 0px));
+  }
+
+  .header-signature:focus-visible {
     transform: translateX(-50%);
+  }
+
+  /* Let the mark pass behind the controls, keeping JP/EN tappable. */
+  .site-header > .site-preferences {
+    position: relative;
+    z-index: 1;
+    background: var(--theme-page-background);
   }
 
   .header-signature-mark {
@@ -85,6 +97,7 @@
 @media (prefers-reduced-motion: reduce) {
   .header-signature {
     --signature-drop: 0px !important;
+    --signature-travel: 0px !important;
   }
 }
 
