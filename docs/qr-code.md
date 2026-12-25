@@ -52,6 +52,11 @@ fine primary pointer with hover. Touch activation is also suppressed on
 hybrid devices. Reduced motion keeps the QR still. Scan the resting code. Scanning during dispersion is unreliable.
 Browser and device gesture testing remains open.
 
+On the QR page the sticky header has no backdrop, so particles remain
+visible behind the lettering up to the top edge. The home page uses the
+theme background at 85% opacity. The privacy page keeps an opaque header.
+The signature, wordmark and controls retain their own colors and hit areas.
+
 The shared header links to the QR page with の and a 13% rz suffix.
 The bounding box of の is approximately 6.5 times the area of the initial N on desktop.
 On narrow layouts, the wordmark starts above the middle of EN. The 26px title sits near the top edge while its full link stays in the header. The touch signature is still 45.7px wide.

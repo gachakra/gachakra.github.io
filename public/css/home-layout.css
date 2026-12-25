@@ -9,7 +9,6 @@
     min-height: 76px;
     margin-bottom: 36px;
     padding-block: 8px;
-    background: var(--theme-page-background);
     isolation: isolate;
 }
 
@@ -22,6 +21,16 @@
     box-shadow: 0 0 0 100vmax var(--theme-page-background);
     clip-path: inset(0 -100vmax);
     pointer-events: none;
+}
+
+/* Only the backdrop fades. The wordmark and controls keep full contrast. */
+.container > .site-header:has(~ .business-card)::before {
+    opacity: .85;
+}
+
+/* Let rising particles pass behind the lettering all the way off screen. */
+.container > .site-header:has(~ .qr-page-content)::before {
+    content: none;
 }
 
 /* Reserve space for the mark without changing the header origin used by
