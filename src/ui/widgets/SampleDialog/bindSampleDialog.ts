@@ -82,6 +82,7 @@ export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sa
     status.textContent = ''
     const scrollPosition = { x: window.scrollX, y: window.scrollY }
     dialog.showModal()
+    dialog.scrollTop = 0
     lockPageScroll(scrollPosition)
     title.focus({ preventScroll: true })
   }, { capture: true, signal })
