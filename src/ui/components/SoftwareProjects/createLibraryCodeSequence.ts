@@ -76,10 +76,11 @@ export function createLibraryCodeSequence(
         continue
       }
 
-      // bonus() から最初の Combo までは毎秒 3.5 行で流す。
-      if (line.querySelector('.syntax-function')?.textContent === 'bonus') {
+      // 技の順序を見せたら、combinationBonus() から最初の Combo まで一定速度で流す。
+      if (line.querySelector('.syntax-function')?.textContent === 'combinationBonus') {
         const target = Math.max(offset, targetFor(classLines[classLines.length - 1]))
-        const duration = (target - offset) / (lineHeight * 3.5)
+        const linesPerSecond = 5
+        const duration = (target - offset) / (lineHeight * linesPerSecond)
         sequence.push([classLines.slice(index), { opacity: [0, 1] }, { at: time, duration: .18, ease: 'easeOut' }])
         if (duration > 0) {
           sequence.push([code, { y: [-offset, -target] }, { at: time, duration, ease: 'linear' }])
