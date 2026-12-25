@@ -33,12 +33,15 @@ Browser/device gesture testing remains open.
 
 The shared header links to the QR page with の and a 13% rz suffix.
 The bounding box of の is approximately 6.5 times the area of the initial N on desktop and five times on mobile.
-On a wide desktop the mark starts descending when the first artwork enters the viewport from below. It follows the left edge of the 90vw gallery and finishes 5px above the envelope centre, over the full EXTERNAL rule.
-If the QR link would cross the Software Projects column, it waits for that section to pass the header. With less than one hit-area height left to scroll after that point, it stays in the header.
+On desktop the mark descends gently from the first scroll. As the sheep enters the viewport from below, the mark accelerates along the gallery's left edge and settles 5px above the envelope centre, over the full EXTERNAL rule.
+When the left margin is narrow, the QR link shifts left and scales down just enough to clear the project text. The vertical timing stays the same.
 
-On narrow or touch-first layouts only the drawing settles 4px lower over the first 12px of scrolling.
-When the sheep reaches the header, the mark and its QR link travel together behind the preference controls and down the gallery. On phones the link pauses 16px above the visible bottom edge, then returns to the header as About This Website approaches. Short galleries get a shorter trip.
-Both directions follow the same scroll positions. Keyboard focus brings the mobile link back to the header. Pages without a gallery skip the trip, and reduced motion disables all scroll effects on the mark.
+On narrow or touch-first layouts the drawing settles 4px lower within the link over the first 12px of scrolling. The mark and its QR link pass behind the preference controls on two trips.
+
+- The first follows the left margin of the business card. The link returns to the header as About Me approaches, turning earlier if the social controls need the space. It stays there through the profile and projects.
+- The second begins when the sheep reaches the header. The link pauses 16px above the visible bottom edge when space allows, then returns as About This Website approaches.
+
+Both directions follow the same scroll positions. Keyboard focus brings the mobile link back to the header. Pages without these sections skip the trips, and reduced motion disables all scroll effects on the mark.
 
 The five theme palettes are defined in public/css/qr.css. Dark themes use inverted
 polarity to keep the background transparent. Some readers do not support
