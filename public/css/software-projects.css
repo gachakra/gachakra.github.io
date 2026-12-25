@@ -303,7 +303,8 @@
 
 .architecture-concept {
   display: grid;
-  grid-template-columns: minmax(82px, .35fr) minmax(0, 1fr) minmax(82px, .35fr);
+  --concept-side: 82px;
+  grid-template-columns: minmax(var(--concept-side), .35fr) minmax(0, 1fr) minmax(var(--concept-side), .35fr);
   grid-template-areas: "error flow value";
   align-items: stretch;
   gap: 20px;
@@ -361,26 +362,27 @@
   padding: 8px 6px;
 }
 
-/* Touch-first / narrow viewport では横長の Bar とし、全文を必要に応じて折り返す。 */
+/* 狭い画面でも左右の軸を保つ。「Semantics &」に必要な約 6em を確保し、
+   画面がさらに狭い場合も中央の Flow に幅を残す。 */
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
   .architecture-concept {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "flow" "error" "value";
-    gap: 6px;
-    max-width: 418px;
+    --concept-label-size: 11px;
+    --concept-side: min(30%, calc(6 * var(--concept-label-size) + 10px));
+    column-gap: clamp(6px, 2vw, 20px);
   }
 
-  .architecture-concept .concept-flow {
-    margin-bottom: 4px;
-    justify-content: center;
+  .architecture-concept .concept-semantics {
+    font-size: var(--concept-label-size);
+    padding-inline: 3px;
   }
 
-  .concept-semantics {
-    display: block;
+  .sample-diagram .architecture-concept {
+    --concept-label-size: clamp(11px, 4vw - 2px, 14px);
   }
 
-  .concept-semantics-label > span {
-    display: inline;
+  .sample-diagram .architecture-concept .concept-node {
+    font-size: clamp(14px, 4.4vw, 16px);
+    padding-inline: 4px;
   }
 }
 
