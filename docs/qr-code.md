@@ -28,12 +28,22 @@ stays below the link's square. On release the marks return from their current
 positions over 230ms. At rest the animation frame loop stops, the SVG returns
 to normal flow and the original matrix, quiet zone and palette remain intact.
 
+When the artwork link takes a visitor home, the page keeps the current
+particle offsets in memory. If the browser restores the page from its
+back/forward cache, the marks gather from those positions over 960ms.
+A restored hover state alone does not restart the drift. A fresh page load
+starts with the original matrix. Reduced motion skips the return animation.
+
 On touch devices, pressing the QR, signature or gap starts the same effect.
 Releasing restores the artwork without navigation. Movement beyond 10px,
 scrolling, a second pointer, cancellation or losing visibility cancels the
-press. The artwork links home only on fine-pointer desktop layouts. Touch
-activation is also suppressed on hybrid devices. The separate localized
-home text link remains available on all devices. Reduced motion keeps the
+press.
+
+The artwork and home text are separate links in the static HTML. Both
+work on all devices while the QR script loads or if loading fails. Once
+the script runs, the artwork keeps its link only for a fine primary
+pointer with hover. The script also suppresses touch activation on
+hybrid devices. The home text link stays available. Reduced motion keeps the
 QR still. Scan the resting code. Scanning during dispersion is unreliable.
 Browser and device gesture testing remains open.
 

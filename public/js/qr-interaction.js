@@ -24,8 +24,10 @@
 
     const random = () => Math.random() * 2 - 1;
     const returnTime = 230;
+    const historyReturnTime = 960;
     let frame = 0;
-    let returning = false;
+    let returnDuration = 0;
+    let departure = null;
     let start = 0;
     let theme = '';
     let span = 0;
@@ -98,7 +100,7 @@
     function settle() {
         cancelAnimationFrame(frame);
         frame = 0;
-        returning = false;
+        returnDuration = 0;
         link.classList.remove('is-dispersing', 'is-in-flight');
         for (const dot of particles) {
             dot.mark.removeAttribute('transform');
@@ -108,13 +110,17 @@
 
     function draw(now) {
         const elapsed = Math.max(0, now - start);
-        if (returning && elapsed >= returnTime) {
+        if (returnDuration && elapsed >= returnDuration) {
             settle();
             return;
         }
-        const blend = Math.max(0, 1 - elapsed / returnTime) ** 3;
+        // Give a history return a gentle start, unlike the quick pointer release.
+        const progress = Math.min(1, elapsed / (returnDuration || returnTime));
+        const blend = returnDuration === historyReturnTime
+            ? 1 - progress * progress * (3 - 2 * progress)
+            : (1 - progress) ** 3;
         for (const dot of particles) {
-            if (returning) place(dot, dot.fromX * blend, dot.fromY * blend);
+            if (returnDuration) place(dot, dot.fromX * blend, dot.fromY * blend);
             else drift(dot, elapsed / 1000, blend);
         }
         frame = requestAnimationFrame(draw);
@@ -124,8 +130,8 @@
         if (!frame) return;
         if (reducedMotion.matches || document.hidden) {
             settle();
-        } else if (!returning) {
-            returning = true;
+        } else if (!returnDuration) {
+            returnDuration = returnTime;
             link.classList.remove('is-dispersing');
             start = performance.now();
             for (const dot of particles) {
@@ -142,10 +148,10 @@
             return;
         }
         const next = document.documentElement.dataset.theme || 'gofun';
-        if (frame && !returning && theme === next) return;
+        if (frame && !returnDuration && theme === next) return;
 
         theme = next;
-        returning = false;
+        returnDuration = 0;
         link.classList.add('is-in-flight', 'is-dispersing');
         positionField();
         for (const dot of particles) release(dot);
@@ -159,7 +165,7 @@
         new ResizeObserver(positionField).observe(link.parentElement);
     }
     new MutationObserver(() => {
-        if (frame && !returning) syncMotion();
+        if (frame && !returnDuration) syncMotion();
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     function finishPress() {
@@ -174,17 +180,38 @@
         if (frame) settle();
     }
 
-    function syncLinkCapability() {
+    function restoreParticles(offsets) {
+        link.classList.add('is-in-flight');
+        positionField();
+        particles.forEach((dot, index) => {
+            [dot.fromX, dot.fromY] = offsets[index];
+            place(dot, dot.fromX, dot.fromY);
+        });
+        returnDuration = historyReturnTime;
+        start = performance.now();
+        frame = requestAnimationFrame(draw);
+    }
+
+    function syncLinkCapability(event) {
         reset();
-        if (desktop.matches) {
-            link.setAttribute('href', homeHref);
-            link.setAttribute('aria-label', homeLabel);
-            hovered = !touchClick && link.matches(':hover');
-            syncMotion();
-        } else {
+        const offsets = departure;
+        departure = null;
+        if (!desktop.matches) {
             link.removeAttribute('href');
             link.removeAttribute('aria-label');
+            return;
         }
+
+        link.setAttribute('href', homeHref);
+        link.setAttribute('aria-label', homeLabel);
+        if (event?.persisted) {
+            // A restored :hover may describe the pointer on the previous page.
+            // Wait for new input before allowing another dispersion.
+            if (offsets && !document.hidden && !reducedMotion.matches) restoreParticles(offsets);
+            return;
+        }
+        hovered = !touchClick && link.matches(':hover');
+        syncMotion();
     }
 
     syncLinkCapability();
@@ -246,7 +273,9 @@
     window.addEventListener('blur', reset);
     window.addEventListener('pagehide', reset);
     window.addEventListener('pageshow', syncLinkCapability);
-    document.addEventListener('visibilitychange', reset);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) reset();
+    });
 
     // On hybrids, a physical mouse or keyboard may still use the native
     // desktop link, but a touch must never activate it.
@@ -261,6 +290,13 @@
     link.addEventListener('click', event => {
         if (touchClick || event.pointerType === 'touch') {
             event.preventDefault();
+            return;
+        }
+        // Snapshot before blur and pagehide reset the drawing. Only a cached
+        // document retains the offsets, and no storage or network is needed.
+        if (desktop.matches && frame && !event.defaultPrevented && event.button === 0
+            && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            departure = particles.map(dot => [dot.dx, dot.dy]);
         }
     });
 })();
