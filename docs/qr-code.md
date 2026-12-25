@@ -10,38 +10,61 @@ modules retain their square geometry. The three finder rings have a rounded
 outer outline and two-tone centers. Sparse data modules use the accent color.
 The QR SVG is displayed at up to 280px wide. The original 36px-wide の sits alone below the QR code with 16px of extra space beyond the quiet zone. Its fill follows the theme accent; Gofun uses the softer #b85f54 accent for both the QR and signature.
 
-On fine-pointer devices, hover or keyboard focus lifts the QR by 2px,
-fades it to opacity 0.84, and disperses its individual marks with deterministic
-particle offsets. Finder rings and their centers move together. Marks drift
-out over 650ms and return over 850ms. During dispersion they can travel
-up to four modules beyond the SVG on the top and sides. The 40px padding
-is vertical. Horizontal travel is limited by the actual space beside the
-link, with 1px reserved for rounding. The bottom allows one extra module
-to leave space for the signature. It lifts 4px without fading or dispersing. The link hit area
-stays fixed, and the resting QR geometry and palette are unchanged.
+On fine-pointer devices, hover or keyboard focus lifts the QR by 2px and
+fades it to opacity 0.84. Each encounter changes the speed, direction and
+reach of the marks. Accent dots move a little faster on average. Each finder
+ring travels with its centre. The theme sets the overall motion.
 
-On touch devices, pressing anywhere on the QR/signature area, including
-the gap, immediately starts the same effect. Holding keeps the dispersed
-state; releasing restores the artwork without navigation. Movement beyond
-10px, scrolling, a second pointer, cancellation, or loss of visibility
-cancels the press. The artwork's home link is available only on fine-pointer
-desktop layouts; touch activation is also suppressed on hybrid devices.
-The separate localized home text link remains available on all devices.
-Reduced motion skips the touch animation. Scanning is intended for the
-resting code; dispersed states cannot be relied on for scanning.
-Browser/device gesture testing remains open.
+- Gofun spreads in all directions.
+- Sakura drifts down like petals.
+- Seiji sends waves to the left and right.
+- Aitetsu spirals around the centre.
+- Sumi rises like smoke.
+
+The original SVG moves into viewport space during flight. A square reserves
+its grid slot so the link stays put. Some marks travel beyond the screen
+while others float close to the original grid. The signature lifts 4px and
+stays below the link's square. On release the marks return from their current
+positions over 230ms. At rest the animation frame loop stops, the SVG returns
+to normal flow and the original matrix, quiet zone and palette remain intact.
+
+When the artwork link takes a visitor home, the page keeps the current
+particle offsets in memory. If the browser restores the page from its
+back/forward cache, the marks gather from those positions over 960ms.
+A restored hover state alone does not restart the drift. A fresh page load
+starts with the original matrix. Reduced motion skips the return animation.
+
+On touch devices, pressing the QR, signature or gap starts the same effect.
+Releasing restores the artwork without navigation. Movement beyond 10px,
+scrolling, a second pointer, cancellation or losing visibility cancels the
+press.
+
+The static HTML includes both the artwork link and the home text link.
+As soon as the browser parses the artwork, a small inline script requests
+the QR interaction script independently of hydration. Only taps on the
+artwork are suppressed while that request is pending. Mouse and keyboard
+navigation on desktop and the separate home text link remain available.
+
+If the request fails, the temporary tap guard is removed and the artwork
+links home on all devices. With scripting disabled, the native link also
+works. After a successful load, the artwork keeps its link only for a
+fine primary pointer with hover. Touch activation is also suppressed on
+hybrid devices. Reduced motion keeps the QR still. Scan the resting code. Scanning during dispersion is unreliable.
+Browser and device gesture testing remains open.
 
 The shared header links to the QR page with の and a 13% rz suffix.
-The bounding box of の is approximately 6.5 times the area of the initial N on desktop and five times on mobile.
+The bounding box of の is approximately 6.5 times the area of the initial N on desktop.
+On narrow layouts, the wordmark starts above the middle of EN. The 26px title sits near the top edge while its full link stays in the header. The touch signature is still 45.7px wide.
 On desktop the mark descends gently from the first scroll. As the sheep enters the viewport from below, the mark accelerates along the gallery's left edge and settles 5px above the envelope centre, over the full EXTERNAL rule.
 When the left margin is narrow, the QR link shifts left and scales down just enough to clear the project text. The vertical timing stays the same.
 
 On narrow or touch-first layouts the drawing settles 4px lower within the link over the first 12px of scrolling. The mark and its QR link pass behind the preference controls on two trips.
+In a narrow desktop window, the mark slides left as it reaches the upper left corner of EN. On touch screens the card and social links still determine the shift. The background behind JP lets 15% of the stroke show through. Both language buttons keep their original hit areas.
 
-- The first follows the left margin of the business card. The link returns to the header as About Me approaches, turning earlier if the social controls need the space. It stays there through the profile and projects.
-- The second begins when the sheep reaches the header. The link pauses 16px above the visible bottom edge when space allows, then returns as About This Website approaches.
+- The first follows the left margin of the cards and social links. The approaching About Me heading turns the mark back up. The link stays at least 4px above the heading while moving, with extra space below the visible stroke. The mark stays home through the profile and projects.
+- The second begins when the sheep reaches the header. The link stays at least 16px above the bottom edge and returns before About This Website.
 
-Both directions follow the same scroll positions. Keyboard focus brings the mobile link back to the header. Pages without these sections skip the trips, and reduced motion disables all scroll effects on the mark.
+The small viewport height limits the descent and the large viewport height determines the end of the scroll range, keeping the path stable as browser controls appear and disappear. Browsers without registered CSS lengths fall back to the current viewport. Both directions follow the same scroll positions. Keyboard focus brings the mobile link back to the header. Pages without these sections skip the trips, and reduced motion disables all scroll effects on the mark.
 
 The five theme palettes are defined in public/css/qr.css. Dark themes use inverted
 polarity to keep the background transparent. Some readers do not support

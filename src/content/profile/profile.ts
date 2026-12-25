@@ -61,7 +61,7 @@ export const technicalStack = [
   ],
   [
     "Backend",
-    "PHP, Laravel, Java, Spring Boot, Spring Batch"
+    "PHP, Laravel, Java, Spring [\u00a0framework\u00a0| boot\u00a0| batch\u00a0]"
   ],
   [
     "Database",
@@ -77,6 +77,6 @@ export const technicalStack = [
   ],
   [
     "Currently Exploring",
-    "React, Next.js, Multi-Agent Development"
+    "React, Next.js, Kotlin, Multi-Agent Development"
   ]
 ] as const
