@@ -2,7 +2,7 @@ import {
   architectureConceptMarkup, nextExecutionPreviewMarkup, nuxtExecutionPreviewMarkup,
 } from '@/content/software-projects/architectureSamples'
 import {
-  byteUnitPreviewLines, combatComboClassMarkup, combatComboPolicies, combatComboResults,
+  byteUnitPreviewLines, combatComboPolicies, combatComboResults, combatComboSections,
   combatEnumPreviewMarkup, enumAbstractionsMarkup,
 } from '@/content/software-projects/enumSamples'
 import { uriCompositionMarkup, uriLegacyMarkup, uriPathQueryMarkup } from '@/content/software-projects/uriSamples'
@@ -26,7 +26,8 @@ function combatLines(markup: string) {
 
 const combatComboLines = [
   '<span class="combat-enums">' + combatLines(combatEnumPreviewMarkup) + '</span>',
-  '<span class="combat-class">' + combatLines(combatComboClassMarkup) + '</span>',
+  ...Object.entries(combatComboSections).map(([name, markup]) =>
+      '<span class="combat-class" data-combat-section="' + name + '">' + combatLines(markup) + '</span>'),
   ...combatComboPolicies.map(policy => '<span class="combat-policy">' + combatLines(policy) + '</span>'),
   codeLines('') + '<span class="combat-results">' + combatLines(combatComboResults) + '</span>',
 ].join(codeLines(''))

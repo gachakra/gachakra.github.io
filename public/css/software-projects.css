@@ -276,7 +276,7 @@
   text-overflow: ellipsis;
 }
 
-/* 狭い Card でも Preserve / Remove と得点を右端で切らずに見せる。 */
+/* 狭い Card でも Policy の違いと得点を右端で切らずに見せる。 */
 @container (max-width: 284px) {
   .combat-policy .sample-code-line,
   .combat-results .sample-code-line {
@@ -288,6 +288,11 @@
     line-height: 1.25;
   }
 
+  [data-combat-section="bonus"] .combat-indent:has(+ .syntax-type) {
+    display: none;
+  }
+
+  [data-combat-section="bonus"] .combat-indent + .syntax-type,
   .combat-policy .combat-indent + .syntax-type,
   .combat-results .syntax-variable {
     display: block;
