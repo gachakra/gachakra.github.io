@@ -12,6 +12,9 @@
     const mobile = window.matchMedia('(max-width: 768px), (hover: none), (pointer: coarse)');
     if (!contact || !address || !railX || !footerX || !footerFacebook || !footerRow) return;
 
+    const diagonalAddress = Boolean(document.querySelector('.qr-page-content'));
+    address.classList.toggle('is-diagonal', diagonalAddress);
+
     const desktop = window.matchMedia('(min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine)');
     const halfTarget = 22;
     const bottomInset = 12;
@@ -172,6 +175,16 @@
         contact.style.setProperty('--contact-mail-y', `${y}px`);
         contact.style.setProperty('--contact-mail-target-width', `${rail.width}px`);
         contact.classList.add('is-positioned');
+
+        // The QR label runs up-left, away from the rail. Project its far
+        // corner at 45° against the sticky header, ignoring entrance motion.
+        if (diagonalAddress) {
+            const pivot = y - halfTarget + address.offsetTop + address.offsetHeight;
+            const top = pivot - (address.offsetHeight + address.offsetWidth / 2) * Math.SQRT1_2;
+            const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+            contact.classList.toggle('has-address-space', Boolean(address.textContent) && top >= headerBottom + 4);
+            return;
+        }
 
         // Judge visual clearance against the X mark, not its larger hit
         // target. Use its unanimated centered height, so hovering X cannot

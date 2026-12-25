@@ -1,7 +1,8 @@
 import type { AnimationSequence } from 'motion/react'
 
-// 現在の可読範囲を Reveal し終えてから、次の範囲へ移動する。
-export function createExecutionPreviewSequence(preview: HTMLElement, code: HTMLElement): AnimationSequence | null {
+export function createExecutionPreviewSequence(
+    kind: 'nuxt' | 'next', preview: HTMLElement, code: HTMLElement,
+): AnimationSequence | null {
 
   const lineHeight = parseFloat(getComputedStyle(code).lineHeight)
   const height = code.scrollHeight
@@ -28,6 +29,29 @@ export function createExecutionPreviewSequence(preview: HTMLElement, code: HTMLE
   }
   const blockBounds = blocks.map(element => ({ element, ...bounds(element) }))
   const signalBounds = signals.map(element => ({ element, ...bounds(element) }))
+  const glow = { textShadow: ['0 0 0px currentColor', '0 0 8px currentColor', '0 0 0px currentColor'] }
+
+  // Next.js は連続して上へ流し、各 Hook が可読範囲の中央を通るときに光らせる。
+  if (kind === 'next') {
+    const speed = 28
+    const lead = 1.2
+    const duration = maxOffset / speed
+    const sequence: AnimationSequence = [
+      [code, { y: [0, 0] }, { at: 0, duration: lead }],
+    ]
+    if (maxOffset > 0) {
+      sequence.push([code, { y: [0, -maxOffset] }, { at: lead, duration, ease: 'linear' }])
+    }
+    for (const signal of signalBounds) {
+      const middle = (signal.top + signal.bottom) / 2
+      const at = Math.max(0, Math.min(lead + duration, lead + (middle - pageHeight / 2) / speed - .45))
+      sequence.push([signal.element, glow, { at, duration: .9, ease: 'easeInOut' }])
+    }
+    sequence.push([code, { y: [-maxOffset, -maxOffset] }, { at: lead + duration, duration: 1.6 }])
+    return sequence
+  }
+
+  // Nuxt は現在の可読範囲を Reveal し終えてから次の範囲へ移動する。
   const revealed = new Set<HTMLElement>()
   const highlighted = new Set<HTMLElement>()
   const clip = (end: number) => 'inset(0px 0px ' + Math.max(0, height - end) + 'px 0px)'
@@ -65,9 +89,7 @@ export function createExecutionPreviewSequence(preview: HTMLElement, code: HTMLE
     )
 
     for (const signal of visibleSignals) {
-      sequence.push([signal.element, {
-        textShadow: ['0 0 0px currentColor', '0 0 8px currentColor', '0 0 0px currentColor'],
-      }, { at: time, duration: .9, ease: 'easeInOut' }])
+      sequence.push([signal.element, glow, { at: time, duration: .9, ease: 'easeInOut' }])
       highlighted.add(signal.element)
       time += .6
     }

@@ -67,29 +67,29 @@
     transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* All offsets are in the QR's original SVG coordinate system.
-   The link box never moves; at rest every module has its original geometry. */
-.qr-code-img .qr-particle {
-    transform: translate(
-        calc(var(--qr-dx) * var(--qr-interaction)),
-        calc(var(--qr-dy) * var(--qr-interaction))
-    );
-    opacity: calc(1 - var(--qr-particle-fade) * var(--qr-interaction));
-    transition: transform calc(850ms - 200ms * var(--qr-interaction)) cubic-bezier(.2, .7, .2, 1),
-                opacity 650ms ease;
+/* Keep the original grid slot and pointer target while the artwork
+   can move past the edges of the viewport without adding scrollbars. */
+.qr-code-link.is-in-flight::before {
+    content: "";
+    width: 100%;
+    aspect-ratio: 1;
 }
 
-.qr-code-link.is-qr-pressed {
+.qr-code-link.is-in-flight > .qr-code-img {
+    position: fixed;
+    top: var(--qr-top);
+    left: var(--qr-left);
+    width: var(--qr-size);
+    z-index: 1;
+}
+
+.qr-code-link.is-dispersing {
     --qr-interaction: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .qr-page-content .qr-code-link[href]:is(:hover, :focus-visible) {
         opacity: 1;
-    }
-
-    .qr-code-link:not(.is-touch-input):is(:hover, :focus-visible) {
-        --qr-interaction: 1;
     }
 }
 
@@ -105,13 +105,9 @@
 
 @media (prefers-reduced-motion: reduce) {
     .qr-code-link > .qr-code-img,
-    .qr-code-img .qr-particle,
     .qr-signature {
+        opacity: 1;
         transition: none;
         transform: none;
-    }
-
-    .qr-code-img .qr-particle {
-        opacity: 1;
     }
 }

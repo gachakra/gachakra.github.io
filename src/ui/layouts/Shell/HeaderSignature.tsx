@@ -4,9 +4,11 @@ import { useEffect, useRef } from 'react'
 import { pageLinks } from '@/contexts/Notonza/pageLinks'
 import { NotonzaSignature } from '@/ui/components/NotonzaSignature/NotonzaSignature'
 
-// Keep the original descent timing and finish just above the envelope centre.
+// Finish just above the envelope centre.
 const footerLift = 5
-const mobileDrop = 2
+const mobileDrop = 4
+const mobileGap = 16
+const marginGap = 4
 
 function centreY(element: Element) {
   const rect = element.getBoundingClientRect()
@@ -16,6 +18,59 @@ function centreY(element: Element) {
 function ease(progress: number) {
   const t = Math.min(1, Math.max(0, progress))
   return t * t * (3 - 2 * t)
+}
+
+// Keep the QR link inside the margin without pausing the descent. Measure the
+// untransformed box so the adjustment cannot feed back into the next frame.
+function fitMargin(
+    link: HTMLElement,
+    headerLeft: number,
+    contentLeft: number,
+    progress: number,
+) {
+  const width = link.offsetWidth
+  const centre = headerLeft + link.offsetLeft
+  const room = Math.max(0, contentLeft - marginGap)
+  const size = Math.min(room, width)
+  const shift = Math.min(0, room - size / 2 - centre)
+  link.style.setProperty('--signature-shift', shift * progress + 'px')
+  link.style.setProperty('--signature-scale', String(1 - (1 - size / width) * progress))
+}
+
+// Round the join between two limits without ever crossing either one.
+// At the turn, the heading can gently push the mark back up the page.
+function softLimit(value: number, limit: number, blend: number) {
+  const overlap = Math.max(0, blend - Math.abs(value - limit))
+  return Math.min(value, limit) - overlap * overlap / (4 * blend)
+}
+
+function glide(distance: number, ramp: number) {
+  if (distance < ramp) return distance * distance / (2 * ramp)
+  return distance - ramp / 2
+}
+
+// Use the same scroll path in both directions. Slow down only near the
+// endpoints and the turn, keeping the middle of each leg at a steady pace.
+function mobileTravel(
+    passed: number,
+    remaining: number,
+    bottom: number,
+    clearance: number,
+    speed: number,
+    linkHeight: number,
+) {
+  if (passed <= 0 || remaining <= 0 || bottom <= 0 || clearance <= 0) return 0
+
+  const blend = Math.min(linkHeight, (passed + remaining) / 4, bottom / 2)
+  const down = softLimit(speed * glide(passed, blend), bottom, blend)
+  const up = softLimit(1.32 * glide(remaining, blend), clearance, blend / 2)
+  return Math.max(0, softLimit(down, up, blend))
+}
+
+// Registered CSS lengths resolve to pixels. Older engines may return the
+// original unit instead, so fall back to the current viewport in that case.
+function pixels(value: string, fallback: number) {
+  return value.endsWith('px') ? parseFloat(value) || fallback : fallback
 }
 
 export function HeaderSignature() {
@@ -28,7 +83,15 @@ export function HeaderSignature() {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const narrow = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)')
+    const mouse = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const english = header.querySelector('.language-switch [lang="en"]')
+    const card = document.querySelector('.business-card .images img')
+    const social = document.querySelector('.card-social .icon-list')
+    const about = document.querySelector('.about-me h2')
     const gallery = document.querySelector('.some-doodle-works .mm-columns')
+    const projects = document.querySelector('.software-projects')
+    const colophon = document.querySelector('.about-website')
+    const viewport = window.visualViewport
     const contact = document.querySelector('.contact-mail')
     const ruleLabel = document.querySelector('.footer-social-title')
     let frame = 0
@@ -38,41 +101,88 @@ export function HeaderSignature() {
       const scroll = Math.max(0, window.scrollY)
       if (reduced.matches || !scroll) {
         link.style.removeProperty('--signature-drop')
-        return
-      }
-
-      if (narrow.matches) {
-        // Add headroom as the header crosses the 12px top padding on phones.
-        link.style.setProperty('--signature-drop', mobileDrop * ease(scroll / 12) + 'px')
+        link.style.removeProperty('--signature-travel')
+        link.style.removeProperty('--signature-shift')
+        link.style.removeProperty('--signature-scale')
         return
       }
 
       const bar = header.getBoundingClientRect()
+      const root = document.documentElement
+      const remaining = Math.max(0, root.scrollHeight - root.clientHeight - scroll)
+
+      if (narrow.matches) {
+        // The browser bars move independently of the page on phones. Use
+        // the smaller height for clearance and the larger one for the last
+        // reachable scroll position, so neither leg changes as the bars move.
+        const style = getComputedStyle(link)
+        const small = pixels(style.getPropertyValue('--signature-small-height'), root.clientHeight)
+        const large = pixels(style.getPropertyValue('--signature-large-height'), root.clientHeight)
+        const linkHeight = link.offsetHeight
+        const height = Math.min(small, viewport?.height ?? root.clientHeight)
+        const bottom = height - linkHeight - mobileGap
+        const aboutTop = about?.getBoundingClientRect().top ?? 0
+        let travel = 0
+        let margin = root.clientWidth
+        if (card && aboutTop > bar.bottom) {
+          const icons = social?.getBoundingClientRect()
+          margin = Math.min(card.getBoundingClientRect().left, icons?.left ?? root.clientWidth)
+          // The link already extends below the visible ink of the signature.
+          const clearance = aboutTop - linkHeight - 4
+          travel = mobileTravel(scroll, aboutTop - bar.bottom, bottom, clearance, .94, linkHeight)
+        } else if (gallery && colophon) {
+          const passed = bar.bottom - gallery.getBoundingClientRect().top
+          const toEnd = root.scrollHeight - large - scroll
+          const clearance = colophon.getBoundingClientRect().top - linkHeight - mobileGap
+          travel = mobileTravel(passed, toEnd, bottom, clearance, 1.3, linkHeight)
+        }
+        // On narrow desktop windows the cards can leave a much wider gutter.
+        // Let EN guide the mark left as the small rz reaches its top corner.
+        if (mouse.matches && english && travel > 0) {
+          const button = english.getBoundingClientRect()
+          if (button.height > 0) {
+            const hit = button.top - bar.top - button.height
+            const push = ease((travel - hit) / (button.height / 2))
+            const edge = bar.left + link.offsetLeft + link.offsetWidth / 2 + marginGap
+            margin = Math.min(margin, edge + (button.left - edge) * push)
+          }
+        }
+        fitMargin(link, bar.left, margin, ease(travel / Math.max(1, bar.height - linkHeight)))
+        // Add headroom as the header crosses the 12px top padding on phones.
+        link.style.setProperty('--signature-drop', mobileDrop * ease(scroll / 12) + 'px')
+        link.style.setProperty('--signature-travel', travel + 'px')
+        return
+      }
+
+      link.style.removeProperty('--signature-travel')
       const origin = bar.top + bar.height / 2 - 4
-      const limit = document.documentElement.scrollHeight - document.documentElement.clientHeight
-      const remaining = Math.max(0, limit - scroll)
       const atHeader = origin + Math.min(scroll, 20)
       let y = atHeader
 
-      if (limit > 0 && contact?.classList.contains('is-positioned') && ruleLabel) {
-        // Project the existing EXTERNAL rule to the last scroll position. At the end
-        // use the actual envelope centre, including its clearance on short screens.
+      if (gallery && contact?.classList.contains('is-positioned') && ruleLabel) {
+        // Start immediately. Blend in the faster leg when the sheep enters
+        // from below, keeping the velocity continuous across that boundary.
+        const approach = .30 * scroll / (scroll + remaining)
+        const passed = Math.max(0, Math.min(scroll, root.clientHeight - gallery.getBoundingClientRect().top))
+        const acceleration = passed > 0 ? ease(passed / (passed + remaining)) : 0
+        const progress = approach + (1 - approach) * acceleration
         const envelope = centreY(contact)
         const line = centreY(ruleLabel) - remaining
         const stop = Math.min(envelope, Math.max(envelope - remaining, line))
-        const galleryStart = gallery ? scroll + gallery.getBoundingClientRect().top - bar.height : 0
-        // Leave enough scroll distance for the descent even if the whole
-        // gallery and footer fit on a tall monitor.
-        const runway = Math.max(bar.height, stop - atHeader)
-        const start = Math.max(0, Math.min(galleryStart, limit - runway))
-
-        // Reach the gallery on its left edge, then settle over the uncut rule.
-        if (start > 0) {
-          y += (bar.bottom - atHeader) * ease((scroll - Math.max(0, start - 120)) / Math.min(120, start))
-        }
-        y += (stop - footerLift - y) * ease((scroll - start) / (limit - start))
+        y += (stop - footerLift - atHeader) * progress
       }
 
+      // Slide into the available gutter before the project text reaches the
+      // mark, then regain the gallery axis once the links have passed.
+      if (projects) {
+        const section = projects.getBoundingClientRect()
+        const gap = Math.max(section.top - y, y - section.bottom)
+        const contentLeft = section.left + parseFloat(getComputedStyle(projects).paddingLeft)
+        fitMargin(link, bar.left, contentLeft, ease(1.5 - gap / link.offsetHeight))
+      } else {
+        link.style.removeProperty('--signature-shift')
+        link.style.removeProperty('--signature-scale')
+      }
       link.style.setProperty('--signature-drop', (y - origin) + 'px')
     }
 
@@ -88,14 +198,19 @@ export function HeaderSignature() {
     const resize = new ResizeObserver(schedule)
     resize.observe(document.body)
     resize.observe(header)
+    if (card) resize.observe(card)
+    if (about) resize.observe(about)
     if (gallery) resize.observe(gallery)
+    if (colophon) resize.observe(colophon)
 
     update()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('pageshow', schedule)
     window.addEventListener('resize', schedule)
+    viewport?.addEventListener('resize', schedule)
     reduced.addEventListener('change', schedule)
     narrow.addEventListener('change', schedule)
+    mouse.addEventListener('change', schedule)
 
     return () => {
       cancelAnimationFrame(frame)
@@ -104,8 +219,10 @@ export function HeaderSignature() {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('pageshow', schedule)
       window.removeEventListener('resize', schedule)
+      viewport?.removeEventListener('resize', schedule)
       reduced.removeEventListener('change', schedule)
       narrow.removeEventListener('change', schedule)
+      mouse.removeEventListener('change', schedule)
     }
   }, [])
 
