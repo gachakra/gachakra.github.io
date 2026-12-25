@@ -104,6 +104,14 @@
   .sample-replay {
     display: none;
   }
+
+  /* 再生中に設定が切り替わっても、Motion の最後の描画で静止表示を隠さない。 */
+  .sample-preview * {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
 }
 
 .sample-card {
@@ -200,6 +208,38 @@
 .sample-code-line {
   display: block;
   min-height: 1.5em;
+}
+
+/* キー入力で行幅が変わらないように、折り返しは意味のまとまりごとに決める。 */
+.byte-line {
+  display: flex;
+  flex-wrap: wrap;
+  padding-inline-end: .8ch;
+  font-variant-ligatures: none;
+}
+
+.byte-part {
+  position: relative;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .byte-part > span {
+    display: block;
+    clip-path: inset(0 calc(100% - var(--typed, 100%)) 0 0);
+  }
+
+  .byte-part::after {
+    content: "";
+    position: absolute;
+    top: .2em;
+    left: var(--typed, 100%);
+    width: .72ch;
+    height: 1.1em;
+    background: var(--theme-sample-accent);
+    opacity: var(--caret, 0);
+    pointer-events: none;
+  }
 }
 
 /* Block の領域を固定し、Code 内の空行と Preview の Clipping を維持する。 */

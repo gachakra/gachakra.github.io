@@ -8,14 +8,17 @@ The transparent viewBox includes a four-module quiet zone on all sides.
 The data modules are rounded rectangles; timing, format and alignment
 modules retain their square geometry. The three finder rings have a rounded
 outer outline and two-tone centers. Sparse data modules use the accent color.
-The QR SVG is displayed at up to 280px wide. The signature の is a 36px-wide vector trace of the approved reference artwork, outside the quiet zone with 16px additional spacing. Its fill follows the theme accent; Gofun uses the softer #b85f54 accent for both the QR and signature.
+The QR SVG is displayed at up to 280px wide. The original 36px-wide の sits alone below the QR code with 16px of extra space beyond the quiet zone. Its fill follows the theme accent; Gofun uses the softer #b85f54 accent for both the QR and signature.
 
 On fine-pointer devices, hover or keyboard focus lifts the QR by 2px,
 fades it to opacity 0.84, and disperses its individual marks with deterministic
 particle offsets. Finder rings and their centers move together. Marks drift
-out over 650ms and return over 850ms, staying inside the transparent SVG
-viewBox. The signature lifts 4px without fading or dispersing; the link hit
-area stays fixed. The resting QR geometry and palette are unchanged.
+out over 650ms and return over 850ms. During dispersion they can travel
+up to four modules beyond the SVG on the top and sides. The 40px padding
+is vertical. Horizontal travel is limited by the actual space beside the
+link, with 1px reserved for rounding. The bottom allows one extra module
+to leave space for the signature. It lifts 4px without fading or dispersing. The link hit area
+stays fixed, and the resting QR geometry and palette are unchanged.
 
 On touch devices, pressing anywhere on the QR/signature area, including
 the gap, immediately starts the same effect. Holding keeps the dispersed
@@ -28,7 +31,19 @@ Reduced motion skips the touch animation. Scanning is intended for the
 resting code; dispersed states cannot be relied on for scanning.
 Browser/device gesture testing remains open.
 
-The five theme palettes are defined in css/qr.css. Dark themes use inverted
+The shared header links to the QR page with の and a 13% rz suffix.
+The bounding box of の is approximately 6.5 times the area of the initial N on desktop and five times on mobile.
+On desktop the mark descends gently from the first scroll. As the sheep enters the viewport from below, the mark accelerates along the gallery's left edge and settles 5px above the envelope centre, over the full EXTERNAL rule.
+When the left margin is narrow, the QR link shifts left and scales down just enough to clear the project text. The vertical timing stays the same.
+
+On narrow or touch-first layouts the drawing settles 4px lower within the link over the first 12px of scrolling. The mark and its QR link pass behind the preference controls on two trips.
+
+- The first follows the left margin of the business card. The link returns to the header as About Me approaches, turning earlier if the social controls need the space. It stays there through the profile and projects.
+- The second begins when the sheep reaches the header. The link pauses 16px above the visible bottom edge when space allows, then returns as About This Website approaches.
+
+Both directions follow the same scroll positions. Keyboard focus brings the mobile link back to the header. Pages without these sections skip the trips, and reduced motion disables all scroll effects on the mark.
+
+The five theme palettes are defined in public/css/qr.css. Dark themes use inverted
 polarity to keep the background transparent. Some readers do not support
 inverted QR; switch to a light theme if scanning fails.
 

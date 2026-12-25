@@ -4,9 +4,15 @@
     if (!link || !modules) return;
 
     // Derive stable particle offsets from the existing QR geometry.
-    // Never change the encoded matrix; finder rings and centers move as
-    // one mark. Bound the drift inside the transparent SVG viewBox.
+    // Finder rings and centers move together. Allow just one extra module
+    // towards the signature, which lifts into the gap.
+    const side = 29;
+    const quietZone = 4;
+    const maxMargin = quietZone + 4;
+    const bottomMargin = quietZone + 1;
+    const spread = 1.6;
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const horizontalOffsets = [];
     for (const mark of modules.children) {
         const finder = mark.classList.contains('qr-particle-finder');
         const rect = finder ? mark.querySelector('.qr-finder') : mark;
@@ -18,13 +24,34 @@
         const cx = x + width / 2;
         const cy = y + height / 2;
         const seed = Math.sin(cx * 139.3 + cy * 48.7);
-        const dx = clamp((cx - 14.5) * .28 + seed * 2.7, -3.5 - x, 32.5 - x - width);
-        const dy = clamp((cy - 14.5) * .25 + Math.cos(cx * 27 + cy * 11) * 2.5,
-            -3.5 - y, 32.5 - y - height);
-        mark.style.setProperty('--qr-dx', `${dx.toFixed(3)}px`);
+        const dx = ((cx - side / 2) * .28 + seed * 2.7) * spread;
+        horizontalOffsets.push({ mark, x, width, dx });
+        const dy = clamp(((cy - side / 2) * .25 + Math.cos(cx * 27 + cy * 11) * 2.5) * spread,
+            -maxMargin - y, side + bottomMargin - y - height);
         mark.style.setProperty('--qr-dy', `${dy.toFixed(3)}px`);
         mark.style.setProperty('--qr-particle-fade', (.02 + (1 - Math.abs(seed)) * .20).toFixed(3));
         mark.classList.add('qr-particle');
+    }
+
+    // The 40px padding is vertical only. Measure the fixed link, not the
+    // moving particles, and leave one CSS pixel for subpixel rounding.
+    function fitHorizontalTravel() {
+        const { left, right, width } = link.getBoundingClientRect();
+        if (!width) return;
+        const room = Math.min(left, document.documentElement.clientWidth - right);
+        const moduleWidth = width / (side + 2 * quietZone);
+        const margin = Math.min(maxMargin, quietZone + Math.max(0, room - 1) / moduleWidth);
+        for (const { mark, x, width: markWidth, dx } of horizontalOffsets) {
+            const offset = clamp(dx, -margin - x, side + margin - x - markWidth);
+            mark.style.setProperty('--qr-dx', `${offset.toFixed(3)}px`);
+        }
+    }
+
+    fitHorizontalTravel();
+    if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(fitHorizontalTravel).observe(link.parentElement);
+    } else {
+        window.addEventListener('resize', fitHorizontalTravel);
     }
 
     // The QR, signature and gap share one stable interaction area.

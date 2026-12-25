@@ -39,6 +39,7 @@
     display: block;
     width: 100%;
     height: auto;
+    overflow: visible;
     fill: var(--qr-primary);
     pointer-events: none;
     transform: translateY(calc(-2px * var(--qr-interaction)));

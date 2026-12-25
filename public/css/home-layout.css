@@ -24,6 +24,87 @@
     pointer-events: none;
 }
 
+/* Reserve space for the mark without changing the header origin used by
+   profile-alignment.js. Keep the title and the preferences on their own axes. */
+.site-header h1 {
+  margin-inline-start: max(0px, calc(50% - 40vw), calc(50% - 50vw + 104px));
+}
+
+/* Match the 90vw gallery, including the scrollbar on desktop. The signature's
+   centre excludes the small rz. Its visible area is based on the N's 19.5 × 23px box. */
+.header-signature {
+  --signature-width: 59.55px;
+  position: absolute;
+  left: calc(50% - 45vw);
+  top: calc(50% - 4px);
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 50px;
+  color: var(--qr-accent);
+  transform: translate(calc(-50% + var(--signature-shift, 0px)), calc(-50% + var(--signature-drop, 0px)))
+      scale(var(--signature-scale, 1));
+}
+
+.header-signature-mark {
+  display: block;
+  width: var(--signature-width);
+  height: auto;
+  pointer-events: none;
+  overflow: visible;
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .site-header h1 {
+    margin-inline-start: clamp(70px, calc(23vw - 12px), 92px);
+  }
+
+  /* Move the QR link with the mark through the gallery. Only the small
+     adjustment within the header is independent of the tap target. */
+  .header-signature {
+    --signature-width: 42.43px;
+    top: 0;
+    left: 23px;
+    width: 58px;
+    height: 58px;
+    align-items: start;
+    transform: translate(calc(-50% + var(--signature-shift, 0px)), var(--signature-travel, 0px))
+        scale(var(--signature-scale, 1));
+  }
+
+  .header-signature:focus-visible {
+    transform: translateX(-50%);
+  }
+
+  /* Let the mark pass behind the controls, keeping JP/EN tappable. */
+  .site-header > .site-preferences {
+    position: relative;
+    z-index: 1;
+    background: var(--theme-page-background);
+  }
+
+  .header-signature-mark {
+    margin-top: 4px;
+    transform: translateY(var(--signature-drop, 0px));
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .header-signature {
+    --signature-width: 45.7px;
+    height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-signature {
+    --signature-drop: 0px !important;
+    --signature-travel: 0px !important;
+    --signature-shift: 0px !important;
+    --signature-scale: 1 !important;
+  }
+}
+
 /* Keep the linked wordmark's existing color and typography. */
 .site-title-link {
     display: inline-block;

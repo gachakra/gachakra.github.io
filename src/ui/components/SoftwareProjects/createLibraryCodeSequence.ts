@@ -1,9 +1,9 @@
 import type { AnimationSequence } from 'motion/react'
 import type { SamplePreviewKind } from './samplePreviews'
 
-type LibraryCodeKind = Extract<SamplePreviewKind, 'byte-unit' | 'file-permission' | 'uri-route-comparison' | 'uri-overlay'>
+type LibraryCodeKind = Extract<SamplePreviewKind, 'byte-unit' | 'combat-combo' | 'uri-legacy' | 'uri-path-query'>
 
-// 短い PHP Sample でも、表示領域から外れた行は読み進める際に Scroll させる。
+// PHP Sample は表示領域から外れた行を読み進める際に Scroll させる。
 export function createLibraryCodeSequence(
     kind: LibraryCodeKind, preview: HTMLElement, code: HTMLElement,
 ): AnimationSequence | null {
@@ -12,15 +12,16 @@ export function createLibraryCodeSequence(
   const lineHeight = parseFloat(getComputedStyle(code).lineHeight)
   const height = code.scrollHeight
   // 既存の下端 Mask (78%) の不透明部分を可読範囲として扱う。
-  const readableHeight = Math.floor(preview.clientHeight * .78 / lineHeight) * lineHeight
+  const pageLines = Math.floor(preview.clientHeight * .78 / lineHeight)
+  const readableHeight = pageLines * lineHeight
   if (!lines.length || !Number.isFinite(readableHeight) || lineHeight <= 0 || readableHeight < lineHeight || height <= 0) {
     return null
   }
 
   const maxOffset = Math.max(0, height - readableHeight)
 
-  // Overlay は個別の強調を行わず、Code 全体を下から一定速度で流す。
-  if (kind === 'uri-overlay') {
+  // Path / Query は個別の強調を行わず、Code 全体を下から一定速度で流す。
+  if (kind === 'uri-path-query') {
     const start = preview.clientHeight
     const duration = (start + maxOffset) / 32
 
@@ -31,89 +32,110 @@ export function createLibraryCodeSequence(
     ]
   }
 
+  // CombatCombo は入力から Policy の指定と結果までを連続して見せる。
+  if (kind === 'combat-combo') {
+    const duration = maxOffset / 40
+
+    return [
+      [code, { y: [0, 0] }, { at: 0, duration: .85 }],
+      [code, { y: [0, -maxOffset] }, { at: .85, duration, ease: 'linear' }],
+      [code, { y: [-maxOffset, -maxOffset] }, { at: .85 + duration, duration: 2 }],
+    ]
+  }
+
   const sequence: AnimationSequence = [
     [code, { y: [0, 0] }, { at: 0, duration: .01 }],
   ]
   let time = .01
   let offset = 0
 
-  function follow(index: number) {
-    if ((index + 1) * lineHeight <= offset + readableHeight + .5) {
-      return
-    }
-    const overlap = readableHeight >= 2 * lineHeight ? 1 : 0
-    const next = Math.min(maxOffset, Math.max(offset, (index - overlap) * lineHeight))
-    if (next > offset) {
-      sequence.push([code, { y: [-offset, -next] }, { at: time, duration: .55, ease: 'easeInOut' }])
-      offset = next
-      time += .55
-    }
-  }
-
-  function highlight(elements: HTMLElement[], duration: number) {
-    if (elements.length) {
-      sequence.push([elements, { textShadow: ['0 0 0px currentColor', '0 0 6px currentColor', '0 0 0px currentColor'] },
-        { at: time, duration, ease: 'easeInOut' }])
-    }
-  }
-
-  if (kind === 'byte-unit') {
-    // Bit shift の増加に合わせて行を順に出し、数値を短く光らせる。
+  // Legacy URIs は可読範囲内で一行ずつ表示する。空行で区切れる場合は
+  // 呼び出しと結果を一緒に残し、読み終えるまで次の範囲に送らない。
+  if (kind === 'uri-legacy') {
     sequence.push([lines, { opacity: [0, 0] }, { at: 0, duration: .01 }])
-    lines.forEach((line, index) => {
-      follow(index)
-      sequence.push([line, { opacity: [0, 1] }, { at: time, duration: .26 }])
-      time += .26
-      const numbers = Array.from(line.querySelectorAll<HTMLElement>('.syntax-number'))
-      if (numbers.length) {
-        highlight(numbers, .42)
-        time += .42
+    let first = 0
+    while (first < lines.length) {
+      let next = Math.min(first + pageLines, lines.length)
+      if (lines[next]?.textContent === '') {
+        next++
+      } else if (next < lines.length) {
+        for (let row = next - 1; row > first; row--) {
+          if (!lines[row].textContent?.trim()) {
+            next = row + 1
+            break
+          }
+        }
       }
-      time += .08
-    })
-  }
-  else if (kind === 'file-permission') {
-    // 定義を残したまま、READ / WRITE と EXECUTE の選択を交互に見せる。
-    const granted = lines.slice(1, 3)
-    const denied = lines.slice(3, 4)
-    follow(2)
-    sequence.push([denied, { opacity: [1, .32] }, { at: time, duration: .3 }])
-    highlight(granted, .95)
-    time += 1.05
-    follow(3)
-    sequence.push([denied, { opacity: [.32, 1] }, { at: time, duration: .3 }])
-    sequence.push([granted, { opacity: [1, .32] }, { at: time, duration: .3 }])
-    highlight(denied, .95)
-    time += 1.05
-    sequence.push([granted, { opacity: [.32, 1] }, { at: time, duration: .3 }])
-    time += .3
-    lines.forEach((line, index) => {
-      if (index < 6 || !line.textContent?.trim()) {
-        return
+
+      const start = time
+      for (const line of lines.slice(first, next)) {
+        if (line.textContent?.trim()) {
+          sequence.push([line, { opacity: [0, 1] }, { at: time, duration: .26, ease: 'easeOut' }])
+          time += .34
+        } else {
+          time += .16
+        }
       }
-      follow(index)
-      highlight([line], .8)
-      time += .85
-    })
-  }
-  else if (kind === 'uri-route-comparison') {
-    // 入力の二つの URI を先に示し、比較式を横方向の Wipe で順に追加する。
-    const assertions = lines.slice(4)
-    sequence.push([assertions, { clipPath: ['inset(0 100% 0 0)', 'inset(0 100% 0 0)'] }, { at: 0, duration: .01 }])
-    follow(2)
-    highlight(lines.slice(0, 2), .9)
-    time += 1.05
-    assertions.forEach((line, index) => {
-      follow(index + 4)
-      sequence.push([line, { clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] },
-        { at: time, duration: .52, ease: 'easeOut' }])
-      time += .52
-      highlight(Array.from(line.querySelectorAll<HTMLElement>('.syntax-function')).slice(1, 2), .65)
-      time += .8
-    })
+
+      const last = next === lines.length
+      time += last ? 2 : .85
+      sequence.push([code, { y: [-offset, -offset] }, { at: start, duration: time - start }])
+      if (last) {
+        break
+      }
+      const target = Math.min(maxOffset, next * lineHeight)
+      sequence.push([code, { y: [-offset, -target] }, { at: time, duration: .65, ease: 'easeInOut' }])
+      time += .65
+      first = next
+      offset = target
+    }
+    return sequence
   }
 
-  // 末尾を読める状態で一呼吸置く。Repeat と静的表示への復帰は呼出側。
-  sequence.push([code, { y: [-offset, -offset] }, { at: time, duration: .85 }])
+  // ByteUnit は等幅の ASCII。HTML Entity も画面上の一文字として数える。
+  // 途中で改行したときは、入力する断片の実際の位置まで Code を送る。
+  const top = code.getBoundingClientRect().top
+  const parts = Array.from(code.querySelectorAll<HTMLElement>('.byte-part'))
+  if (!parts.length) {
+    return null
+  }
+
+  for (const part of parts) {
+    const text = part.textContent ?? ''
+    const length = text.length
+    if (!length) {
+      continue
+    }
+
+    const rect = part.getBoundingClientRect()
+    const next = Math.min(maxOffset, rect.bottom - top - readableHeight)
+    if (next > offset + .5) {
+      sequence.push([code, { y: [-offset, -next] }, { at: time, duration: .32, ease: 'easeInOut' }])
+      time += .32
+      offset = next
+    }
+
+    // インデントはまとめて進め、カーソルと文字を同じ Timeline で制御する。
+    const indent = length - text.trimStart().length
+    const count = length - indent
+    const duration = Math.max(.07, count * .046)
+    const pause = text.endsWith(';') ? .38 : part.nextElementSibling ? 0 : .18
+    const ease = (t: number) => (indent + Math.floor(t * count)) / length
+
+    sequence.push([part, { '--typed': ['0%', '100%'] }, { at: time, duration, ease }])
+    sequence.push([part, { '--caret': [0, 1, 1, 0] }, {
+      at: time, duration: duration + pause, times: [0, .02, .98, 1], ease: 'linear',
+    }])
+    time += duration
+
+    const numbers = Array.from(part.querySelectorAll<HTMLElement>('.syntax-number'))
+    if (numbers.length) {
+      sequence.push([numbers, { textShadow: ['0 0 0px currentColor', '0 0 6px currentColor', '0 0 0px currentColor'] },
+        { at: time, duration: pause, ease: 'easeInOut' }])
+    }
+    time += pause
+  }
+
+  sequence.push([code, { y: [-offset, -offset] }, { at: time, duration: 1.5 }])
   return sequence
 }
