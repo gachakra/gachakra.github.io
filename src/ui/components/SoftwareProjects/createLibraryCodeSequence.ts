@@ -49,33 +49,46 @@ export function createLibraryCodeSequence(
   let time = .01
   let offset = 0
 
-  // Legacy URIs は空行で区切られた処理ごとに一拍置く。
-  // 一つの処理が収まらないときだけ、表示できる行数で分割する。
+  // Legacy URIs は可読範囲内で一行ずつ表示する。空行で区切れる場合は
+  // 呼び出しと結果を一緒に残し、読み終えるまで次の範囲に送らない。
   if (kind === 'uri-legacy') {
+    sequence.push([lines, { opacity: [0, 0] }, { at: 0, duration: .01 }])
     let first = 0
-    while (offset < maxOffset) {
-      const end = first + pageLines
-      let next = end
-      for (let row = end; row > first; row--) {
-        if (!lines[row - 1]?.textContent?.trim()) {
-          next = row
-          break
-        }
-      }
+    while (first < lines.length) {
+      let next = Math.min(first + pageLines, lines.length)
       if (lines[next]?.textContent === '') {
         next++
+      } else if (next < lines.length) {
+        for (let row = next - 1; row > first; row--) {
+          if (!lines[row].textContent?.trim()) {
+            next = row + 1
+            break
+          }
+        }
       }
 
+      const start = time
+      for (const line of lines.slice(first, next)) {
+        if (line.textContent?.trim()) {
+          sequence.push([line, { opacity: [0, 1] }, { at: time, duration: .26, ease: 'easeOut' }])
+          time += .34
+        } else {
+          time += .16
+        }
+      }
+
+      const last = next === lines.length
+      time += last ? 2 : .85
+      sequence.push([code, { y: [-offset, -offset] }, { at: start, duration: time - start }])
+      if (last) {
+        break
+      }
       const target = Math.min(maxOffset, next * lineHeight)
-      const hold = Math.min(2.2, .75 + (next - first) * .2)
-      sequence.push([code, { y: [-offset, -offset] }, { at: time, duration: hold }])
-      time += hold
       sequence.push([code, { y: [-offset, -target] }, { at: time, duration: .65, ease: 'easeInOut' }])
       time += .65
       first = next
       offset = target
     }
-    sequence.push([code, { y: [-offset, -offset] }, { at: time, duration: 2 }])
     return sequence
   }
 
