@@ -68,25 +68,34 @@ export const byteUnitPreviewLines = [
   ],
 ] as const
 
-// v4.0.0 README の二つのコードブロックを結合した抜粋。Enum 定義は Dialog のみに掲載する。
-const combatComboEnumDefinitionsMarkup = `<span class="syntax-keyword">enum</span> <span class="syntax-type">Attack</span> {
-    <span class="syntax-keyword">case</span> <span class="syntax-type">Punch</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">Kick</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">Slash</span>;
+// v4.0.0 README の二つのコードブロックを結合した抜粋。
+// Preview は同じ位置の case を対にして表示し、Dialog では一行ずつ読める形を保つ。
+const combatEnums = [
+  { name: 'Attack', cases: ['Punch', 'Kick', 'Slash'] },
+  { name: 'Skill', cases: ['Dash', 'Jump', 'Guard'] },
+] as const
+
+function combatEnumDefinitions(view: 'preview' | 'dialog') {
+  return combatEnums.map(({ name, cases }) => {
+    const declarations = cases.map((value, index) => {
+      const code = `<span class="syntax-keyword">case</span> <span class="syntax-type">${value}</span>;`
+      return view === 'preview' ? `<span data-combat-case="${index}">${code}</span>` : code
+    })
+    const body = declarations.join(view === 'preview' ? ' ' : '\n    ')
+    return `<span class="syntax-keyword">enum</span> <span class="syntax-type">${name}</span> {
+    ${body}
+}`
+  }).join(view === 'preview' ? '\n' : '\n\n')
 }
 
-<span class="syntax-keyword">enum</span> <span class="syntax-type">Skill</span> {
-    <span class="syntax-keyword">case</span> <span class="syntax-type">Dash</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">Jump</span>;
-    <span class="syntax-keyword">case</span> <span class="syntax-type">Guard</span>;
-}`
-
-export const combatComboPreviewMarkup = `<span class="syntax-keyword">final</span> <span class="syntax-keyword">readonly</span> <span class="syntax-keyword">class</span> <span class="syntax-type">CombatCombo</span> <span class="syntax-keyword">extends</span> <span class="syntax-type">EnumComposite</span> {
+export const combatEnumPreviewMarkup = combatEnumDefinitions('preview')
+export const combatComboSections = {
+  intro: `<span class="syntax-keyword">final</span> <span class="syntax-keyword">readonly</span> <span class="syntax-keyword">class</span> <span class="syntax-type">CombatCombo</span> <span class="syntax-keyword">extends</span> <span class="syntax-type">EnumComposite</span> {
     <span class="syntax-keyword">use</span> <span class="syntax-type">InheritedCompositeFactories</span>;
 
-    <span class="syntax-comment">// ...</span>
+    <span class="syntax-comment">// ...</span>`,
 
-    <span class="syntax-keyword">private</span> <span class="syntax-keyword">function</span> <span class="syntax-function">sequenceBonus</span>(): <span class="syntax-keyword">int</span> {
+  sequenceBonus: `    <span class="syntax-keyword">private</span> <span class="syntax-keyword">function</span> <span class="syntax-function">sequenceBonus</span>(): <span class="syntax-keyword">int</span> {
         <span class="syntax-keyword">return</span> <span class="syntax-keyword">match</span> (<span class="syntax-variable">$this</span>-&gt;<span class="syntax-function">unwrap</span>()) {
             [<span class="syntax-type">Attack</span>::<span class="syntax-type">Punch</span>, <span class="syntax-type">Attack</span>::<span class="syntax-type">Kick</span>]                             =&gt;   <span class="syntax-number">350</span>,
             [<span class="syntax-type">Attack</span>::<span class="syntax-type">Kick</span>, <span class="syntax-type">Attack</span>::<span class="syntax-type">Punch</span>]                             =&gt;   <span class="syntax-number">720</span>,
@@ -95,9 +104,9 @@ export const combatComboPreviewMarkup = `<span class="syntax-keyword">final</spa
             [<span class="syntax-type">Attack</span>::<span class="syntax-type">Punch</span>, <span class="syntax-type">Skill</span>::<span class="syntax-type">Dash</span>, <span class="syntax-type">Attack</span>::<span class="syntax-type">Kick</span>, <span class="syntax-type">Attack</span>::<span class="syntax-type">Punch</span>] =&gt; <span class="syntax-number">8_650</span>,
             <span class="syntax-keyword">default</span>                                                   =&gt;     <span class="syntax-number">0</span>,
         };
-    }
+    }`,
 
-    <span class="syntax-keyword">private</span> <span class="syntax-keyword">function</span> <span class="syntax-function">combinationBonus</span>(): <span class="syntax-keyword">int</span> {
+  combinationBonus: `    <span class="syntax-keyword">private</span> <span class="syntax-keyword">function</span> <span class="syntax-function">combinationBonus</span>(): <span class="syntax-keyword">int</span> {
         <span class="syntax-keyword">return</span> <span class="syntax-keyword">match</span> (<span class="syntax-keyword">true</span>) {
             <span class="syntax-variable">$this</span>-&gt;<span class="syntax-function">equalsIgnoringOrder</span>(<span class="syntax-type">EnumComposite</span>::<span class="syntax-function">of</span>(
                 <span class="syntax-type">Attack</span>::<span class="syntax-type">Punch</span>, <span class="syntax-type">Skill</span>::<span class="syntax-type">Dash</span>, <span class="syntax-type">Attack</span>::<span class="syntax-type">Kick</span>, <span class="syntax-type">Attack</span>::<span class="syntax-type">Punch</span>,
@@ -109,44 +118,51 @@ export const combatComboPreviewMarkup = `<span class="syntax-keyword">final</spa
 
             <span class="syntax-keyword">default</span> =&gt; <span class="syntax-number">0</span>,
         };
-    }
+    }`,
 
-    <span class="syntax-keyword">public</span> <span class="syntax-keyword">function</span> <span class="syntax-function">bonus</span>(): <span class="syntax-keyword">int</span> {
+  bonus: `    <span class="syntax-keyword">public</span> <span class="syntax-keyword">function</span> <span class="syntax-function">bonus</span>(): <span class="syntax-keyword">int</span> {
         <span class="syntax-keyword">return</span> <span class="syntax-keyword">match</span> (<span class="syntax-variable">$this</span>-&gt;<span class="syntax-function">orderPolicy</span>()) {
             <span class="syntax-type">CompositeOrder</span>::<span class="syntax-type">Sensitive</span>   =&gt; <span class="syntax-variable">$this</span>-&gt;<span class="syntax-function">sequenceBonus</span>(),
             <span class="syntax-type">CompositeOrder</span>::<span class="syntax-type">Insensitive</span> =&gt; <span class="syntax-variable">$this</span>-&gt;<span class="syntax-function">combinationBonus</span>(),
         };
-    }
+    }`,
 
-    <span class="syntax-comment">// ...</span>
-}
+  classEnd: `    <span class="syntax-comment">// ...</span>
+}`,
 
-<span class="syntax-variable">$actions</span> = [
+  actions: `<span class="syntax-variable">$actions</span> = [
     <span class="syntax-type">Attack</span>::<span class="syntax-type">Punch</span>,
     <span class="syntax-type">Skill</span>::<span class="syntax-type">Dash</span>,
     <span class="syntax-type">Attack</span>::<span class="syntax-type">Kick</span>,
     <span class="syntax-type">Attack</span>::<span class="syntax-type">Punch</span>,
-];
+];`,
 
-<span class="syntax-variable">$dashFinisher</span> = <span class="syntax-type">CombatCombo</span>::<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);
+  dashFinisher: `<span class="syntax-variable">$dashFinisher</span> = <span class="syntax-type">CombatCombo</span>::<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);`,
+}
 
-<span class="syntax-comment">// Freestyle: perform the chosen actions in any order, including every repeated action.</span>
+export const combatComboPolicies = [
+  `<span class="syntax-comment">// Freestyle: perform the chosen actions in any order, including every repeated action.</span>
 <span class="syntax-variable">$freestyleCombo</span> = <span class="syntax-type">CombatCombo</span>::<span class="syntax-function">as</span>(
     <span class="syntax-type">CompositeOrder</span>::<span class="syntax-type">Insensitive</span>,
     <span class="syntax-type">CompositeDuplicates</span>::<span class="syntax-type">Preserve</span>,
-)-&gt;<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);
+)-&gt;<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);`,
 
-<span class="syntax-comment">// Variety: reward distinct action types rather than repetitions; each is required once.</span>
+  `<span class="syntax-comment">// Variety: reward distinct action types rather than repetitions; each is required once.</span>
 <span class="syntax-variable">$varietyCombo</span> = <span class="syntax-type">CombatCombo</span>::<span class="syntax-function">as</span>(
     <span class="syntax-type">CompositeOrder</span>::<span class="syntax-type">Insensitive</span>,
     <span class="syntax-type">CompositeDuplicates</span>::<span class="syntax-type">Remove</span>,
-)-&gt;<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);
+)-&gt;<span class="syntax-function">of</span>(...<span class="syntax-variable">$actions</span>);`,
+]
 
-
-<span class="syntax-variable">$dashFinisher</span>-&gt;<span class="syntax-function">bonus</span>();    <span class="syntax-comment">// 8_650</span>
+export const combatComboResults = `<span class="syntax-variable">$dashFinisher</span>-&gt;<span class="syntax-function">bonus</span>();    <span class="syntax-comment">// 8_650</span>
 <span class="syntax-variable">$freestyleCombo</span>-&gt;<span class="syntax-function">bonus</span>();  <span class="syntax-comment">// 2_750</span>
 <span class="syntax-variable">$varietyCombo</span>-&gt;<span class="syntax-function">bonus</span>();    <span class="syntax-comment">//   950</span>`
 
-export const combatComboMarkup = combatComboEnumDefinitionsMarkup + '\n\n' + combatComboPreviewMarkup
+export const combatComboMarkup = [
+  combatEnumDefinitions('dialog'),
+  ...Object.values(combatComboSections),
+  ...combatComboPolicies,
+  '\n' + combatComboResults,
+].join('\n\n')
 
 export const enumAbstractionsMarkup = "<span class=\"enum-abstractions\"><span><span class=\"enum-shape enum-shape--case\"><i></i></span><span>Case</span></span><span><span class=\"enum-shape\"><i></i><i></i><i></i></span><span>Collection</span></span><span><span class=\"enum-shape\"><i></i><i class=\"enum-other\"></i><i></i></span><span>Composite</span></span></span>"

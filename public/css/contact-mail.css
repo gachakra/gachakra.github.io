@@ -44,7 +44,6 @@
         --contact-mail-duration: 360ms;
         --contact-plane-lift: 7px;
         --contact-plane-entrance-duration: 300ms;
-        --contact-plane-pause: 180ms;
         --contact-mail-address-delay: 60ms;
         --contact-mail-easing: cubic-bezier(0.16, 1, 0.3, 1);
         /* Stay at the viewport bottom until the footer row reaches the mark. */
@@ -156,17 +155,25 @@
 
 /* Animate the inner SVG separately from the entrance transform, so the
    hover target, optical X offset and footer docking coordinates stay fixed. */
-/* 初回の上昇後だけ一拍置き、以降は折り返しで緩やかに減速する。 */
 @keyframes contact-plane-drift {
     0%, 100% { transform: translateY(0); }
-    38% { transform: translateY(var(--contact-plane-drift-height, -9px)); }
+    38% {
+        transform: translateY(var(--contact-plane-drift-height));
+        /* PC の初回も頂点から先は通常の浮遊と同じ速度曲線に戻す。 */
+        animation-timing-function: var(--flight-easing);
+    }
 }
 
 @media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane > svg {
-        --contact-plane-drift-height: -8px;
-        animation: contact-plane-drift 5.5s cubic-bezier(0.72, 0, 0.28, 1)
-            calc(var(--contact-plane-entrance-duration) + var(--contact-plane-pause)) infinite;
+        --contact-plane-drift-height: -10px;
+        --flight-cycle: 5.5s;
+        --flight-easing: cubic-bezier(0.72, 0, 0.28, 1);
+        /* 上昇からそのまま浮遊につなげ、最初の頂点までは早めに加速する。 */
+        animation:
+            contact-plane-drift var(--flight-cycle) cubic-bezier(0.18, 0, 0.36, 1) var(--contact-plane-entrance-duration),
+            contact-plane-drift var(--flight-cycle) var(--flight-easing)
+                calc(var(--contact-plane-entrance-duration) + var(--flight-cycle)) infinite;
     }
 }
 
@@ -233,22 +240,23 @@
     }
 }
 
-/* 画面に入った最初の一往復だけ、1.6秒で上がり、0.2秒静止する。 */
+/* 画面に入った最初の一往復だけ、1.6秒で上がり、80ms 静止する。 */
 @keyframes contact-plane-first-flight {
     0% {
         transform: translateY(0);
         animation-timing-function: cubic-bezier(0.58, 0.06, 0.35, 1);
     }
-    32%, 36% { transform: translateY(-10px); }
+    32%, 33.6% { transform: translateY(-10px); }
     100% { transform: translateY(0); }
 }
 
 @media (max-width: 768px), (hover: none), (pointer: coarse) {
     .contact-mail-mobile--plane.is-in-view > svg {
+        --contact-plane-drift-height: -11px;
         --flight-cycle: 5s;
         --flight-easing: cubic-bezier(0.65, 0, 0.35, 1);
         animation:
-            contact-plane-first-flight var(--flight-cycle) var(--flight-easing),
+            contact-plane-first-flight var(--flight-cycle) cubic-bezier(0.5, 0, 0.36, 1),
             contact-plane-drift var(--flight-cycle) var(--flight-easing) var(--flight-cycle) infinite;
     }
 }
