@@ -118,7 +118,7 @@ export function SoftwareProjects() {
               <p><a href="https://github.com/gachakra/php-enumex" target="_blank" rel="noopener noreferrer">GitHub<span className="repository-link-mark repository-link-mark--github" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐈</span></a> / <a href="https://packagist.org/packages/notonza/php-enumex" target="_blank" rel="noopener noreferrer">Packagist<span className="repository-link-mark repository-link-mark--packagist" aria-hidden="true"/><span className="repository-link-emoji" aria-hidden="true">&nbsp;🐘</span></a></p>
             </div>
 
-            <div className="sample-gallery" aria-label="EnumEx samples">
+            <div className="sample-gallery sample-gallery--enum" aria-label="EnumEx samples">
               <AnimatedSamplePreview kind="byte-unit"/>
 
               <AnimatedSamplePreview kind="combat-combo"/>
