@@ -1,4 +1,5 @@
-// 狭い Preview でもシフト量を読めるよう、折り返してよい箇所で各行を分けておく。
+// v4.0.0 README の Playing with bits から抜粋。Wrapper 定義は Dialog に残し、
+// 狭い Preview ではシフト量やメソッド名の途中で折り返さないように分ける。
 export const byteUnitPreviewLines = [
   [
     `<span class="syntax-keyword">enum</span> <span class="syntax-type">ByteUnit</span>:`,
@@ -23,12 +24,47 @@ export const byteUnitPreviewLines = [
   ['}'],
   [],
   [
+    `<span class="syntax-variable">$units</span> = `,
+    `<span class="syntax-type">EnumCollection</span>`,
+    `::<span class="syntax-function">of</span>(`,
+    `<span class="syntax-type">ByteUnit</span>`,
+    `::<span class="syntax-keyword">class</span>);`,
+  ],
+  [],
+  [
+    `<span class="syntax-variable">$decimal</span> = <span class="syntax-variable">$units</span>`,
+    `-&gt;<span class="syntax-function">wrapCasesAs</span>(`,
+    `<span class="syntax-type">ByteUnitDecimal</span>`,
+    `::<span class="syntax-function">from</span>(...));`,
+  ],
+  [
+    `<span class="syntax-variable">$hex</span>     = <span class="syntax-variable">$units</span>`,
+    `-&gt;<span class="syntax-function">wrapCasesAs</span>(`,
+    `<span class="syntax-type">ByteUnitHex</span>`,
+    `::<span class="syntax-function">from</span>(...));`,
+  ],
+  [],
+  [
+    `<span class="syntax-variable">$name</span> =`,
+    ` <span class="syntax-type">ByteUnit</span>`,
+    `::<span class="syntax-type">MEBIBYTE</span>`,
+    `-&gt;name;`,
+  ],
+  [
     `<span class="syntax-comment">// Same case, </span>`,
     `<span class="syntax-comment">different behavior</span>`,
   ],
   [
-    `<span class="syntax-comment">// '1,048,576'</span>`,
-    `<span class="syntax-comment"> / '0x100000'</span>`,
+    `<span class="syntax-variable">$decimal</span>`,
+    `-&gt;<span class="syntax-function">fromName</span>(<span class="syntax-variable">$name</span>)`,
+    `-&gt;<span class="syntax-function">format</span>();`,
+    ` <span class="syntax-comment">// '1,048,576'</span>`,
+  ],
+  [
+    `<span class="syntax-variable">$hex</span>`,
+    `-&gt;<span class="syntax-function">fromName</span>(<span class="syntax-variable">$name</span>)`,
+    `-&gt;<span class="syntax-function">format</span>();`,
+    `     <span class="syntax-comment">// '0x100000'</span>`,
   ],
 ] as const
 

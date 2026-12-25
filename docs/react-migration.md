@@ -29,7 +29,7 @@ The PHP examples use the tagged EnumEx v4.0.0 and UriEx v1.2.0 sources. The libr
 
 The six library previews use different motions.
 
-- ByteUnit types the syntax-colored code at 46 ms per character, pauses to highlight the numbers, and keeps the cursor on the current visual line. It wraps before assignments on narrow cards and shares the playback timeline with scrolling.
+- ByteUnit shows the bit shifts, then uses `EnumCollection::of` and `wrapCasesAs` to format the same case with `ByteUnitDecimal` and `ByteUnitHex`. The dialog includes both wrapper definitions. The preview types at 46 ms per character, highlights the numbers and keeps the cursor on the active visual line as the code wraps and scrolls.
 - CombatCombo starts at the first line of the combined v4.0.0 README excerpt. After a 0.85-second hold, it scrolls upward at 40 CSS pixels per second and holds the last readable range for two seconds.
 - Core Abstractions assembles its dots in three groups.
 - URI Composition reveals the seven URI components and labels before the three results.
