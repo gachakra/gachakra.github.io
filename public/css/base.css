@@ -137,6 +137,12 @@ a,
     }
 }
 
+.image-preview {
+    display: block;
+    position: relative;
+    margin-inline: auto;
+}
+
 /* Feedback for ordinary links, preferences and gallery thumbnails.
    Social/contact links retain their own motion; dialog controls and
    software sample cards keep their existing specialized hover states.

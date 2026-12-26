@@ -23,8 +23,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 crossOrigin="anonymous"
           />
           <link href="/css/theme.css" rel="stylesheet"/>
-          <link href="/css/base.css?v=6" rel="stylesheet"/>
-          <link href="/css/business-card.css?v=2" rel="stylesheet"/>
+          <link href="/css/base.css?v=9" rel="stylesheet"/>
+          <link href="/css/business-card.css?v=9" rel="stylesheet"/>
           <link href="/css/home-layout.css?v=25" rel="stylesheet"/>
           <link href="/css/mm-columns.css" rel="stylesheet"/>
           <link href="/css/enlarge-image.css" rel="stylesheet"/>
