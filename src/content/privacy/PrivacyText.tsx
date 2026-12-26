@@ -33,7 +33,7 @@ export function PrivacyText() {
           <p>For details, see <a href="https://policies.google.com/privacy?hl=en">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses information from sites and apps that use its services</a>. You can restrict cookies through your browser or use the <a href="https://tools.google.com/dlpage/gaoptout?hl=en">Google Analytics Opt-out Browser Add-on</a> where supported.</p>
 
           <h3>3. Site preferences and external services</h3>
-          <p>The site stores your chosen language and color theme in your browser's local storage (notonza.language and notonza.theme) to remember your preferences. These values can be removed through your browser's site data settings.</p>
+          <p>The site stores your chosen language and color theme in your browser's local storage (notonza.language and notonza.theme) to remember your preferences. If you turn off Google Analytics on this site, we also store that choice (notonza.analyticsOptOut) in this browser. Clearing the site's data removes these preferences, including the opt-out.</p>
           <p>GitHub Pages hosts the site and may process connection information such as IP addresses for delivery and security. Google Fonts and Adobe Fonts deliver web fonts; your browser connects to their servers, which may receive IP addresses and other request information. These services may process information outside your country.</p>
           <ul>
             <li>
@@ -73,7 +73,7 @@ export function PrivacyText() {
           <p>詳しくは <a href="https://policies.google.com/privacy?hl=ja">Google プライバシーポリシー</a>および<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご確認ください。ブラウザの設定で Cookie を制限することや、対応ブラウザでは <a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Google Analytics オプトアウト アドオン</a>を利用することができます。</p>
 
           <h3>3. サイト設定と外部サービス</h3>
-          <p>当サイトでは、選択した言語と配色を保持するため、ブラウザの localStorage（notonza.language、notonza.theme）を使用します。これらの設定はブラウザのサイトデータ設定から削除できます。</p>
+          <p>当サイトでは、選択した言語と配色を保持するため、ブラウザの localStorage（notonza.language、notonza.theme）を使用します。当サイトで Google Analytics の計測を停止した場合は、その設定（notonza.analyticsOptOut）も同じブラウザに保存します。サイトデータを削除すると、計測の停止を含むこれらの設定が解除されます。</p>
           <p>当サイトは GitHub Pages で公開しており、配信やセキュリティのため IP アドレス等の通信情報が処理される場合があります。また、Google Fonts および Adobe Fonts による Web フォントの配信時には、利用者のブラウザが各サービスのサーバーに接続し、IP アドレス等の通信情報が送信される場合があります。各サービスでは、利用者の所在国以外で情報が処理される場合があります。</p>
           <ul>
             <li>
