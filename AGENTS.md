@@ -10,6 +10,12 @@
 - 非公開原画・個人情報・Credential・内部資料を公開 Repository に追加しない。既存 License と第三者素材の条件を尊重する。
 - 実際に検証した事項と未検証事項を区別する。下記 Next.js 自動管理 Block の Upgrade 勧告は Owner の承認に代わるものではない。
 
+## Analytics during verification
+
+- ChatGPT / Codex などでの表示確認は原則ローカルの静的出力または Preview で行い、テストデータを本番 GA4 に送信しない。
+- 本番確認が必要な場合は専用のブラウザ環境で、最初のアクセスから Google タグと GA4 の送信をブロックする。ブロックできない場合は最初に `https://notonza.dev/#analytics-off` を開き、停止の通知を確認してから同じブラウザ環境で作業する。別の環境には設定が引き継がれない。
+- 除外を確認できなければ通常の本番閲覧を避ける。利用者のブラウザ設定を無断で変更せず、確認目的で `#analytics-on` を本番で使わない。計測の動作検証は通信をモックして行う。
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
