@@ -63,6 +63,28 @@
   overflow: visible;
 }
 
+/* The whole signature follows the plane. Only の lifts and turns on direct hover. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .header-signature-mark {
+    /* Both hover and flight land in 130ms, then rebound once by 22%. */
+    --signature-landing: 260ms linear(
+        0, .04, .16, .36, .64, 1 50%, .86 60%, .79 70%, .78 75%, .79 80%, .86 90%, 1
+    );
+  }
+
+  .header-signature-mark > path {
+    transform-box: view-box;
+    transform-origin: center;
+    transition: translate var(--signature-landing);
+  }
+
+  .header-signature:is(:hover, :focus-visible) .header-signature-mark > path {
+    transition: translate 230ms cubic-bezier(0.16, 1, 0.3, 1);
+    /* About 8px at the desktop size. Leave the suffix in place. */
+    translate: 0 -16.2%;
+  }
+}
+
 /* Resolve the two stable viewport sizes in pixels for the scroll path. */
 @property --signature-small-height {
   syntax: "<length>";
