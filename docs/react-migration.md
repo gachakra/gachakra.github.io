@@ -23,6 +23,12 @@ The first scroll, mouse entry, return from zoom or 3.5 seconds of inactivity aft
 
 The front begins with Designs and starts the wordmark 900ms later. Vertical text follows, then the contact details and names, then the reading and three cursor blinks. On desktop, the back clears with the front and starts its headings during 商會. Rows appear while subsequent headings are typing. The final QR pair waits for the front to finish. In stacked layouts the back starts independently at 30% visibility below the sticky header, pauses below 20%, and shows the four QR codes at intervals of 430, 610 and 270ms.
 
+On touch-first screens up to 768px wide, each illustration rises 16px over 1050ms after a 140ms delay once 15% of the stationary container is visible. On desktop, 40% visibility starts the group. Sheep and Dragon rise 16px over 900ms at 120ms. Monkey and Rabbit rise 20px over 1150ms at 540ms and 800ms respectively. Keyboard focus and reduced motion expose the artwork immediately.
+
+On fine-pointer hover a theme-specific tint covers each business card at 8% opacity and each artwork at 50%. The same treatment applies to keyboard-focused artwork. Full-size images retain their original brightness.
+
+On fine-pointer hover or visible keyboard focus, all six code previews and three concept diagrams blend 45% of the theme tint into their normal background. Gofun and Sakura use a warm neutral gray and rose, while Seiji, Aitetsu and Sumi use pale green, yellow and light brown respectively. Text, diagram marks, playback controls and expanded samples retain their original colors.
+
 Published image assets are organized under `public/image/artworks/`, `public/image/business-card/`, and `public/image/brands/`. The unidentified existing `2147f5eb606cba20f0da8292934098dfc68ea68e.png` is retained at its previous location until its purpose is established. The old root image tree is unchanged; existing individual image URLs will change when the React export becomes the production site. The page URLs remain unchanged.
 
 The sample dialog and highlighted code previews preserve authored HTML and whitespace; they contain repository-authored content only, not untrusted HTML. SampleDialog binds its native dialog lifecycle with cleanup and reads the authored sample data directly instead of depending on a separate template DOM.

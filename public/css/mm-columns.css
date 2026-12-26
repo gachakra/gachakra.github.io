@@ -33,7 +33,7 @@
 }
 
 @media (max-width: 768px) {
-  .mm-columns__img {
+  .mm-columns__item .image-preview {
     width: 90%;
   }
 }

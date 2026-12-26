@@ -145,6 +145,19 @@
     border-color: var(--theme-sample-accent);
 }
 
+/* Keep each code or diagram surface tinted over its playback control. */
+@media (hover: hover) and (pointer: fine) {
+  .sample-animation-shell:is(:hover, :has(:focus-visible)) > .sample-card {
+    background-color: color-mix(in srgb, var(--theme-sample-background), var(--theme-sample-tint) 45%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sample-card {
+    transition: background-color 180ms ease;
+  }
+}
+
 .sample-card:focus-visible,
 .sample-dialog button:focus-visible {
     outline: 3px solid var(--theme-sample-accent);
