@@ -205,7 +205,8 @@ export function HeaderSignature() {
       }
 
       link.style.removeProperty('--signature-travel')
-      const origin = bar.top + bar.height / 2 - 4
+      // The desktop anchor is the mark's centre before the scroll transform.
+      const origin = bar.top + link.offsetTop
       const atHeader = origin + Math.min(scroll, 20)
       let y = atHeader
 

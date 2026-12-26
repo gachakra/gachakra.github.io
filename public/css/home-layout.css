@@ -33,10 +33,12 @@
     content: none;
 }
 
-/* Reserve space for the mark without changing the header origin used by
-   profile-alignment.js. Keep the title and the preferences on their own axes. */
+/* On wide screens the centre of the first o is about 34px from the
+   title edge. The O in Open Source is 20px + half a glyph from the header
+   origin. Preserve space beside the signature as the gutter narrows. */
 .site-header h1 {
-  margin-inline-start: max(0px, calc(50% - 40vw), calc(50% - 50vw + 104px));
+  --title-axis: max(0px, 50% - 40vw, 50% - 50vw + 104px);
+  margin-inline-start: max(50% - 45vw + 58px, var(--title-axis) - 6px);
 }
 
 /* Match the 90vw gallery, including the scrollbar on desktop. The signature's
@@ -45,7 +47,7 @@
   --signature-width: 59.55px;
   position: absolute;
   left: calc(50% - 45vw);
-  top: calc(50% - 4px);
+  top: calc(50% - 2px);
   display: grid;
   place-items: center;
   width: 68px;
@@ -99,17 +101,17 @@
 }
 
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
-  /* Put the ink of the N above the gap between E and N. The two language
-     buttons are 44px wide (42px below 360px), with a 2px gap. */
+  /* Align the N’s left edge with the right half of E. The language buttons
+     are 44px wide (42px below 360px), with a 2px gap. */
   .site-header h1 {
-    margin-inline-start: 66px;
+    margin-inline-start: 64px;
     position: relative;
     top: -6px;
   }
 
   /* Raise the ink, keeping the full link inside the sticky header. */
   .site-title-link > span {
-    translate: 0 -6px;
+    translate: 0 -10px;
   }
 
   /* Move the QR link with the mark through the gallery. Only the small
@@ -155,7 +157,7 @@
 
 @media (max-width: 359px) {
   .site-header h1 {
-    margin-inline-start: 63px;
+    margin-inline-start: 61px;
   }
 }
 
@@ -233,19 +235,58 @@ html {
     }
 
     .site-header h1 {
-        font-size: 26px;
+        /* Reserve the previous 26px title's measured row so neither the
+           controls nor the first card follows the smaller lettering up. */
+        min-height: 45.4px;
+        font-size: 24px;
         line-height: 1.2;
     }
 
     .site-title-reading {
-        top: 1.4em;
+        top: 1.45em;
     }
+}
+
+/* Keep the line box intact. The N's baseline sits 14px above the link edge. */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .site-title-link {
+    transform-origin: left calc(100% - 14px);
+    scale: calc(31 / 32);
+  }
 }
 
 /* Preserve the existing touch row and link height as the title gets smaller. */
 @media (hover: none) and (pointer: coarse) {
   .site-title-link {
     min-height: 44px;
+  }
+}
+
+/* 右端はヘッダーと揃え、スクロール時はルビの上に 5px 残す。
+   比較時と同じ組み方で、ルビを含む屋号全体を右上から 24px 相当に拡大する。 */
+@media (max-width: 480px) and (pointer: coarse) {
+  .site-header h1 {
+    --title-clearance: 5px;
+    --title-link-height: 46px;
+    margin-inline-start: 0;
+    font-size: 23px;
+    text-align: end;
+    /* リンクが行内を移動しても言語・配色ボタンの位置は変えない。 */
+    min-height: calc(var(--title-link-height) + var(--title-clearance));
+    margin-block-end: calc(45.4px - var(--title-link-height) - var(--title-clearance));
+  }
+
+  .site-title-link {
+    position: sticky;
+    top: var(--title-clearance);
+    min-height: var(--title-link-height);
+    text-align: start;
+    transform-origin: right top;
+    scale: calc(24 / 23);
+  }
+
+  .site-title-link > span {
+    translate: 0 -9.5px;
   }
 }
 
