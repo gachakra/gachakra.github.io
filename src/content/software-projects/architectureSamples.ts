@@ -147,7 +147,16 @@ const nextExecutionBlocks = [
 })`,
 ]
 
+// 狭い Preview で右辺が見切れても、変数名から Hook の行を追えるようにする。
+// 通知は成功時の呼び出しだけを対象にし、Dialog と Copy には装飾を持ち込まない。
 export const nextExecutionPreviewMarkup = executionPreview(nextExecutionBlocks)
+    .replace(/(findQuery|createCommand|\[draft, setDraft\]) =/g,
+        '<span class="execution-binding execution-signal">$1</span> =')
+    .replace(/class="syntax-function">(useState|setDraft)<\/span>/g,
+        'class="syntax-function execution-signal">$1</span>')
+    .replace('current ??', '<span class="execution-current execution-signal">$&</span>')
+    .replace('class="syntax-function">notify</span>(<span class="syntax-string">',
+        'class="syntax-function execution-signal">notify</span>(<span class="syntax-string execution-signal">')
 
 export const nextExecutionScriptMarkup = executionScript(
     `<span class="syntax-string">'use client'</span>

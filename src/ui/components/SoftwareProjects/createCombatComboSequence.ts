@@ -1,5 +1,6 @@
 import type { AnimationSequence } from 'motion/react'
 import type { combatComboSections } from '@/content/software-projects/enumSamples'
+import { flashCodeTokens } from './flashCodeTokens'
 
 type Beat = [rows: HTMLElement | HTMLElement[], interval: number]
 
@@ -20,6 +21,7 @@ export function createCombatComboSequence(
   const policies = Array.from(code.querySelectorAll<HTMLElement>('.combat-policy'))
   const results = Array.from(code.querySelectorAll<HTMLElement>('.combat-results > .sample-code-line'))
   const glow = { textShadow: ['0 0 0px currentColor', '0 0 4px currentColor', '0 0 0px currentColor'] }
+
   sequence.push([[...cases, ...classLines, ...policies, ...results], { opacity: [0, 0] }, { at: 0, duration: .01 }])
   sequence.push([enums, { opacity: [0, 1] }, { at: 0, duration: .22, ease: 'easeOut' }])
   const names = Array.from(enums.querySelectorAll<HTMLElement>('.sample-code-line > .syntax-type'))
@@ -31,6 +33,8 @@ export function createCombatComboSequence(
     sequence.push([pair, { y: [3, -2, 0] }, {
       at: time, duration: .25, times: [0, .44, 1], ease: ['easeOut', 'easeInOut'],
     }])
+    // 跳ねた頂点で光り、着地後も次の一組へ短く余韻を残す。
+    flashCodeTokens(sequence, pair, time, .50)
     time += .27
   }
   time += .31
@@ -52,12 +56,17 @@ export function createCombatComboSequence(
   // 表示の一拍とスクロールを分け、項目を送る間に一行ごとの加減速を挟まない。
   function reveal(group: HTMLElement | HTMLElement[], interval: number, duration = .16) {
     const rows = Array.isArray(group) ? group : [group]
-    const accents = rows.flatMap(row => Array.from(row.querySelectorAll<HTMLElement>('.syntax-keyword, .syntax-type')))
-        .filter(token => ['match', 'Attack', 'Skill'].includes(token.textContent ?? ''))
+    const tokens = (selector: string) => rows.flatMap(row => Array.from(row.querySelectorAll<HTMLElement>(selector)))
+    const accents = tokens('.syntax-keyword').filter(token => token.textContent === 'match')
+    const actions = tokens('.combat-action')
+    const scores = tokens('.syntax-number, .combat-score')
     sequence.push([group, { opacity: [0, 1] }, { at: time, duration, ease: 'easeOut' }])
     if (accents.length) {
       sequence.push([accents, glow, { at: time, duration: interval, ease: 'easeInOut' }])
     }
+    // 技の組み合わせが先に光り、同じ分岐の得点へ少し遅れて光が移る。
+    flashCodeTokens(sequence, actions, time + .04, .42)
+    flashCodeTokens(sequence, scores, time + (actions.length ? .18 : .08), scores[0]?.classList.contains('combat-score') ? .68 : .48)
     time += interval
   }
 
