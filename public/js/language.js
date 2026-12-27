@@ -15,7 +15,7 @@
             // Language selection still works if storage is unavailable.
         }
 
-        return 'en';
+        return null;
     }
 
     function applyLanguage(language) {
@@ -37,7 +37,11 @@
     switches.forEach(button => {
         button.addEventListener('click', () => {
             const language = button.dataset.selectLanguage;
+            const previous = document.documentElement.lang;
             applyLanguage(language);
+            if (previous !== document.documentElement.lang) {
+                document.dispatchEvent(new CustomEvent('notonza:language-change', { detail: previous }));
+            }
             try {
                 localStorage.setItem(storageKey, language);
             } catch {
@@ -46,7 +50,14 @@
         });
     });
 
-    applyLanguage(readLanguage());
+    // 履歴復元時は有効な保存値だけを反映し、言語変更の通知や再保存は行わない。
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            applyLanguage(readLanguage());
+        }
+    });
+
+    applyLanguage(readLanguage() ?? 'en');
     if (switchGroup) {
         switchGroup.hidden = false;
     }

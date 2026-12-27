@@ -450,6 +450,6 @@
     .sns-icons .icon-list a:is(:hover, :focus-visible) > img,
     .card-social .icon-list a:is(:hover, :focus-visible)::before,
     .sns-icons .icon-list a:is(:hover, :focus-visible)::before {
-        transform: translateY(-2px);
+        transform: translateY(-3px);
     }
 }

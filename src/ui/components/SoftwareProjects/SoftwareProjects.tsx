@@ -15,7 +15,7 @@ export function SoftwareProjects() {
               className="project-category-title">Architecture Research
           </h3>
 
-          <article className="software-project">
+          <article className="software-project" data-project="nune">
             <div className="project-description">
               <h4>Nuxt / Next.js — CQ-Separated UseCases to UI-Oriented State Architecture</h4>
               <p lang="ja"
@@ -81,7 +81,7 @@ export function SoftwareProjects() {
 
           <h3 id="open-source-libraries" className="project-category-title">Open Source Libraries</h3>
 
-          <article className="software-project">
+          <article className="software-project" data-project="enumex">
             <div className="project-description">
               <h4>PHP EnumEx</h4>
               <p lang="ja"
@@ -127,7 +127,7 @@ export function SoftwareProjects() {
             </div>
           </article>
 
-          <article className="software-project">
+          <article className="software-project" data-project="uriex">
             <div className="project-description">
               <h4>PHP UriEx</h4>
               <p lang="ja"

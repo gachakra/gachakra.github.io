@@ -3,7 +3,7 @@ const storageKey = 'notonza.analyticsOptOut'
 // 容量不足で書き込めない場合も、この文書では履歴からの復帰後も停止を維持する。
 let unsavedOptOut = false
 
-function isOptedOut() {
+export function isOptedOut() {
   try {
     return unsavedOptOut || localStorage.getItem(storageKey) === '1'
   }
@@ -13,7 +13,7 @@ function isOptedOut() {
   }
 }
 
-export function observeAnalyticsPreference(setEnabled: (enabled: boolean) => void) {
+export function observeAnalyticsPreference(setEnabled: (enabled: boolean, restored?: boolean) => void) {
 
   function applyLocation() {
     const stop = window.location.hash === '#analytics-off'
@@ -69,7 +69,7 @@ export function observeAnalyticsPreference(setEnabled: (enabled: boolean) => voi
 
   function handlePageShow(event: PageTransitionEvent) {
     if (event.persisted) {
-      setEnabled(!isOptedOut())
+      setEnabled(!isOptedOut(), event.persisted)
     }
   }
 

@@ -37,6 +37,7 @@
             enlargedContainer.remove();
         });
         document.body.appendChild(enlargedContainer);
+        image.dispatchEvent(new Event('notonza:image-open'));
 
         // Keep the preview visible until the original-resolution variant is
         // decoded. If loading fails or the overlay closes, retain the preview.
@@ -125,7 +126,18 @@
             return { x: rect.left + viewport.clientWidth / 2, y: rect.top + viewport.clientHeight / 2 };
         }
 
-        function applyZoom(requested, point = center()) {
+        // 初期表示・高解像度版の読込・Resize による再計算とは区別する。
+        function applyZoom(requested, point) {
+            const previous = zoom;
+            renderZoom(requested, point);
+            if (zoom !== previous) {
+                source.dispatchEvent(new CustomEvent('notonza:artwork-zoom', {
+                    detail: zoom > previous ? 'in' : 'out',
+                }));
+            }
+        }
+
+        function renderZoom(requested, point = center()) {
             if (!fitWidth || !fitHeight) return;
             const before = image.getBoundingClientRect();
             const x = before.width ? Math.max(0, Math.min(1, (point.x - before.left) / before.width)) : .5;
@@ -165,7 +177,7 @@
             // Allow original-pixel inspection on large images, and a modest
             // enlargement on smaller ones, with a practical upper bound.
             maximum = Math.max(2, Math.min(8, 1 / ratio));
-            applyZoom(zoom);
+            renderZoom(zoom);
         }
 
         minus.disabled = true;
@@ -271,6 +283,7 @@
             source.focus({ preventScroll: true });
         }, { once: true });
         dialog.showModal();
+        source.dispatchEvent(new Event('notonza:image-open'));
         viewport.focus({ preventScroll: true });
         // Like the code-sample dialog, avoid root-overflow changes on touch
         // browsers where they can destabilize the sticky header/viewport.

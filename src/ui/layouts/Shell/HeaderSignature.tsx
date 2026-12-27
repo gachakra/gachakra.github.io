@@ -78,6 +78,56 @@ export function HeaderSignature() {
 
   useEffect(() => {
     const link = linkRef.current
+    const curve = link?.querySelector<SVGPathElement>('.header-signature-mark > path')
+    if (!link || !curve?.animate) {
+      return
+    }
+
+    const enabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    let rotation: Animation | undefined
+
+    const reset = () => {
+      rotation?.cancel()
+      rotation = undefined
+    }
+
+    // Resume from the current angle when the pointer returns mid-turn.
+    const turn = (repeat: boolean) => {
+      const angle = parseFloat(getComputedStyle(curve).rotate) || 0
+      const end = repeat ? angle + 360 : Math.round(angle / 360) * 360
+      reset()
+      rotation = curve.animate({ rotate: [angle + 'deg', end + 'deg'] }, repeat
+          ? { duration: 7200, iterations: Infinity }
+          : { duration: 480, easing: 'ease-out' })
+    }
+    const enter = (event: PointerEvent) => {
+      if (enabled.matches && event.pointerType !== 'touch') {
+        turn(true)
+      }
+    }
+    const leave = () => {
+      if (rotation && enabled.matches) {
+        turn(false)
+      }
+    }
+
+    link.addEventListener('pointerenter', enter)
+    link.addEventListener('pointerleave', leave)
+    link.addEventListener('pointercancel', reset)
+    enabled.addEventListener('change', reset)
+    window.addEventListener('pagehide', reset)
+    return () => {
+      link.removeEventListener('pointerenter', enter)
+      link.removeEventListener('pointerleave', leave)
+      link.removeEventListener('pointercancel', reset)
+      enabled.removeEventListener('change', reset)
+      window.removeEventListener('pagehide', reset)
+      reset()
+    }
+  }, [])
+
+  useEffect(() => {
+    const link = linkRef.current
     const header = link?.closest('header')
     if (!link || !header) return
 
@@ -155,7 +205,8 @@ export function HeaderSignature() {
       }
 
       link.style.removeProperty('--signature-travel')
-      const origin = bar.top + bar.height / 2 - 4
+      // The desktop anchor is the mark's centre before the scroll transform.
+      const origin = bar.top + link.offsetTop
       const atHeader = origin + Math.min(scroll, 20)
       let y = atHeader
 

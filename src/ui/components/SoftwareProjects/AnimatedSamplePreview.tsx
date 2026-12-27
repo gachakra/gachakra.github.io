@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAnimate } from 'motion/react'
 import type { AnimationSequence } from 'motion/react'
+import { trackSamplePlayback } from '@/contexts/Analytics/tracking'
 import { samplePreviews } from './samplePreviews'
 import type { SamplePreviewKind } from './samplePreviews'
 import { createExecutionPreviewSequence } from './createExecutionPreviewSequence'
@@ -84,7 +85,7 @@ export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
               element.style.removeProperty('--typed')
               element.style.removeProperty('--caret')
             }
-            for (const property of ['opacity', 'transform', 'clip-path', 'text-shadow']) {
+            for (const property of ['opacity', 'transform', 'clip-path', 'text-shadow', '--code-flash']) {
               element.style.removeProperty(property)
             }
           })
@@ -138,6 +139,7 @@ export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
         return
       }
 
+      const action = mode === 'playing' ? 'pause' : mode === 'finished' ? 'replay' : 'resume'
       if (mode === 'playing') {
         changeMode('paused')
       }
@@ -148,6 +150,7 @@ export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
         changeMode('playing')
       }
       syncPlayback()
+      trackSamplePlayback({ sampleId: sample.id, action })
     }
 
     function pointerEnter(event: PointerEvent) {
@@ -239,7 +242,7 @@ export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
       playbackAction.current = () => {}
       reset()
     }
-  }, [scope, animate, kind, sample.diagram])
+  }, [scope, animate, kind, sample.diagram, sample.id])
 
   return (
       <div ref={shellRef}

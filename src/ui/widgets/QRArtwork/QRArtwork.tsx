@@ -15,7 +15,7 @@ const qrBootstrap = `(() => {
   }
 
   link.addEventListener('click', preventPendingTap);
-  script.src = '/js/qr-interaction.js?v=6';
+  script.src = '/js/qr-interaction.js?v=7';
   script.onload = script.onerror = () => link.removeEventListener('click', preventPendingTap);
   document.head.appendChild(script);
 })();`

@@ -1,4 +1,5 @@
 import type { AnimationSequence } from 'motion/react'
+import { createByteUnitSequence } from './createByteUnitSequence'
 import { createCombatComboSequence } from './createCombatComboSequence'
 import type { SamplePreviewKind } from './samplePreviews'
 
@@ -37,15 +38,15 @@ export function createLibraryCodeSequence(
     ]
   }
 
-  const sequence: AnimationSequence = [
-    [code, { y: [0, 0] }, { at: 0, duration: .01 }],
-  ]
-  let time = .01
-  let offset = 0
-
   // Legacy URIs は可読範囲内で一行ずつ表示する。空行で区切れる場合は
   // 呼び出しと結果を一緒に残し、読み終えるまで次の範囲に送らない。
   if (kind === 'uri-legacy') {
+    const sequence: AnimationSequence = [
+      [code, { y: [0, 0] }, { at: 0, duration: .01 }],
+    ]
+    let time = .01
+    let offset = 0
+
     sequence.push([lines, { opacity: [0, 0] }, { at: 0, duration: .01 }])
     let first = 0
     while (first < lines.length) {
@@ -86,50 +87,5 @@ export function createLibraryCodeSequence(
     return sequence
   }
 
-  // ByteUnit は等幅の ASCII。HTML Entity も画面上の一文字として数える。
-  // 途中で改行したときは、入力する断片の実際の位置まで Code を送る。
-  const top = code.getBoundingClientRect().top
-  const parts = Array.from(code.querySelectorAll<HTMLElement>('.byte-part'))
-  if (!parts.length) {
-    return null
-  }
-
-  for (const part of parts) {
-    const text = part.textContent ?? ''
-    const length = text.length
-    if (!length) {
-      continue
-    }
-
-    const rect = part.getBoundingClientRect()
-    const next = Math.min(maxOffset, rect.bottom - top - readableHeight)
-    if (next > offset + .5) {
-      sequence.push([code, { y: [-offset, -next] }, { at: time, duration: .32, ease: 'easeInOut' }])
-      time += .32
-      offset = next
-    }
-
-    // インデントはまとめて進め、カーソルと文字を同じ Timeline で制御する。
-    const indent = length - text.trimStart().length
-    const count = length - indent
-    const duration = Math.max(.07, count * .046)
-    const pause = text.endsWith(';') ? .38 : part.nextElementSibling ? 0 : .18
-    const ease = (t: number) => (indent + Math.floor(t * count)) / length
-
-    sequence.push([part, { '--typed': ['0%', '100%'] }, { at: time, duration, ease }])
-    sequence.push([part, { '--caret': [0, 1, 1, 0] }, {
-      at: time, duration: duration + pause, times: [0, .02, .98, 1], ease: 'linear',
-    }])
-    time += duration
-
-    const numbers = Array.from(part.querySelectorAll<HTMLElement>('.syntax-number'))
-    if (numbers.length) {
-      sequence.push([numbers, { textShadow: ['0 0 0px currentColor', '0 0 6px currentColor', '0 0 0px currentColor'] },
-        { at: time, duration: pause, ease: 'easeInOut' }])
-    }
-    time += pause
-  }
-
-  sequence.push([code, { y: [-offset, -offset] }, { at: time, duration: 1.5 }])
-  return sequence
+  return createByteUnitSequence(code, lines, lineHeight, readableHeight, maxOffset)
 }

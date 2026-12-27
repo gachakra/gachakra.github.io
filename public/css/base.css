@@ -137,6 +137,12 @@ a,
     }
 }
 
+.image-preview {
+    display: block;
+    position: relative;
+    margin-inline: auto;
+}
+
 /* Feedback for ordinary links, preferences and gallery thumbnails.
    Social/contact links retain their own motion; dialog controls and
    software sample cards keep their existing specialized hover states.
@@ -167,12 +173,19 @@ a,
         transform: translateY(-2px);
     }
 
-    .zoomable {
+    /* The tint travels with the preview and never intercepts a click. */
+    .business-card .image-preview::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--theme-hover-ink);
+        pointer-events: none;
+        opacity: 0;
         transition: opacity 180ms ease;
     }
 
-    .zoomable:is(:hover, :focus-visible) {
-        opacity: .82;
+    .business-card .image-preview:has(> .zoomable:is(:hover, :focus-visible))::after {
+        opacity: .08;
     }
 }
 
@@ -180,7 +193,7 @@ a,
     a[href],
     .language-switch button,
     .theme-switch .theme-swatch,
-    .zoomable {
+    .business-card .image-preview::after {
         transition: none !important;
     }
 
