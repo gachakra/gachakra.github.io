@@ -19,10 +19,10 @@ ARTWORK_DIR = PUBLIC / "image" / "artworks"
 MANIFEST = ROOT / "src" / "content" / "artworks" / "artworks.ts"
 MANIFEST_DECLARATION = "export const artworks: readonly Artwork[] = "
 ARTWORK = {
-    "HITUJI": "Kinoto No.8 Sheep Rev",
-    "SARU": "Kanoe No.9 Monkey Dev",
-    "USAGI": "Mizonoto No.4 Rabbit Arch",
-    "TATSU": "Mizunoe No.5 Dragon Des",
+    "HITUJI": ("sheep", "Kinoto No.8 Sheep Rev"),
+    "SARU": ("monkey", "Kanoe No.9 Monkey Dev"),
+    "USAGI": ("rabbit", "Mizonoto No.4 Rabbit Arch"),
+    "TATSU": ("dragon", "Mizunoe No.5 Dragon Des"),
 }
 
 
@@ -64,11 +64,13 @@ def main():
     existing = json.loads(body)
     if not isinstance(existing, list) or len(existing) != len(ARTWORK):
         raise ValueError("Artwork manifest does not match the generator catalog")
-    for item, (name, alt) in zip(existing, ARTWORK.items()):
+    for item, (name, (artwork_id, alt)) in zip(existing, ARTWORK.items()):
         full_url = f"/image/artworks/{name}-full.webp"
         preview_url = f"/image/artworks/{name}-preview.webp"
-        if not isinstance(item, dict) or set(item) - {"src", "width", "height", "alt", "fullSrc"}:
+        if not isinstance(item, dict) or set(item) - {"id", "src", "width", "height", "alt", "fullSrc"}:
             raise ValueError(f"{name}: unexpected artwork manifest shape")
+        if item.get("id") != artwork_id:
+            raise ValueError(f"{name}: unexpected artwork ID")
         if item.get("alt") != alt or item.get("src") not in (full_url, preview_url):
             raise ValueError(f"{name}: unexpected artwork manifest entry")
         if item.get("fullSrc") != (full_url if item["src"] == preview_url else None):
@@ -79,7 +81,7 @@ def main():
     unused_previews = []
     totals = [0, 0, 0]
     print(f'{"Image":<10} {"Original":>12} {"Full WebP":>12} {"List WebP":>12}  Dimensions')
-    for name, alt in ARTWORK.items():
+    for name, (artwork_id, alt) in ARTWORK.items():
         original = source_dir / f"{name}.png"
         if original.resolve().is_relative_to(ROOT):
             raise ValueError(f"{name}: original must be outside the repository")
@@ -119,6 +121,7 @@ def main():
             selected_path = preview_path
             outputs[ARTWORK_DIR / f"{name}-preview.webp"] = small
         entry = {
+            "id": artwork_id,
             "src": selected_path,
             "width": preview.width,
             "height": preview.height,

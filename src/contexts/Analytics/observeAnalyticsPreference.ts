@@ -3,7 +3,7 @@ const storageKey = 'notonza.analyticsOptOut'
 // 容量不足で書き込めない場合も、この文書では履歴からの復帰後も停止を維持する。
 let unsavedOptOut = false
 
-function isOptedOut() {
+export function isOptedOut() {
   try {
     return unsavedOptOut || localStorage.getItem(storageKey) === '1'
   }

@@ -71,7 +71,14 @@
     // Normal hover/focus enables native link activation; this fallback
     // covers direct activation before a destination has been assigned.
     function openMail(event) {
-        if (event.currentTarget.hasAttribute('href')) return;
+        // href がある場合の Enter はブラウザが生成する click と重複させない。
+        const nativeLink = event.currentTarget.hasAttribute('href');
+        if (event.type === 'click' || !nativeLink) {
+            event.currentTarget.dispatchEvent(new Event('notonza:contact-activate'));
+        }
+        if (nativeLink) {
+            return;
+        }
         event.preventDefault();
         window.location.href = `mailto:${getAddress()}`;
     }

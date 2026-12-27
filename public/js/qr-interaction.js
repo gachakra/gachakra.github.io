@@ -262,7 +262,15 @@
 
     for (const type of ['pointerup', 'pointercancel']) {
         window.addEventListener(type, event => {
-            if (press && event.pointerId === press.id) finishPress();
+            if (!press || event.pointerId !== press.id) {
+                return;
+            }
+            const completed = type === 'pointerup'
+                && Math.hypot(event.clientX - press.x, event.clientY - press.y) <= movementTolerance;
+            finishPress();
+            if (completed) {
+                link.dispatchEvent(new Event('notonza:qr-press'));
+            }
         }, { passive: true });
     }
 

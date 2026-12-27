@@ -412,9 +412,10 @@ export function BusinessCardImages() {
 
   return (
       <div className="images" ref={container}>
-        {Object.values(artwork).map(({ name, width, height, alt, fullSrc, mask }) => (
+        {Object.entries(artwork).map(([side, { name, width, height, alt, fullSrc, mask }]) => (
             <span key={name} className="image-preview">
               <img src={`/image/business-card/${name}.webp`}
+                   data-card-side={side}
                    data-full-src={fullSrc}
                    width={width}
                    height={height}

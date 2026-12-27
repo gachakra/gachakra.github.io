@@ -37,7 +37,11 @@
     switches.forEach(button => {
         button.addEventListener('click', () => {
             const language = button.dataset.selectLanguage;
+            const previous = document.documentElement.lang;
             applyLanguage(language);
+            if (previous !== document.documentElement.lang) {
+                document.dispatchEvent(new CustomEvent('notonza:language-change', { detail: previous }));
+            }
             try {
                 localStorage.setItem(storageKey, language);
             } catch {

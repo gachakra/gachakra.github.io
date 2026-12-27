@@ -1,3 +1,4 @@
+import { prepareSampleCopyTracking, trackSampleOpen } from '@/contexts/Analytics/tracking'
 import type { Sample } from '@/content/software-projects/samples'
 
 type ScrollPosition = { x: number; y: number }
@@ -85,6 +86,7 @@ export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sa
     dialog.scrollTop = 0
     lockPageScroll(scrollPosition)
     title.focus({ preventScroll: true })
+    trackSampleOpen({ sampleId: sample.id })
   }, { capture: true, signal })
 
   close.addEventListener('click', () => dialog.close(), { signal })
@@ -196,9 +198,11 @@ export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sa
     if (!code) {
       return
     }
+    const trackSampleCopy = prepareSampleCopyTracking({ sampleId: opener?.dataset.sample })
     const ja = document.documentElement.lang === 'ja'
     try {
       await navigator.clipboard.writeText(code.textContent ?? '')
+      trackSampleCopy()
       if (!signal.aborted && dialog.open && content.contains(code)) {
         status.textContent = ja ? 'コピーしました。' : 'Copied.'
       }

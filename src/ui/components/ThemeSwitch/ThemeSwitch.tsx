@@ -1,5 +1,6 @@
 'use client'
 
+import { trackThemeChange } from '@/contexts/Analytics/tracking'
 import { themes, type Theme } from '@/stores/theme/Theme'
 import { useTheme } from '@/stores/theme/ThemeProvider'
 
@@ -28,7 +29,10 @@ export function ThemeSwitch() {
                 aria-label={labels[value]}
                 title={labels[value]}
                 aria-pressed={value === theme}
-                onClick={() => selectTheme(value)}
+                onClick={() => {
+                  selectTheme(value)
+                  trackThemeChange({ from: theme, to: value })
+                }}
             >
               <span className="theme-swatch" aria-hidden="true"/>
             </button>
