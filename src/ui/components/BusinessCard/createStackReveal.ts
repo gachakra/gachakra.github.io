@@ -1,5 +1,3 @@
-import type { RevealClock } from './cardPlaybackProgress'
-
 // Coordinates in the 768 × 1266 paper mask. The original stays in the <img>.
 // All coordinates refer to the supplied artwork, including the QR marks.
 type Heading = [top: number, bottom: number, ...glyphGaps: number[]]
@@ -67,6 +65,13 @@ const rowDuration = 150
 // The last two codes form a quick double beat. Only lift the paper mask:
 // each code appears at its final size and position in the original image.
 const codeInterval = 430
+export const finalPairWait = 530
+
+export type RevealClock = {
+  origin?: number
+  pairStart?: number
+}
+
 type CodeTiming = {
   stacked: boolean
   clock: RevealClock
@@ -170,7 +175,7 @@ export function createStackReveal(
 
     // Only the final double beat waits for the front's last blink.
     if (clock.pairStart === undefined && elapsed >= earliestPair && cue === 'free') {
-      clock.pairStart = previous >= earliestPair ? elapsed + 530 : elapsed
+      clock.pairStart = previous >= earliestPair ? elapsed + finalPairWait : elapsed
     }
     for (const { x, y, size, lower, beat } of codes) {
       const start = (lower ? clock.pairStart ?? Infinity : firstCode) + beat

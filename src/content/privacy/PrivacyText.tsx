@@ -34,7 +34,7 @@ export function PrivacyText() {
 
           <h3>3. Site preferences and external services</h3>
           <p>The site stores your chosen language and color theme in your browser's local storage (notonza.language and notonza.theme) to remember your preferences. If you turn off Google Analytics on this site, we also store that choice (notonza.analyticsOptOut) in this browser. Clearing the site's data removes these preferences, including the opt-out.</p>
-          <p>To resume the business card animation when you return from another page on this site, we temporarily store its progress in this tab’s sessionStorage (notonza.cardPlayback.v1). Where supported, we also mark completion in this tab’s history. This information stays in your browser. Reloading the home page resets the animation.</p>
+          <p>To resume the business card animation when you return from another page on this site, we temporarily store its progress in this tab’s sessionStorage (notonza.cardPlayback.v1). Where supported, we also save the playback position and completion status in this tab’s history. This information stays in your browser. Reloading the home page resets the animation.</p>
           <p>GitHub Pages hosts the site and may process connection information such as IP addresses for delivery and security. Google Fonts and Adobe Fonts deliver web fonts; your browser connects to their servers, which may receive IP addresses and other request information. These services may process information outside your country.</p>
           <ul>
             <li>
@@ -75,7 +75,7 @@ export function PrivacyText() {
 
           <h3>3. サイト設定と外部サービス</h3>
           <p>当サイトでは、選択した言語と配色を保持するため、ブラウザの localStorage（notonza.language、notonza.theme）を使用します。当サイトで Google Analytics の計測を停止した場合は、その設定（notonza.analyticsOptOut）も同じブラウザに保存します。サイトデータを削除すると、計測の停止を含むこれらの設定が解除されます。</p>
-          <p>サイト内の別のページから戻ったときに名刺のアニメーションを続きから再生できるよう、タブごとの sessionStorage（notonza.cardPlayback.v1）に再生状況を一時保存します。対応ブラウザでは、同じタブの履歴にも再生完了を記録します。この情報は外部に送信しません。トップページを再読み込みすると、再生状況はリセットされます。</p>
+          <p>サイト内の別のページから戻ったときに名刺のアニメーションを続きから再生できるよう、タブごとの sessionStorage（notonza.cardPlayback.v1）に再生状況を一時保存します。対応ブラウザでは、同じタブの履歴にも再生位置と完了状態を記録します。この情報は外部に送信しません。トップページを再読み込みすると、再生状況はリセットされます。</p>
           <p>当サイトは GitHub Pages で公開しており、配信やセキュリティのため IP アドレス等の通信情報が処理される場合があります。また、Google Fonts および Adobe Fonts による Web フォントの配信時には、利用者のブラウザが各サービスのサーバーに接続し、IP アドレス等の通信情報が送信される場合があります。各サービスでは、利用者の所在国以外で情報が処理される場合があります。</p>
           <ul>
             <li>

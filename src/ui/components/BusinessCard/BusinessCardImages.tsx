@@ -3,10 +3,11 @@
 import { useEffect, useRef } from 'react'
 import { cardTimeline, paintCardTyping } from './businessCardTyping'
 import { desktopCardQuery, mobileStartDistance } from './cardScroll'
-import { completeCardPlayback, readCardProgress, saveCardProgress } from './cardPlaybackProgress'
-import type { CardPlaybackProgress, CardPosition, RevealClock } from './cardPlaybackProgress'
+import { createCardPlaybackProgress } from './cardPlaybackProgress'
+import type { CardPlaybackProgress, CardPosition } from './cardPlaybackProgress'
 import { prepareCardHop } from './prepareCardHop'
 import { createStackReveal } from './createStackReveal'
+import type { RevealClock } from './createStackReveal'
 
 const idleDelay = 3500
 // 裏面は開始直前まで印刷面を見せる。わずかな逆スクロールでは再生を止めない。
@@ -93,9 +94,12 @@ function createPlayback(
     pausedByHover: false,
     uncoveredByClose: false,
     get started() { return !!paint || position !== null },
-    get position(): CardPosition {
+    positionAt(now: number): CardPosition {
       if (finished) {
         return 'done'
+      }
+      if (playing) {
+        return now - origin
       }
       return this.started ? elapsed : null
     },
@@ -136,7 +140,8 @@ function createPlayback(
 }
 
 function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
-  const start = (saved?: CardPlaybackProgress) => {
+  const progress = createCardPlaybackProgress()
+  const start = (saved?: CardPlaybackProgress, restored = false) => {
     if (reduced.matches || (saved?.front === 'done' && saved.back === 'done')) {
       return
     }
@@ -144,7 +149,7 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
     const desktop = matchMedia(desktopCardQuery)
     const hover = matchMedia('(hover: hover) and (pointer: fine)')
     const [frontImage, backImage] = cards.querySelectorAll('img')
-    const reveal: RevealClock = saved?.reveal ?? {}
+    const reveal: RevealClock = { ...saved?.reveal }
     let headingsReady = reveal.origin !== undefined
     let secondCodeVisible = saved?.secondCodeVisible ?? false
     let heldSince: number | undefined
@@ -201,7 +206,7 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
         return
       }
       if (other.finished) {
-        completeCardPlayback(saved?.startEntry)
+        progress.save({ front: 'done', back: 'done', reveal: {}, secondCodeVisible: true }, true)
       }
       else {
         other.wake()
@@ -212,12 +217,14 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
     const initialY = origin?.detail ?? Math.max(0, window.scrollY)
     const header = document.querySelector<HTMLElement>('.container > .site-header')
     let backInView = false
+    let departed = false
     let timer: number | undefined
     let deadline: number | undefined
     const viewerOpen = () => !!document.querySelector('body > .enlarged-img')
     let enlarged = viewerOpen()
     const earlyScroll = performance.getEntriesByName('card-early-scroll', 'mark').length > 0
-    let requested = !!saved || earlyScroll || performance.getEntriesByName('card-early-hover', 'mark').length > 0
+    const started = saved && (saved.front !== null || saved.back !== null)
+    let requested = started || earlyScroll || performance.getEntriesByName('card-early-hover', 'mark').length > 0
 
     // 初回スクロールの前に配置しておく。先に再生が始まる場合は固定を解除する。
     const release = desktop.matches && !requested && !enlarged && initialY === 0
@@ -230,25 +237,36 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
       sides.forEach(side => side.pause())
     }
 
-    const leave = () => {
-      suspend()
+    // navigate はキャンセルされ得る。両面の時計を止めず、同じ時刻で読み取る。
+    const record = (history: boolean) => {
       if (front.finished && back.finished) {
         return
       }
       // ルビ待ちの時間は表面の進行に含めない。裏面は表とは別の時計で動く。
-      const position = front.position
-      saveCardProgress({
-        startEntry: saved?.startEntry,
+      const now = performance.now()
+      const position = front.positionAt(now)
+      progress.save({
         front: typeof position === 'number' ? heldSince ?? position - extraWait : position,
-        back: back.position,
-        reveal,
+        back: back.positionAt(now),
+        reveal: { ...reveal },
         secondCodeVisible,
-      })
+      }, history)
+    }
+
+    progress.onDeparture(() => record(true), signal)
+    const leave = () => {
+      suspend()
+      record(false)
     }
 
     // One start signal for the pair. Each face retains its own clock for
     // hovering, scrolling into view on a phone and resuming after zoom.
     const update = () => {
+      // 履歴復元では pageshow より先に visible になる。古い時計を再開しない。
+      if (departed) {
+        return
+      }
+
       // Recheck the current geometry even if the start signal (scroll,
       // idle or return from zoom) preceded the next observer callback.
       if (!desktop.matches && !back.finished) {
@@ -263,7 +281,7 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
       const now = performance.now()
       window.clearTimeout(timer)
       if (!requested) {
-        const firstView = performance.getEntriesByName('card-first-view', 'mark')[0]
+        const firstView = restored ? undefined : performance.getEntriesByName('card-first-view', 'mark')[0]
         deadline ??= (firstView?.startTime ?? now) + idleDelay
         if (deadline > now) {
           timer = window.setTimeout(requestStart, Math.ceil(deadline - now))
@@ -420,19 +438,21 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
       front.wake()
       back.wake()
     }, { signal })
-    window.addEventListener('pagehide', leave, { signal })
-    window.addEventListener('pageshow', update, { signal })
+    window.addEventListener('pagehide', () => {
+      departed = true
+      leave()
+    }, { signal })
     return finish
   }
 
-  let stop = start(readCardProgress())
+  let stop = start(progress.initial)
   const restore = (event: PageTransitionEvent) => {
     // 別のトップページで再生が進んだ後に古い文書へ戻っても巻き戻さない。
     if (event.persisted) {
-      const latest = readCardProgress(true)
+      const latest = progress.restore()
       if (latest) {
         stop?.()
-        stop = start(latest)
+        stop = start(latest, true)
       }
     }
   }
@@ -457,7 +477,8 @@ export function BusinessCardImages() {
     const title = document.querySelector<HTMLAnchorElement>('.site-title-link')
     const toTop = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-          event.shiftKey || event.altKey || title?.href !== location.href) {
+          event.shiftKey || event.altKey || title?.origin !== location.origin || title.pathname !== '/' ||
+          (title.target && title.target !== '_self') || title.hasAttribute('download')) {
         return
       }
       event.preventDefault()

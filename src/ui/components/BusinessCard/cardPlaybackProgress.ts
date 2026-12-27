@@ -1,51 +1,28 @@
+import { finalPairWait } from './createStackReveal'
+import type { RevealClock } from './createStackReveal'
+
 // null はまだ実行していない面。表と裏を別々に扱い、未表示の裏まで完了扱いにしない。
 export type CardPosition = number | 'done' | null
 
-export type RevealClock = {
-  origin?: number
-  pairStart?: number
-}
-
 export type CardPlaybackProgress = {
-  startEntry?: string
   front: CardPosition
   back: CardPosition
   reveal: RevealClock
   secondCodeVisible: boolean
 }
 
-const key = 'notonza.cardPlayback.v1'
+type Snapshot = CardPlaybackProgress & {
+  startEntry?: string
+  revision: number
+}
 
-// Firefox で古い文書が BFCache から戻ると、sessionStorage も離脱時の値になることがある。
-// 同じ再生を完了した履歴だけを照合する。リロードや別の訪問には引き継がない。
-type TabNavigation = {
+type TabNavigation = EventTarget & {
   currentEntry: NavigationHistoryEntry | null
   entries(): NavigationHistoryEntry[]
   updateCurrentEntry(options: { state: unknown }): void
 }
 
-function tabNavigation() {
-  return (window as Window & { navigation?: TabNavigation }).navigation
-}
-
-const completed: CardPlaybackProgress = { front: 'done', back: 'done', secondCodeVisible: true, reveal: {} }
-
-export function completeCardPlayback(startEntry?: string) {
-  saveCardProgress(completed)
-  if (!startEntry) {
-    return
-  }
-  try {
-    const tab = tabNavigation()
-    const state = tab?.currentEntry?.getState()
-    if (state == null || state.constructor === Object) {
-      tab?.updateCurrentEntry({ state: { ...state, notonzaCardFinished: startEntry } })
-    }
-  }
-  catch {
-    // 履歴への記録ができない場合も通常のページ移動には sessionStorage を使える。
-  }
-}
+const key = 'notonza.cardPlayback.v1'
 
 function isTime(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0
@@ -55,33 +32,35 @@ function isPosition(value: unknown): value is CardPosition {
   return value === null || value === 'done' || isTime(value)
 }
 
-export function readCardProgress(restored = false): CardPlaybackProgress | undefined {
+function isSnapshot(value: unknown): value is Snapshot {
+  if (!value || typeof value !== 'object') {
+    return false
+  }
+  const { startEntry, revision, front, back, reveal, secondCodeVisible } = value as Snapshot
+  if ((startEntry !== undefined && typeof startEntry !== 'string') ||
+      !Number.isSafeInteger(revision) || revision < 0 || !isPosition(front) || !isPosition(back) ||
+      typeof secondCodeVisible !== 'boolean' || !reveal || typeof reveal !== 'object' || Array.isArray(reveal)) {
+    return false
+  }
+  const { origin, pairStart } = reveal
+  if (back === 'done') {
+    return true
+  }
+  if (origin === undefined) {
+    return pairStart === undefined && !secondCodeVisible
+  }
+  return isTime(back) && isTime(origin) && origin <= back &&
+      (pairStart === undefined || (secondCodeVisible && isTime(pairStart) && pairStart <= back - origin + finalPairWait))
+}
+
+function readSession(reset = false): Snapshot | undefined {
   try {
-    // BFCache では最初に開いたときの navigation.type が残る。
-    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-    if (!restored && navigation?.type !== 'back_forward' &&
-        (navigation?.type === 'reload' || !document.referrer.startsWith(location.origin + '/'))) {
+    if (reset) {
       sessionStorage.removeItem(key)
       return
     }
-
-    const raw = sessionStorage.getItem(key)
-    if (!raw) {
-      return
-    }
-    const value = JSON.parse(raw)
-    if (value && (value.startEntry === undefined || typeof value.startEntry === 'string') &&
-        isPosition(value.front) && isPosition(value.back) &&
-        (value.front !== null || value.back !== null) && typeof value.secondCodeVisible === 'boolean' &&
-        value.reveal && typeof value.reveal === 'object' && !Array.isArray(value.reveal) &&
-        (value.reveal.origin === undefined || isTime(value.reveal.origin)) &&
-        (value.reveal.pairStart === undefined || isTime(value.reveal.pairStart))) {
-      if (restored && value.startEntry && tabNavigation()?.entries().some(
-          entry => entry.getState()?.notonzaCardFinished === value.startEntry,
-      )) {
-        saveCardProgress(completed)
-        return completed
-      }
+    const value = JSON.parse(sessionStorage.getItem(key) ?? 'null')
+    if (isSnapshot(value)) {
       return value
     }
   }
@@ -90,15 +69,73 @@ export function readCardProgress(restored = false): CardPlaybackProgress | undef
   }
 }
 
-export function saveCardProgress(progress: CardPlaybackProgress) {
-  if (progress.front === null && progress.back === null) {
-    return
-  }
+function writeSession(snapshot: Snapshot) {
   try {
-    const startEntry = progress.startEntry ?? tabNavigation()?.currentEntry?.id
-    sessionStorage.setItem(key, JSON.stringify({ ...progress, startEntry }))
+    sessionStorage.setItem(key, JSON.stringify(snapshot))
   }
   catch {
     // 同じ文書内での再生とリンク操作は保存の可否に依存しない。
   }
+}
+
+export function createCardPlaybackProgress() {
+  const tab = (window as Window & { navigation?: TabNavigation }).navigation
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+  const traversal = navigation?.type === 'back_forward'
+  const reset = !traversal && (navigation?.type === 'reload' || !document.referrer.startsWith(location.origin + '/'))
+  let latest = readSession(reset)
+  // 再生前に離れても、最初の文書が同じ回の続きを識別できるようにする。
+  const startEntry = latest?.startEntry ?? tab?.currentEntry?.id
+
+  function restore() {
+    // Firefox では BFCache と一緒に古い sessionStorage が戻ることがある。
+    // 表裏の同期を保つため、同じ回の最新の記録を丸ごと採用する。
+    const consider = (record: unknown) => {
+      if (isSnapshot(record) && record.startEntry === startEntry && record.revision > (latest?.revision ?? -1)) {
+        latest = record
+      }
+    }
+    consider(readSession())
+    if (tab && startEntry) {
+      for (const entry of tab.entries()) {
+        consider(entry.getState()?.notonzaCard)
+      }
+    }
+    if (latest) {
+      writeSession(latest)
+    }
+    return latest
+  }
+
+  function save(progress: CardPlaybackProgress, history: boolean) {
+    latest = { ...progress, startEntry, revision: (latest?.revision ?? 0) + 1 }
+    writeSession(latest)
+    if (!history || !tab?.currentEntry || !startEntry) {
+      return
+    }
+    try {
+      const state = tab.currentEntry.getState()
+      if (state == null || state.constructor === Object) {
+        tab.updateCurrentEntry({ state: { ...state, notonzaCard: latest } })
+      }
+    }
+    catch {
+      // 履歴を更新できない場合も通常のページ移動には sessionStorage を使える。
+    }
+  }
+
+  function onDeparture(record: () => void, signal: AbortSignal) {
+    // pagehide 時点の履歴更新は遷移先から見えないことがある。遷移の中止や横取りはしない。
+    tab?.addEventListener('navigate', event => {
+      const { destination, navigationType } = event as Event & {
+        destination: { sameDocument: boolean }
+        navigationType: string
+      }
+      if (!event.defaultPrevented && !destination.sameDocument && navigationType !== 'reload') {
+        record()
+      }
+    }, { signal })
+  }
+
+  return { initial: traversal ? restore() : latest, restore, save, onDeparture }
 }
