@@ -19,48 +19,68 @@ export function observeSectionViews(signal: AbortSignal) {
     return
   }
 
+  const header = document.querySelector('.site-header')
   const pending = new Map<Element, SectionId>()
   const timers = new Map<Element, number>()
-  let observing = false
+  let observer: IntersectionObserver | undefined
+  let headerHeight = 0
 
   function cancel(target: Element) {
     window.clearTimeout(timers.get(target))
     timers.delete(target)
   }
 
-  const observer = new IntersectionObserver(entries => {
+  function handleIntersections(entries: IntersectionObserverEntry[], source: IntersectionObserver) {
+    // 再構築前の通知で、新しい監視のタイマーを取り消さない。
+    if (source !== observer) {
+      return
+    }
+
     for (const { target, intersectionRatio } of entries) {
       cancel(target)
       const sectionId = pending.get(target)
-      if (!observing || !sectionId || intersectionRatio < 0.5) {
+      if (!sectionId || intersectionRatio < 0.5) {
         continue
       }
       timers.set(target, window.setTimeout(() => {
         timers.delete(target)
-        if (observing && !document.hidden) {
+        if (source === observer && !document.hidden) {
           trackSectionView({ sectionId })
-          observer.unobserve(target)
+          source.unobserve(target)
           pending.delete(target)
         }
       }, 1000))
     }
-  }, { threshold: 0.5 })
+  }
 
   function pause() {
-    observing = false
-    observer.disconnect()
-    observer.takeRecords()
+    observer?.disconnect()
+    observer?.takeRecords()
+    observer = undefined
     timers.forEach((_, target) => cancel(target))
   }
 
   function observeVisiblePage() {
-    if (document.hidden || document.querySelector('dialog[open], .enlarged-img')) {
+    if (signal.aborted || document.hidden || document.querySelector('dialog[open], .enlarged-img')) {
       pause()
+      return
     }
-    else if (!observing && !signal.aborted) {
-      observing = true
-      pending.forEach((_, target) => observer.observe(target))
+
+    // sticky の top は 0。ページ先頭でヘッダーの上にある余白は高さに含めない。
+    const height = Math.ceil(header?.getBoundingClientRect().height ?? 0)
+    if (observer && height === headerHeight) {
+      return
     }
+
+    // rootMargin は作成後に変更できない。計測済みの目印は復活させない。
+    pause()
+    headerHeight = height
+    const next = new IntersectionObserver(handleIntersections, {
+      rootMargin: `-${height}px 0px 0px`,
+      threshold: 0.5,
+    })
+    observer = next
+    pending.forEach((_, target) => next.observe(target))
   }
 
   for (const [id, selector] of markers) {
@@ -79,11 +99,21 @@ export function observeSectionViews(signal: AbortSignal) {
     overlays.observe(dialog, { attributeFilter: ['open'] })
   }
 
+  let resize: ResizeObserver | undefined
+  if (header && 'ResizeObserver' in window) {
+    resize = new ResizeObserver(observeVisiblePage)
+    resize.observe(header, { box: 'border-box' })
+  }
+  else if (header) {
+    window.addEventListener('resize', observeVisiblePage, { signal })
+  }
+
   observeVisiblePage()
   document.addEventListener('visibilitychange', observeVisiblePage, { signal })
   window.addEventListener('pagehide', pause, { signal })
   window.addEventListener('pageshow', observeVisiblePage, { signal })
   signal.addEventListener('abort', () => {
+    resize?.disconnect()
     overlays.disconnect()
     pause()
   }, { once: true })
