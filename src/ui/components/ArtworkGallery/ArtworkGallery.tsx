@@ -154,6 +154,7 @@ export function ArtworkGallery() {
                 <span className="image-preview">
                   <img className="mm-columns__img zoomable"
                        draggable={false}
+                       data-artwork-id={artwork.id}
                        src={artwork.src}
                        data-full-src={artwork.fullSrc}
                        width={artwork.width}
