@@ -84,7 +84,7 @@ export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
               element.style.removeProperty('--typed')
               element.style.removeProperty('--caret')
             }
-            for (const property of ['opacity', 'transform', 'clip-path', 'text-shadow']) {
+            for (const property of ['opacity', 'transform', 'clip-path', 'text-shadow', '--code-flash']) {
               element.style.removeProperty(property)
             }
           })

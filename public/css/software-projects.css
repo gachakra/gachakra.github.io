@@ -145,6 +145,19 @@
     border-color: var(--theme-sample-accent);
 }
 
+/* Keep each code or diagram surface tinted over its playback control. */
+@media (hover: hover) and (pointer: fine) {
+  .sample-animation-shell:is(:hover, :has(:focus-visible)) > .sample-card {
+    background-color: color-mix(in srgb, var(--theme-sample-background), var(--theme-sample-tint) 45%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sample-card {
+    transition: background-color 180ms ease;
+  }
+}
+
 .sample-card:focus-visible,
 .sample-dialog button:focus-visible {
     outline: 3px solid var(--theme-sample-accent);
@@ -263,6 +276,70 @@
   white-space: nowrap;
 }
 
+/* 背景が明るいテーマでは、文字を濃く保って周りに光を置く。 */
+@media (prefers-reduced-motion: no-preference) {
+  [data-combat-case] .syntax-keyword,
+  .byte-line .syntax-keyword {
+    --flash-ink: var(--theme-syntax-keyword);
+    --flash-halo: light-dark(#db8acf, #eebaff);
+  }
+
+  .combat-action,
+  .combat-action .syntax-type,
+  [data-combat-case] .syntax-type,
+  .byte-line .syntax-type,
+  [data-sample="sample-next"] .execution-signal {
+    --flash-ink: var(--theme-syntax-type);
+    --flash-halo: light-dark(#4be2b5, #50ffe3);
+  }
+
+  .combat-action,
+  [data-sample="sample-next"] .execution-binding {
+    --flash-ink: var(--theme-code-text);
+  }
+
+  [data-sample="sample-next"] .execution-signal.syntax-function {
+    --flash-ink: var(--theme-syntax-function);
+  }
+
+  .combat-class .syntax-number,
+  .combat-score,
+  .byte-line .syntax-number,
+  .byte-result,
+  [data-sample="sample-next"] .execution-current,
+  [data-sample="sample-next"] .execution-signal.syntax-string {
+    --flash-ink: var(--theme-syntax-number);
+    --flash-halo: light-dark(#ffbf38, #ffcb55);
+    --flash-peak: light-dark(#542701, #fffbd2);
+  }
+
+  [data-sample="sample-next"] .execution-current {
+    --flash-ink: var(--theme-code-text);
+  }
+
+  [data-sample="sample-next"] .execution-signal.syntax-string {
+    --flash-ink: var(--theme-syntax-string);
+  }
+
+  .combat-score,
+  .byte-result {
+    --flash-ink: var(--theme-syntax-comment);
+  }
+
+  :is([data-combat-case] .syntax-keyword, [data-combat-case] .syntax-type,
+      .combat-action, .combat-action .syntax-type, .combat-class .syntax-number, .combat-score,
+      .byte-line .syntax-keyword, .byte-line .syntax-type, .byte-line .syntax-number, .byte-result,
+      [data-sample="sample-next"] .execution-signal) {
+    --power: var(--code-flash, 0);
+    color: color-mix(in srgb, var(--flash-ink), var(--flash-peak, light-dark(#141827, white)) calc(100% * var(--power)));
+    -webkit-text-stroke-width: calc(.38px * var(--power));
+    text-shadow:
+      0 0 2px color-mix(in srgb, var(--flash-halo) calc(94% * var(--power)), transparent),
+      0 0 7px color-mix(in srgb, var(--flash-halo) calc(96% * var(--power)), transparent),
+      0 0 12px color-mix(in srgb, var(--flash-halo) calc(70% * var(--power)), transparent);
+  }
+}
+
 .combat-class,
 .combat-policy,
 .combat-results {
@@ -315,7 +392,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .byte-part > span {
     display: block;
-    clip-path: inset(0 calc(100% - var(--typed, 100%)) 0 0);
+    /* 入力済みの case からは光だけが字幅の外へ広がる。 */
+    clip-path: inset(-6px calc(100% - var(--typed, calc(100% + 6px)) - 6px * var(--code-flash, 0)) -6px -6px);
   }
 
   .byte-part::after {

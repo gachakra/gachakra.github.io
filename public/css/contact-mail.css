@@ -23,6 +23,13 @@
 }
 
 @media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) {
+    .contact-mail.is-positioned,
+    .header-signature-mark {
+        --contact-mail-duration: 360ms;
+        --contact-plane-entrance-duration: 300ms;
+        --contact-mail-easing: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
     /* 同じ重ね順なら、斜めのアドレスと重なる部分では DOM 上で後にある X が優先される。 */
     .contact-mail.is-positioned,
     .qr-page-content ~ .sns-icons .footer-social-link--x {
@@ -30,6 +37,7 @@
     }
 
     .contact-mail.is-positioned {
+        --contact-plane-lift: 7px;
         position: fixed;
         left: var(--contact-mail-x);
         top: var(--contact-mail-y);
@@ -41,11 +49,7 @@
         color: var(--theme-contact-envelope);
         text-decoration: none;
         cursor: pointer;
-        --contact-mail-duration: 360ms;
-        --contact-plane-lift: 7px;
-        --contact-plane-entrance-duration: 300ms;
         --contact-mail-address-delay: 60ms;
-        --contact-mail-easing: cubic-bezier(0.16, 1, 0.3, 1);
         /* Stay at the viewport bottom until the footer row reaches the mark. */
     }
 
@@ -153,10 +157,16 @@
     }
 }
 
+@property --contact-plane-drift-height {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 /* Animate the inner SVG separately from the entrance transform, so the
    hover target, optical X offset and footer docking coordinates stay fixed. */
 @keyframes contact-plane-drift {
-    0%, 100% { transform: translateY(0); }
+    0%, 100% { transform: translateY(var(--flight-low, 0px)); }
     38% {
         transform: translateY(var(--contact-plane-drift-height));
         /* PC の初回も頂点から先は通常の浮遊と同じ速度曲線に戻す。 */
@@ -164,17 +174,72 @@
     }
 }
 
+/* Scale both turning points together when landing between them. */
+@property --signature-flight-scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes signature-first-ascent {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--contact-plane-drift-height)); }
+}
+
+@keyframes signature-first-descent {
+  from { transform: translateY(var(--contact-plane-drift-height)); }
+  to { transform: translateY(var(--flight-low)); }
+}
+
 @media (min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane > svg {
-        --contact-plane-drift-height: -10px;
-        --flight-cycle: 5.5s;
-        --flight-easing: cubic-bezier(0.72, 0, 0.28, 1);
-        /* 上昇からそのまま浮遊につなげ、最初の頂点までは早めに加速する。 */
-        animation:
-            contact-plane-drift var(--flight-cycle) cubic-bezier(0.18, 0, 0.36, 1) var(--contact-plane-entrance-duration),
-            contact-plane-drift var(--flight-cycle) var(--flight-easing)
-                calc(var(--contact-plane-entrance-duration) + var(--flight-cycle)) infinite;
-    }
+  .contact-mail-mark--plane > svg {
+    transition: --contact-plane-drift-height var(--contact-mail-duration) var(--contact-mail-easing);
+  }
+
+  .contact-mail:is(:hover, :focus-visible) .contact-mail-mark--plane > svg {
+    --contact-plane-drift-height: -10px;
+    transition-duration: var(--contact-plane-entrance-duration);
+  }
+
+  .header-signature-mark {
+    transition: --signature-flight-scale var(--signature-landing);
+  }
+
+  /* The address stays mounted through the exit fade, keeping both timelines
+     running while the plane and signature return from their current heights. */
+  .contact-mail-address:not(:empty) ~ .contact-mail-mark--plane > svg,
+  .site-header:has(+ .contact-mail.is-positioned > .contact-mail-address:not(:empty)) .header-signature-mark {
+    --flight-cycle: 5.5s;
+    --flight-easing: cubic-bezier(0.72, 0, 0.28, 1);
+  }
+
+  .contact-mail-address:not(:empty) ~ .contact-mail-mark--plane > svg {
+    animation:
+        contact-plane-drift var(--flight-cycle) cubic-bezier(0.18, 0, 0.36, 1) var(--contact-plane-entrance-duration),
+        contact-plane-drift var(--flight-cycle) var(--flight-easing)
+            calc(var(--contact-plane-entrance-duration) + var(--flight-cycle)) infinite;
+  }
+
+  .site-header:has(+ .contact-mail.is-positioned > .contact-mail-address:not(:empty)) .header-signature-mark {
+    /* Delay only the launch. Keep the first peak 720ms behind the plane, then
+       lengthen only the first descent to bring the ongoing delay to 1.02s. */
+    --signature-start: 780ms;
+    --first-peak: 3.11s;
+    --first-descent: 3.71s;
+    --flight-low: calc(-9px * var(--signature-flight-scale));
+    --contact-plane-drift-height: calc(-29px * var(--signature-flight-scale));
+    animation:
+        signature-first-ascent calc(var(--first-peak) - var(--signature-start))
+            cubic-bezier(.32, .21, .36, 1) var(--signature-start),
+        signature-first-descent var(--first-descent) var(--flight-easing) var(--first-peak),
+        contact-plane-drift var(--flight-cycle) var(--flight-easing)
+            calc(var(--first-peak) + var(--first-descent)) infinite;
+  }
+
+  .site-header:has(+ .contact-mail.is-positioned:is(:hover, :focus-visible)) .header-signature-mark {
+    --signature-flight-scale: 1;
+    transition: --signature-flight-scale 180ms ease-out;
+  }
 }
 
 /* On mobile/touch layouts the contact actions occupy their own rows.

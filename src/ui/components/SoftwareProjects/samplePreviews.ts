@@ -18,10 +18,14 @@ const byteUnitLines = byteUnitPreviewLines.map(parts => {
   return '<span class="sample-code-line byte-line">' + content + '</span>'
 }).join('')
 
-// 狭い Card でも Attack::Punch と Attack::Kick を見分けられるよう、
-// 先頭の空白だけをまとめて表示幅を調整する。コード文字列はそのまま保持する。
+// Preview だけで技名を単位に発光させ、元の字間・改行は維持する。
+// 末尾の実行結果はコメント内の数字だけを光らせる。
 function combatLines(markup: string) {
-  return codeLines(markup.replace(/^ +/gm, '<span class="combat-indent">$&</span>'))
+  return codeLines(markup
+      .replace(/^ +/gm, '<span class="combat-indent">$&</span>')
+      .replace(/<span class="syntax-type">(Attack|Skill)<\/span>::<span class="syntax-type">\w+<\/span>/g,
+          '<span class="combat-action">$&</span>')
+      .replace(/(\/\/ +)([\d_]+)(?=<\/span>)/g, '$1<span class="combat-score">$2</span>'))
 }
 
 const combatComboLines = [

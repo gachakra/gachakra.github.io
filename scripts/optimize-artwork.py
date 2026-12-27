@@ -19,10 +19,10 @@ ARTWORK_DIR = PUBLIC / "image" / "artworks"
 MANIFEST = ROOT / "src" / "content" / "artworks" / "artworks.ts"
 MANIFEST_DECLARATION = "export const artworks: readonly Artwork[] = "
 ARTWORK = {
-    "HITUJI": "Sheep illustration",
-    "SARU": "Monkey illustration",
-    "USAGI": "Rabbit illustration",
-    "TATSU": "Dragon illustration",
+    "HITUJI": "Kinoto No.8 Sheep Rev",
+    "SARU": "Kanoe No.9 Monkey Dev",
+    "USAGI": "Mizonoto No.4 Rabbit Arch",
+    "TATSU": "Mizunoe No.5 Dragon Des",
 }
 
 

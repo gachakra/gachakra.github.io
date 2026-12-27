@@ -47,7 +47,7 @@ export const byteUnitPreviewLines = [
   [
     `<span class="syntax-variable">$name</span> =`,
     ` <span class="syntax-type">ByteUnit</span>`,
-    `::<span class="syntax-type">MEBIBYTE</span>`,
+    `::<span class="syntax-type byte-selected">MEBIBYTE</span>`,
     `-&gt;name;`,
   ],
   [
@@ -58,13 +58,13 @@ export const byteUnitPreviewLines = [
     `<span class="syntax-variable">$decimal</span>`,
     `-&gt;<span class="syntax-function">fromName</span>(<span class="syntax-variable">$name</span>)`,
     `-&gt;<span class="syntax-function">format</span>();`,
-    ` <span class="syntax-comment">// '1,048,576'</span>`,
+    ` <span class="syntax-comment">// '<span class="byte-result">1,048,576</span>'</span>`,
   ],
   [
     `<span class="syntax-variable">$hex</span>`,
     `-&gt;<span class="syntax-function">fromName</span>(<span class="syntax-variable">$name</span>)`,
     `-&gt;<span class="syntax-function">format</span>();`,
-    `     <span class="syntax-comment">// '0x100000'</span>`,
+    `     <span class="syntax-comment">// '<span class="byte-result">0x100000</span>'</span>`,
   ],
 ] as const
 

@@ -1,4 +1,78 @@
 import type { AnimationSequence } from 'motion/react'
+import { flashCodeTokens } from './flashCodeTokens'
+
+type ExecutionBounds = { element: HTMLElement, top: number, bottom: number }
+
+function createNextExecutionSequence(
+    code: HTMLElement,
+    blocks: ExecutionBounds[],
+    signals: ExecutionBounds[],
+    lineHeight: number,
+    pageHeight: number,
+    maxOffset: number,
+): AnimationSequence {
+
+  const hidden = 'inset(0px 0px 100% 0px)'
+  const visible = 'inset(0px 0px 0% 0px)'
+  const sequence: AnimationSequence = [
+    [code, { y: [0, 0] }, { at: 0, duration: .01 }],
+    [blocks.map(block => block.element), { clipPath: [hidden, hidden] }, { at: 0, duration: .01 }],
+  ]
+  let time = .01
+  let offset = 0
+
+  function scrollTo(top: number) {
+    const next = Math.min(maxOffset, top)
+    if (next <= offset + .5) {
+      return
+    }
+
+    const duration = Math.min(1.12, .32 + (next - offset) / lineHeight * .06)
+    sequence.push([code, { y: [-offset, -next] }, { at: time, duration, ease: 'easeInOut' }])
+    time += duration
+    offset = next
+  }
+
+  for (const block of blocks) {
+    // 変数と Hook、notify とメッセージは同じ行で一緒に光らせる。
+    // 和欧混植で字面の高さが異なるため、各 Span の中心から行を求める。
+    const rows = new Map<number, HTMLElement[]>()
+    for (const signal of signals) {
+      if (!block.element.contains(signal.element)) {
+        continue
+      }
+      const row = Math.floor(((signal.top + signal.bottom) / 2 - block.top) / lineHeight)
+      const tokens = rows.get(row) ?? []
+      tokens.push(signal.element)
+      rows.set(row, tokens)
+    }
+
+    // 次の Block が入ってくる間に上から読み進め、着地後に発光を始める。
+    const start = time
+    scrollTo(block.top)
+    const scan = (block.bottom - block.top) / lineHeight * .12
+    sequence.push([block.element, { clipPath: [hidden, visible] }, {
+      at: (start + time) / 2, duration: scan, ease: 'linear',
+    }])
+    time = Math.max(time + .12, start + .46)
+
+    for (const [row, tokens] of rows) {
+      // 数行しか収まらない場合も下端の Mask に発光を隠さない。
+      scrollTo(block.top + (row + 1) * lineHeight - pageHeight)
+
+      const preserveEdits = tokens.some(token => token.classList.contains('execution-current'))
+      const notification = tokens.some(token => token.classList.contains('syntax-string'))
+      const duration = preserveEdits ? 1.38 : notification ? 1.1 : .86
+      flashCodeTokens(sequence, tokens, time, duration)
+      time += duration - .3
+    }
+    time += .6
+  }
+
+  scrollTo(maxOffset)
+  sequence.push([code, { y: [-offset, -offset] }, { at: time, duration: .85 }])
+  return sequence
+}
 
 export function createExecutionPreviewSequence(
     kind: 'nuxt' | 'next', preview: HTMLElement, code: HTMLElement,
@@ -31,24 +105,8 @@ export function createExecutionPreviewSequence(
   const signalBounds = signals.map(element => ({ element, ...bounds(element) }))
   const glow = { textShadow: ['0 0 0px currentColor', '0 0 8px currentColor', '0 0 0px currentColor'] }
 
-  // Next.js は連続して上へ流し、各 Hook が可読範囲の中央を通るときに光らせる。
   if (kind === 'next') {
-    const speed = 28
-    const lead = 1.2
-    const duration = maxOffset / speed
-    const sequence: AnimationSequence = [
-      [code, { y: [0, 0] }, { at: 0, duration: lead }],
-    ]
-    if (maxOffset > 0) {
-      sequence.push([code, { y: [0, -maxOffset] }, { at: lead, duration, ease: 'linear' }])
-    }
-    for (const signal of signalBounds) {
-      const middle = (signal.top + signal.bottom) / 2
-      const at = Math.max(0, Math.min(lead + duration, lead + (middle - pageHeight / 2) / speed - .45))
-      sequence.push([signal.element, glow, { at, duration: .9, ease: 'easeInOut' }])
-    }
-    sequence.push([code, { y: [-maxOffset, -maxOffset] }, { at: lead + duration, duration: 1.6 }])
-    return sequence
+    return createNextExecutionSequence(code, blockBounds, signalBounds, lineHeight, pageHeight, maxOffset)
   }
 
   // Nuxt は現在の可読範囲を Reveal し終えてから次の範囲へ移動する。
