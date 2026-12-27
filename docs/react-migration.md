@@ -29,6 +29,10 @@ On touch-first screens up to 768px wide, each illustration rises 16px over 1050m
 
 On fine-pointer hover, a theme-specific tint covers each business card at 8% opacity. Artwork hover and visible keyboard focus show the title in Cormorant Garamond Regular (21px, `#ebebeb`) over a 72% tint. The image alt text supplies both the title and the viewer’s accessible name. The font is served locally. Full-size images retain their original brightness.
 
+On touch-first devices, the title is white over a 69% tint. The single line uses 22.5px type, scaled down only for narrow images. Crossing 40% of the viewport height with the center of the stationary artwork container triggers the title in either direction. Closing the viewer starts a fresh interval for that artwork. The 1,100ms interval includes the 160ms fade-in and ends with a separate 220ms fade-out. Reduced motion removes the fades. Keyboard focus keeps the title visible while the focus ring is present.
+
+A short tap opens the viewer. Holding still for 150ms shows the title until release and suppresses the resulting click. Scrolling, moving more than 10px or adding a second pointer cancels the hold. The gallery and viewer discourage image dragging and pointer save menus, but the published images remain downloadable.
+
 On fine-pointer hover or visible keyboard focus, all six code previews and three concept diagrams blend 45% of the theme tint into their normal background. Gofun and Sakura use a warm neutral gray and rose, while Seiji, Aitetsu and Sumi use pale green, yellow and light brown respectively. Text, diagram marks, playback controls and expanded samples retain their original colors.
 
 Published image assets are organized under `public/image/artworks/`, `public/image/business-card/`, and `public/image/brands/`. The unidentified existing `2147f5eb606cba20f0da8292934098dfc68ea68e.png` is retained at its previous location until its purpose is established. The old root image tree is unchanged; existing individual image URLs will change when the React export becomes the production site. The page URLs remain unchanged.

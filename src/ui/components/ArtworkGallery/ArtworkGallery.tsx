@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { artworks } from '@/content/artworks/artworks'
+import { bindArtworkTitles } from './bindArtworkTitles'
 
 const mobileThreshold = .15
 const desktopThreshold = .40
@@ -24,6 +25,12 @@ function entranceFrames(rise: number) {
 
 export function ArtworkGallery() {
   const columns = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (columns.current) {
+      return bindArtworkTitles(columns.current)
+    }
+  }, [])
 
   useEffect(() => {
     const gallery = columns.current
