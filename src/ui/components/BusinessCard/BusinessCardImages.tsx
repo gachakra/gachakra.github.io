@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react'
 import { cardTimeline, paintCardTyping } from './businessCardTyping'
 import { desktopCardQuery, mobileStartDistance } from './cardScroll'
+import { completeCardPlayback, readCardProgress, saveCardProgress } from './cardPlaybackProgress'
+import type { CardPlaybackProgress, CardPosition, RevealClock } from './cardPlaybackProgress'
 import { prepareCardHop } from './prepareCardHop'
 import { createStackReveal } from './createStackReveal'
 
@@ -39,17 +41,19 @@ const artwork = {
 type Painter = (elapsed: number) => number | 'wait'
 
 function createPlayback(
-    image: HTMLImageElement, createPainter: (ctx: CanvasRenderingContext2D) => Painter,
-    onFinish?: () => void,
+    image: HTMLImageElement,
+    position: CardPosition,
+    createPainter: (ctx: CanvasRenderingContext2D) => Painter,
+    onFinish: () => void,
 ) {
   const layer = image.nextElementSibling as HTMLCanvasElement
   const ctx = layer.getContext('2d')
   let paint: Painter | undefined
   let timer: number | undefined
-  let elapsed = 0
+  let elapsed = typeof position === 'number' ? position : 0
   let origin = 0
   let playing = false
-  let finished = false
+  let finished = position === 'done'
   let waiting = false
 
   const finish = () => {
@@ -62,7 +66,7 @@ function createPlayback(
     if (ctx && paint) {
       ctx.clearRect(0, 0, layer.width, layer.height)
     }
-    onFinish?.()
+    onFinish()
   }
 
   const tick = () => {
@@ -88,7 +92,13 @@ function createPlayback(
     visible: false,
     pausedByHover: false,
     uncoveredByClose: false,
-    get started() { return !!paint },
+    get started() { return !!paint || position !== null },
+    get position(): CardPosition {
+      if (finished) {
+        return 'done'
+      }
+      return this.started ? elapsed : null
+    },
     get finished() { return finished },
     get playing() { return playing },
     get ready() {
@@ -125,30 +135,31 @@ function createPlayback(
   }
 }
 
-export function BusinessCardImages() {
-  const container = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    document.dispatchEvent(new Event('card-playback-ready'))
-    const cards = container.current
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    if (!cards || reduced.matches || !window.IntersectionObserver || !window.CanvasRenderingContext2D) {
+function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
+  const start = (saved?: CardPlaybackProgress) => {
+    if (reduced.matches || (saved?.front === 'done' && saved.back === 'done')) {
       return
     }
 
     const desktop = matchMedia(desktopCardQuery)
     const hover = matchMedia('(hover: hover) and (pointer: fine)')
     const [frontImage, backImage] = cards.querySelectorAll('img')
-    let headingsReady = false
-    let secondCodeVisible = false
-    const front = createPlayback(frontImage, ctx => {
+    const reveal: RevealClock = saved?.reveal ?? {}
+    let headingsReady = reveal.origin !== undefined
+    let secondCodeVisible = saved?.secondCodeVisible ?? false
+    let heldSince: number | undefined
+    let extraWait = 0
+    const front = createPlayback(frontImage, saved?.front ?? null, ctx => {
       const { runs, shopMidpoint: cue, readingStart } = cardTimeline()
       // Keep the ruby on the front's clock. If a hover stalls the second
       // QR, still leave 220 ms between that code and the first kana.
       const readingGate = readingStart - 220
-      let heldSince: number | undefined
-      let extraWait = 0
       return time => {
+        // 裏をホバーで止めたまま離れた場合も、ルビ待ちに入る前に見出しを解禁する。
+        if (time >= cue && !headingsReady) {
+          headingsReady = true
+          back.wake()
+        }
         const waiting = desktop.matches && !secondCodeVisible && back.started && !back.finished
         if (waiting && time >= readingGate) {
           paintCardTyping(ctx, frontImage, runs, readingGate)
@@ -163,14 +174,10 @@ export function BusinessCardImages() {
         if (time < cue) {
           return Math.min(next, cue)
         }
-        if (!headingsReady) {
-          headingsReady = true
-          back.wake()
-        }
         return waiting ? Math.min(next, readingGate) : next
       }
-    }, () => back.wake())
-    const back = createPlayback(backImage, ctx => {
+    }, () => onFinish(back))
+    const back = createPlayback(backImage, saved?.back ?? null, ctx => {
       const independent = !desktop.matches || !front.started
       return createStackReveal(ctx, backImage, () => {
         if (independent || !desktop.matches || front.finished) {
@@ -179,15 +186,28 @@ export function BusinessCardImages() {
         return headingsReady ? 'headings' : 'typing'
       }, {
         stacked: !desktop.matches,
+        clock: reveal,
         onSecondCode() {
           secondCodeVisible = true
           front.wake()
         },
       })
-    }, () => front.wake())
+    }, () => onFinish(front))
     const sides = [front, back]
     const events = new AbortController()
     const { signal } = events
+    function onFinish(other: ReturnType<typeof createPlayback>) {
+      if (signal.aborted) {
+        return
+      }
+      if (other.finished) {
+        completeCardPlayback(saved?.startEntry)
+      }
+      else {
+        other.wake()
+      }
+    }
+
     const origin = performance.getEntriesByName('card-scroll-origin', 'mark')[0] as PerformanceMark | undefined
     const initialY = origin?.detail ?? Math.max(0, window.scrollY)
     const header = document.querySelector<HTMLElement>('.container > .site-header')
@@ -197,7 +217,7 @@ export function BusinessCardImages() {
     const viewerOpen = () => !!document.querySelector('body > .enlarged-img')
     let enlarged = viewerOpen()
     const earlyScroll = performance.getEntriesByName('card-early-scroll', 'mark').length > 0
-    let requested = earlyScroll || performance.getEntriesByName('card-early-hover', 'mark').length > 0
+    let requested = !!saved || earlyScroll || performance.getEntriesByName('card-early-hover', 'mark').length > 0
 
     // 初回スクロールの前に配置しておく。先に再生が始まる場合は固定を解除する。
     const release = desktop.matches && !requested && !enlarged && initialY === 0
@@ -208,6 +228,22 @@ export function BusinessCardImages() {
       release?.()
       window.clearTimeout(timer)
       sides.forEach(side => side.pause())
+    }
+
+    const leave = () => {
+      suspend()
+      if (front.finished && back.finished) {
+        return
+      }
+      // ルビ待ちの時間は表面の進行に含めない。裏面は表とは別の時計で動く。
+      const position = front.position
+      saveCardProgress({
+        startEntry: saved?.startEntry,
+        front: typeof position === 'number' ? heldSince ?? position - extraWait : position,
+        back: back.position,
+        reveal,
+        secondCodeVisible,
+      })
     }
 
     // One start signal for the pair. Each face retains its own clock for
@@ -371,7 +407,7 @@ export function BusinessCardImages() {
     }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
-        suspend()
+        leave()
       }
       else {
         update()
@@ -384,9 +420,55 @@ export function BusinessCardImages() {
       front.wake()
       back.wake()
     }, { signal })
-    window.addEventListener('pagehide', suspend, { signal })
+    window.addEventListener('pagehide', leave, { signal })
     window.addEventListener('pageshow', update, { signal })
     return finish
+  }
+
+  let stop = start(readCardProgress())
+  const restore = (event: PageTransitionEvent) => {
+    // 別のトップページで再生が進んだ後に古い文書へ戻っても巻き戻さない。
+    if (event.persisted) {
+      const latest = readCardProgress(true)
+      if (latest) {
+        stop?.()
+        stop = start(latest)
+      }
+    }
+  }
+  window.addEventListener('pageshow', restore)
+  return () => {
+    window.removeEventListener('pageshow', restore)
+    stop?.()
+  }
+}
+
+export function BusinessCardImages() {
+  const container = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    document.dispatchEvent(new Event('card-playback-ready'))
+    const cards = container.current
+    if (!cards || !window.IntersectionObserver || !window.CanvasRenderingContext2D) {
+      return
+    }
+
+    // トップ内の屋号は文書を読み直さず先頭へ。別タブなどの操作はリンクに任せる。
+    const title = document.querySelector<HTMLAnchorElement>('.site-title-link')
+    const toTop = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey || title?.href !== location.href) {
+        return
+      }
+      event.preventDefault()
+      window.scrollTo(0, 0)
+    }
+    title?.addEventListener('click', toTop)
+    const stop = observeCardPlayback(cards, matchMedia('(prefers-reduced-motion: reduce)'))
+    return () => {
+      title?.removeEventListener('click', toTop)
+      stop()
+    }
   }, [])
 
   return (
