@@ -2,12 +2,13 @@
 
 import { useEffect, useRef } from 'react'
 import { cardTimeline, paintCardTyping } from './businessCardTyping'
+import { desktopCardQuery, mobileStartDistance } from './cardScroll'
+import { prepareCardHop } from './prepareCardHop'
 import { createStackReveal } from './createStackReveal'
 
 const idleDelay = 3500
-// The first QR starts at 32% of the artwork. Begin just before it enters
-// and tolerate a small reverse swipe without stopping mid-heading.
-const backStartRatio = .30
+// 裏面は開始直前まで印刷面を見せる。わずかな逆スクロールでは再生を止めない。
+const backStartRatio = .21
 const backPauseRatio = .20
 
 function canWatchBack(image: HTMLImageElement, header: Element | null, playing: boolean) {
@@ -33,34 +34,6 @@ const artwork = {
     name: 'business-card-back-v8-1', width: 1242, height: 2048, alt: '名刺裏 / Business card back',
     fullSrc: undefined, mask: { width: 768, height: 1266 },
   },
-}
-
-// The page continues scrolling normally. Keep the two sides together for a
-// short beat, then release only the distance the visitor actually scrolled.
-function holdCards(cards: HTMLElement, startY: number) {
-  const start = performance.now()
-  const hold = 100
-  const catchUp = 180
-  let frame = 0
-  const stop = () => {
-    cancelAnimationFrame(frame)
-    cards.style.removeProperty('translate')
-  }
-  const follow = () => {
-    const elapsed = performance.now() - start
-    const distance = Math.max(0, window.scrollY - startY)
-    if (!distance || elapsed >= hold + catchUp) {
-      stop()
-      return
-    }
-    // A slow swipe can begin with only one or two pixels of movement.
-    const t = Math.max(0, (elapsed - hold) / catchUp)
-    const remaining = 1 - t * t * (3 - 2 * t)
-    cards.style.translate = `0 ${Math.min(distance, 28) * remaining}px`
-    frame = requestAnimationFrame(follow)
-  }
-  follow()
-  return stop
 }
 
 type Painter = (elapsed: number) => number | 'wait'
@@ -163,7 +136,7 @@ export function BusinessCardImages() {
       return
     }
 
-    const stacked = matchMedia('(max-width: 768px)')
+    const desktop = matchMedia(desktopCardQuery)
     const hover = matchMedia('(hover: hover) and (pointer: fine)')
     const [frontImage, backImage] = cards.querySelectorAll('img')
     let headingsReady = false
@@ -176,7 +149,7 @@ export function BusinessCardImages() {
       let heldSince: number | undefined
       let extraWait = 0
       return time => {
-        const waiting = !stacked.matches && !secondCodeVisible && back.started && !back.finished
+        const waiting = desktop.matches && !secondCodeVisible && back.started && !back.finished
         if (waiting && time >= readingGate) {
           paintCardTyping(ctx, frontImage, runs, readingGate)
           heldSince = readingGate
@@ -198,14 +171,14 @@ export function BusinessCardImages() {
       }
     }, () => back.wake())
     const back = createPlayback(backImage, ctx => {
-      const independent = stacked.matches || !front.started
+      const independent = !desktop.matches || !front.started
       return createStackReveal(ctx, backImage, () => {
-        if (independent || stacked.matches || front.finished) {
+        if (independent || !desktop.matches || front.finished) {
           return 'free'
         }
         return headingsReady ? 'headings' : 'typing'
       }, {
-        stacked: stacked.matches,
+        stacked: !desktop.matches,
         onSecondCode() {
           secondCodeVisible = true
           front.wake()
@@ -215,16 +188,21 @@ export function BusinessCardImages() {
     const sides = [front, back]
     const events = new AbortController()
     const { signal } = events
-    const initialY = Math.max(0, window.scrollY)
-    const header = document.querySelector('.container > .site-header')
+    const origin = performance.getEntriesByName('card-scroll-origin', 'mark')[0] as PerformanceMark | undefined
+    const initialY = origin?.detail ?? Math.max(0, window.scrollY)
+    const header = document.querySelector<HTMLElement>('.container > .site-header')
     let backInView = false
-    let release: (() => void) | undefined
     let timer: number | undefined
     let deadline: number | undefined
     const viewerOpen = () => !!document.querySelector('body > .enlarged-img')
     let enlarged = viewerOpen()
     const earlyScroll = performance.getEntriesByName('card-early-scroll', 'mark').length > 0
     let requested = earlyScroll || performance.getEntriesByName('card-early-hover', 'mark').length > 0
+
+    // 初回スクロールの前に配置しておく。先に再生が始まる場合は固定を解除する。
+    const release = desktop.matches && !requested && !enlarged && initialY === 0
+        ? prepareCardHop(cards, header)
+        : undefined
 
     const suspend = () => {
       release?.()
@@ -237,7 +215,7 @@ export function BusinessCardImages() {
     const update = () => {
       // Recheck the current geometry even if the start signal (scroll,
       // idle or return from zoom) preceded the next observer callback.
-      if (stacked.matches && !back.finished) {
+      if (!desktop.matches && !back.finished) {
         back.visible = canWatchBack(backImage, header, back.playing)
         if (!back.visible) {
           back.pause()
@@ -255,9 +233,10 @@ export function BusinessCardImages() {
           timer = window.setTimeout(requestStart, Math.ceil(deadline - now))
           return
         }
+        release?.()
         requested = true
       }
-      if (!stacked.matches && sides.some(side => !side.ready && !side.finished)) {
+      if (desktop.matches && sides.some(side => !side.ready && !side.finished)) {
         return
       }
       front.play(now)
@@ -268,6 +247,7 @@ export function BusinessCardImages() {
       if (enlarged || document.hidden) {
         return
       }
+      release?.()
       requested = true
       update()
     }
@@ -291,7 +271,7 @@ export function BusinessCardImages() {
         const side = entry.target === front.image ? front : back
         if (side === back) {
           backInView = entry.isIntersecting
-          if (stacked.matches) {
+          if (!desktop.matches) {
             // Keep the reverse's clock and mask when the reader scrolls away.
             continue
           }
@@ -308,7 +288,7 @@ export function BusinessCardImages() {
     // IntersectionObserver includes the sticky header and cannot track
     // the space left by a changing mobile toolbar on its own.
     const checkReverse = () => {
-      if (stacked.matches && backInView && !back.finished) {
+      if (!desktop.matches && backInView && !back.finished) {
         update()
       }
     }
@@ -320,14 +300,12 @@ export function BusinessCardImages() {
 
     const firstScroll = () => {
       const dy = Math.max(0, window.scrollY) - initialY
-      if (Math.abs(dy) < 1 || enlarged || document.hidden) {
+      if (Math.abs(dy) < (desktop.matches ? 1 : mobileStartDistance) || enlarged || document.hidden) {
         return
       }
       window.removeEventListener('scroll', firstScroll)
-      if (front.visible && !front.finished && dy > 0 && dy < window.innerHeight / 2) {
-        release = holdCards(cards, initialY)
-      }
-      requestStart()
+      requested = true
+      update()
     }
     if (!earlyScroll) {
       window.addEventListener('scroll', firstScroll, { passive: true, signal })
@@ -400,7 +378,8 @@ export function BusinessCardImages() {
       }
     }, { signal })
     reduced.addEventListener('change', finish, { signal })
-    stacked.addEventListener('change', () => {
+    desktop.addEventListener('change', () => {
+      release?.()
       update()
       front.wake()
       back.wake()

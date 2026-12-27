@@ -11,13 +11,15 @@ import { LegacyInteractions } from '@/app/_composition/LegacyInteractions'
 export default function HomePage() {
   return (
       <>
-        <Shell>
-          <BusinessCard/>
-          <Profile/>
-          <SoftwareProjects/>
-          <ArtworkGallery/>
-          <Colophon/>
-        </Shell>
+        <div className="card-scroll-track">
+          <Shell>
+            <BusinessCard/>
+            <Profile/>
+            <SoftwareProjects/>
+            <ArtworkGallery/>
+            <Colophon/>
+          </Shell>
+        </div>
 
         <SampleDialog samples={samples}/>
 
