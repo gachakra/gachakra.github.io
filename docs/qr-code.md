@@ -60,7 +60,8 @@ The signature, wordmark and controls retain their own colors and hit areas.
 The shared header links to the QR page with の and a 13% rz suffix.
 The bounding box of の is approximately 6.5 times the area of the initial N on desktop.
 On desktop the 32px wordmark scales to 31px around the left edge of the N at its baseline. On wide desktops the centre of the first o in Notonza aligns with the O in Open Source Libraries. The title shifts right on narrower desktops to preserve room for the signature. The profile columns still follow the final a and 會.
-On phones with a coarse pointer up to 480px wide, the wordmark is right-aligned with the header's 12px inset. The 23px lettering and its reading scale together to 24px around the top right. As the header sticks, 5px remain above the reading. Other narrow layouts use 24px lettering with the N above the right half of the E in EN. Touch targets retain at least 44px of height. The touch signature is still 45.7px wide.
+At widths up to 768px, the heading box sits at the header's 12px right inset for both mouse and touch. Its left edge stays clear of the の link so the centre of the mark opens the QR page even at the top of the page.
+On coarse-pointer screens up to 480px wide, the 23px lettering and its reading scale together to 24px around the top right. As the header sticks, 5px remain above the reading. Other narrow layouts use 24px lettering. On wider touch-first screens, the N remains above the right half of the E in EN. Touch targets retain at least 44px of height. The touch signature is still 45.7px wide.
 On desktop the mark descends gently from the first scroll. As the sheep enters the viewport from below, the mark accelerates along the gallery's left edge and settles 5px above the envelope centre, over the full EXTERNAL rule.
 When the left margin is narrow, the QR link shifts left and scales down just enough to clear the project text. The vertical timing stays the same.
 
