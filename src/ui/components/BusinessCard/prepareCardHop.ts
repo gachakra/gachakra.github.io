@@ -1,6 +1,6 @@
 const clearance = 28
-const holdDuration = 330
-const returnDuration = 330
+const holdDuration = 170
+const returnDuration = 420
 
 // 初回の下スクロールにだけ備える。スクロール位置はブラウザに任せ、
 // 画像と本文それぞれの sticky が動ける距離を変えて元の位置へ戻す。
