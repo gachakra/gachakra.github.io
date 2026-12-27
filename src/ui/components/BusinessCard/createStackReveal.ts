@@ -75,8 +75,8 @@ export function createStackReveal(
     frontCue: () => 'typing' | 'headings' | 'free',
     { stacked, onSecondCode }: CodeTiming,
 ) {
-  // 縦並びでは最後の2枚を揃って100ms遅らせる。2枚の間隔は共通。
-  const pairDelay = stacked ? 100 : 0
+  // スマホは従来の 610ms に 1.1 秒を足す。下段 2 枚の間隔は共通。
+  const pairDelay = stacked ? 1710 : 510
   const codes = [
     { x: 48, y: 386, size: 250, lower: false, beat: 0 },
     { x: 48, y: 666, size: 250, lower: false, beat: codeInterval },
@@ -95,7 +95,7 @@ export function createStackReveal(
     return { top, bottom, gaps, start, rows }
   })
   const firstCode = Math.max(...groups.flatMap(group => group.rows.map(row => row.start))) + rowDuration + 650
-  const earliestPair = firstCode + codeInterval + 510 + pairDelay
+  const earliestPair = firstCode + codeInterval + pairDelay
   let pairStart: number | undefined
 
   const sx = image.naturalWidth / ctx.canvas.width

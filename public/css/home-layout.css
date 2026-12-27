@@ -53,7 +53,7 @@
   width: 68px;
   height: 50px;
   color: var(--qr-accent);
-  transform: translate(calc(-50% + var(--signature-shift, 0px)), calc(-50% + var(--signature-drop, 0px)))
+  transform: translate(calc(-50% + var(--signature-shift, 0px)), calc(-50% + var(--signature-drop, 0px) * var(--card-progress, 1)))
       scale(var(--signature-scale, 1));
 }
 
@@ -291,7 +291,50 @@ html {
 }
 
 .container > .business-card {
-    margin-bottom: 44px;
+    margin-bottom: calc(44px - var(--card-travel, 0px));
+}
+
+/* 画像の下に作った移動分をマージンから引き、About Me の初期位置を保つ。
+   見出しが近づいたら本文も一時固定する。内外で同じ距離を相殺し、
+   固定中もページの高さとブラウザのスクロール量は変えない。 */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-scroll-track.is-card-pinned {
+    overflow: clip;
+    overflow-anchor: none;
+  }
+
+  .is-card-pinned > .container {
+    position: sticky;
+    top: var(--card-contact);
+  }
+
+  .is-card-pinned > .container::after {
+    content: "";
+    display: block;
+    margin-top: calc(0px - var(--card-overrun));
+  }
+
+  .card-scroll-track.is-card-pinned::after {
+    content: "";
+    display: block;
+    height: var(--card-overrun);
+  }
+
+  .is-card-pinned .business-card::after {
+    content: "";
+    display: block;
+    height: var(--card-travel);
+  }
+
+  .is-card-pinned .business-card > .images {
+    position: sticky;
+    top: var(--card-top);
+    transform: translateY(var(--card-hop, 0px));
+  }
+
+  .is-card-pinned .container > .site-header {
+    top: var(--card-header-top);
+  }
 }
 
 /* Give the transition from dark software samples to full-width artwork
