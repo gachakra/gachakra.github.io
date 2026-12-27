@@ -14,12 +14,14 @@ export function Analytics() {
       return
     }
 
-    const unsubscribe = observeAnalyticsPreference(enabled => {
-      const signal = setAnalyticsEnabled(enabled)
+    let wasDisabled = false
+    const unsubscribe = observeAnalyticsPreference((enabled, restored) => {
+      const signal = setAnalyticsEnabled(enabled, restored)
       if (signal) {
-        observeInteractions(signal)
+        observeInteractions({ signal, resumed: wasDisabled })
         observeSectionViews(signal)
       }
+      wasDisabled = !enabled
     })
 
     return () => {
