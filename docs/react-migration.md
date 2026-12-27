@@ -19,6 +19,8 @@ The existing root HTML/CSS/JS/image tree remains as a temporary reference and un
 
 The pre-paint theme script defaults to Sakura on coarse-pointer screens up to 480px wide and Gofun elsewhere. A saved theme takes precedence. The default is never written to storage.
 
+On a back/forward cache restore (`pageshow.persisted`), the theme provider and language script each read the latest saved selection. A valid value updates the page and its pressed buttons without writing to storage or emitting a change event. A missing, invalid or unreadable value leaves that preference as the browser restored it.
+
 The business card uses a 640 × 1055 WebP front and a 1242 × 2048 WebP back. The viewer loads the 1242 × 2048 front and reuses the full back. Each animation masks the actual print with blank paper sampled from the same side. Check all glyph positions and paper samples when replacing either image.
 
 The first scroll, mouse entry, return from zoom or 3.5 seconds of inactivity after the front becomes visible starts a single playback. The first scroll briefly holds only the images. Leaving the triggering hover lets playback continue. Hovering a playing side pauses it. Zoom shows the static print and suspends both clocks. Returning resumes them. Reduced motion and pages without JavaScript show the complete print.

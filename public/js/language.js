@@ -15,7 +15,7 @@
             // Language selection still works if storage is unavailable.
         }
 
-        return 'en';
+        return null;
     }
 
     function applyLanguage(language) {
@@ -50,7 +50,14 @@
         });
     });
 
-    applyLanguage(readLanguage());
+    // 履歴復元時は有効な保存値だけを反映し、言語変更の通知や再保存は行わない。
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            applyLanguage(readLanguage());
+        }
+    });
+
+    applyLanguage(readLanguage() ?? 'en');
     if (switchGroup) {
         switchGroup.hidden = false;
     }
