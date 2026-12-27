@@ -32,10 +32,10 @@ export function LegacyInteractions({ page }: { page: Page }) {
     started = true
 
     const scripts = [
-      ...(page === 'home' ? ['/js/enlarge-image.js'] : []),
-      '/js/language.js',
+      ...(page === 'home' ? ['/js/enlarge-image.js?v=2'] : []),
+      '/js/language.js?v=2',
       ...(page === 'home' ? ['/js/profile-alignment.js'] : []),
-      '/js/contact-mail.js?v=2',
+      '/js/contact-mail.js?v=3',
     ]
 
     void (async () => {
