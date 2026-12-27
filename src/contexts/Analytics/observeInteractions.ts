@@ -5,39 +5,45 @@ import {
   trackLanguageChange, trackQrInteraction, trackSignatureInteraction,
 } from './tracking'
 
+type Observation = { signal: AbortSignal; resumed: boolean }
+
 // 内部の SVG や連動する装飾には反応せず、固定の操作領域に留まった時だけ数える。
-function observeHover(element: Element, onHover: () => void, signal: AbortSignal) {
+function observeHover(
+    element: Element,
+    { signal, resumed }: Observation,
+    selector: string,
+    onHover: () => void,
+) {
   let timer: number | undefined
-  let counted = false
+  // 再開前から続くホバーは、領域内で動いても新しい進入として扱わない。
+  let ignoreUntilLeave = resumed && element.matches(':hover')
 
   function cancel() {
     window.clearTimeout(timer)
     timer = undefined
   }
 
-  function leave() {
-    cancel()
-    counted = false
-  }
-
   // スクロールや演出で静止中のポインターの下に入るだけでも pointerenter は発火する。
   // 領域内で実際に動いた時から測り、離れるまで同じホバーは一度だけ数える。
   element.addEventListener('pointermove', event => {
-    if (counted || timer !== undefined || !(event instanceof PointerEvent)
+    if (ignoreUntilLeave || timer !== undefined || !(event instanceof PointerEvent)
         || event.pointerType === 'touch' || !event.isPrimary) {
       return
     }
     timer = window.setTimeout(() => {
       timer = undefined
-      if (!document.hidden && element.matches(':hover')) {
-        counted = true
+      if (!document.hidden && element.matches(selector)) {
+        ignoreUntilLeave = true
         onHover()
       }
     }, 500)
   }, { signal })
 
-  element.addEventListener('pointerleave', leave, { signal })
-  element.addEventListener('pointercancel', leave, { signal })
+  element.addEventListener('pointerleave', () => {
+    cancel()
+    ignoreUntilLeave = false
+  }, { signal })
+  element.addEventListener('pointercancel', cancel, { signal })
   window.addEventListener('scroll', cancel, { signal, passive: true })
   window.addEventListener('blur', cancel, { signal })
   window.addEventListener('pagehide', cancel, { signal })
@@ -45,20 +51,17 @@ function observeHover(element: Element, onHover: () => void, signal: AbortSignal
   signal.addEventListener('abort', cancel, { once: true })
 }
 
-export function observeInteractions(signal: AbortSignal) {
+export function observeInteractions(observation: Observation) {
+  const { signal } = observation
   const signature = document.querySelector('.header-signature')
   if (signature) {
-    observeHover(signature, () => trackSignatureInteraction({ type: 'hover' }), signal)
+    observeHover(signature, observation, ':hover', () => trackSignatureInteraction({ type: 'hover' }))
     signature.addEventListener('click', () => trackSignatureInteraction({ type: 'open_qr' }), { signal })
   }
 
   const contact = document.querySelector('.contact-mail')
   if (contact) {
-    observeHover(contact, () => {
-      if (contact.classList.contains('is-address-active')) {
-        trackContactHover()
-      }
-    }, signal)
+    observeHover(contact, observation, ':hover.is-address-active.has-address-space', trackContactHover)
   }
 
   const contacts: [string, ContactControl][] = [
@@ -74,11 +77,7 @@ export function observeInteractions(signal: AbortSignal) {
 
   const qr = document.querySelector('.qr-code-link')
   if (qr) {
-    observeHover(qr, () => {
-      if (qr.classList.contains('is-dispersing')) {
-        trackQrInteraction({ type: 'hover' })
-      }
-    }, signal)
+    observeHover(qr, observation, ':hover.is-dispersing', () => trackQrInteraction({ type: 'hover' }))
 
     // 有効なタップの判定は QR 側に任せ、停止・再開をまたいだ押下だけを除外する。
     let startedHere = false

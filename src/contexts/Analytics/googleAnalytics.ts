@@ -15,7 +15,7 @@ function gtag(..._args: unknown[]) {
   target.dataLayer!.push(arguments)
 }
 
-export function setAnalyticsEnabled(enabled: boolean) {
+export function setAnalyticsEnabled(enabled: boolean, restored = false) {
 
   // 読み込み済みのタグには、同じページでの変更や別タブからの停止も反映する。
   const browser = window as AnalyticsWindow
@@ -28,6 +28,10 @@ export function setAnalyticsEnabled(enabled: boolean) {
     return
   }
 
+  // BFCache 復元時は既存のタグと監視を維持し、操作の初回判定だけをやり直す。
+  if (restored) {
+    seen.clear()
+  }
   if (pausedBySite) {
     delete browser[disableKey]
     pausedBySite = false

@@ -13,7 +13,7 @@ export function isOptedOut() {
   }
 }
 
-export function observeAnalyticsPreference(setEnabled: (enabled: boolean) => void) {
+export function observeAnalyticsPreference(setEnabled: (enabled: boolean, restored?: boolean) => void) {
 
   function applyLocation() {
     const stop = window.location.hash === '#analytics-off'
@@ -69,7 +69,7 @@ export function observeAnalyticsPreference(setEnabled: (enabled: boolean) => voi
 
   function handlePageShow(event: PageTransitionEvent) {
     if (event.persisted) {
-      setEnabled(!isOptedOut())
+      setEnabled(!isOptedOut(), event.persisted)
     }
   }
 
