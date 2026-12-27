@@ -47,3 +47,52 @@
     margin-bottom: 24px;
   }
 }
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/CormorantGaramond_400Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.mm-columns__item .image-preview {
+  container-type: inline-size;
+}
+
+/* 作品名と重ね色を同じ面で消す。拡大の操作対象は元の画像に保つ。 */
+.artwork-title {
+  --title-size: 21px;
+  --title-tint: 72%;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--theme-hover-ink) var(--title-tint), transparent);
+  color: #ebebeb;
+  font: 400 min(var(--title-size), 8.35cqw)/1.32 "Cormorant Garamond", "Times New Roman", serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  text-shadow: 0 .2cqw .8cqw #120b0860;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+
+.mm-columns__img:focus-visible + .artwork-title {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mm-columns__img:hover + .artwork-title {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .artwork-title {
+    transition: opacity 180ms ease;
+  }
+}

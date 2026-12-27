@@ -27,7 +27,7 @@ The front begins with Designs and starts the wordmark 900ms later. Vertical text
 
 On touch-first screens up to 768px wide, each illustration rises 16px over 1050ms after a 140ms delay once 15% of the stationary container is visible. On desktop, 40% visibility starts the group. Sheep and Dragon rise 16px over 900ms at 120ms. Monkey and Rabbit rise 20px over 1150ms at 540ms and 800ms respectively. Keyboard focus and reduced motion expose the artwork immediately.
 
-On fine-pointer hover a theme-specific tint covers each business card at 8% opacity and each artwork at 50%. The same treatment applies to keyboard-focused artwork. Full-size images retain their original brightness.
+On fine-pointer hover, a theme-specific tint covers each business card at 8% opacity. Artwork hover and visible keyboard focus show the title in Cormorant Garamond Regular (21px, `#ebebeb`) over a 72% tint. The image alt text supplies both the title and the viewer’s accessible name. The font is served locally. Full-size images retain their original brightness.
 
 On fine-pointer hover or visible keyboard focus, all six code previews and three concept diagrams blend 45% of the theme tint into their normal background. Gofun and Sakura use a warm neutral gray and rose, while Seiji, Aitetsu and Sumi use pale green, yellow and light brown respectively. Text, diagram marks, playback controls and expanded samples retain their original colors.
 

@@ -146,6 +146,7 @@ export function ArtworkGallery() {
               >
                 <span className="image-preview">
                   <img className="mm-columns__img zoomable"
+                       draggable={false}
                        src={artwork.src}
                        data-full-src={artwork.fullSrc}
                        width={artwork.width}
@@ -153,6 +154,7 @@ export function ArtworkGallery() {
                        decoding="async"
                        alt={artwork.alt}
                   />
+                  <span className="artwork-title" lang="en" aria-hidden="true">{artwork.alt}</span>
                 </span>
               </div>
           ))}

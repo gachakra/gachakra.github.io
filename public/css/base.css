@@ -174,7 +174,7 @@ a,
     }
 
     /* The tint travels with the preview and never intercepts a click. */
-    .image-preview::after {
+    .business-card .image-preview::after {
         content: "";
         position: absolute;
         inset: 0;
@@ -187,17 +187,13 @@ a,
     .business-card .image-preview:has(> .zoomable:is(:hover, :focus-visible))::after {
         opacity: .08;
     }
-
-    .some-doodle-works .image-preview:has(> .zoomable:is(:hover, :focus-visible))::after {
-        opacity: .50;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     a[href],
     .language-switch button,
     .theme-switch .theme-swatch,
-    .image-preview::after {
+    .business-card .image-preview::after {
         transition: none !important;
     }
 
