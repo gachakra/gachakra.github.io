@@ -32,6 +32,10 @@ function isPosition(value: unknown): value is CardPosition {
   return value === null || value === 'done' || isTime(value)
 }
 
+function isComplete(progress: CardPlaybackProgress) {
+  return progress.front === 'done' && progress.back === 'done'
+}
+
 function isSnapshot(value: unknown): value is Snapshot {
   if (!value || typeof value !== 'object') {
     return false
@@ -91,7 +95,10 @@ export function createCardPlaybackProgress() {
     // Firefox では BFCache と一緒に古い sessionStorage が戻ることがある。
     // 表裏の同期を保つため、同じ回の最新の記録を丸ごと採用する。
     const consider = (record: unknown) => {
-      if (isSnapshot(record) && record.startEntry === startEntry && record.revision > (latest?.revision ?? -1)) {
+      if (!isSnapshot(record) || record.startEntry !== startEntry || (latest && isComplete(latest))) {
+        return
+      }
+      if (!latest || isComplete(record) || record.revision > latest.revision) {
         latest = record
       }
     }
@@ -108,7 +115,14 @@ export function createCardPlaybackProgress() {
   }
 
   function save(progress: CardPlaybackProgress, history: boolean) {
-    latest = { ...progress, startEntry, revision: (latest?.revision ?? 0) + 1 }
+    if (latest && isComplete(latest)) {
+      return
+    }
+    // 履歴と共有する番号は navigate と両面完了で進める。pagehide や非表示では
+    // 同じ番号のまま停止位置を確定し、古い文書だけが先の番号を持つのを防ぐ。
+    const advance = history || !tab || !startEntry
+    const revision = (latest?.revision ?? 0) + (advance ? 1 : 0)
+    latest = { ...progress, startEntry, revision }
     writeSession(latest)
     if (!history || !tab?.currentEntry || !startEntry) {
       return
