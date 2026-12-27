@@ -101,8 +101,8 @@
 }
 
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
-  /* Align the N’s left edge with the right half of E. The language buttons
-     are 44px wide (42px below 360px), with a 2px gap. */
+  /* 幅の広いタッチ画面では N を EN の E の右半分に揃える。
+     狭い画面では「の」と屋号の間に余白を確保する。 */
   .site-header h1 {
     margin-inline-start: 64px;
     position: relative;
@@ -319,6 +319,11 @@ html {
 }
 
 @media (max-width: 768px) {
+    /* h1 の空白が「の」へのタップを遮らないよう、見出しの枠ごと右に寄せる。 */
+    .site-header h1 {
+        justify-self: end;
+    }
+
     .container > .site-header {
         /* Tighten the masthead-to-card gap without negative margins. */
         margin-bottom: 6px;
