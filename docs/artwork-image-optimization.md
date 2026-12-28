@@ -8,8 +8,8 @@ to the generator. Original PNGs are never modified. Earlier public Git
 revisions still contain the PNGs. Never put originals in public/ or
 serve them from any local document root.
 
-During migration, the old root HTML and image/ tree remain an unchanged
-reference. The generator now updates only the React gallery manifest
+The root `image/` tree is retained as a historical reference.
+The generator updates only the React gallery manifest
 (`src/content/artworks/artworks.ts`) and its published WebP files.
 
 ## Generate and inspect locally
