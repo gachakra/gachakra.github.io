@@ -41,7 +41,7 @@
 
 ## 実装と回帰確認
 
-`src/contexts/Analytics/events.ts` が送信項目、`tracking.ts` が操作別の入口、`googleAnalytics.ts` が既存タグとの接続を担う。React の操作は成立箇所から直接呼ぶ。移行中の JavaScript は操作結果のみを通知し、`observeInteractions.ts` が固定値を確認する。名刺を差し替える時は、拡大を開く画像の `data-card-side` と `notonza:image-open` の対応を維持する。
+`src/contexts/Analytics/events.ts` が送信項目、`tracking.ts` が操作別の入口、`googleAnalytics.ts` が既存タグとの接続を担う。配色と言語は、手動選択の処理から計測を呼び出す。保存値の読み込みや履歴からの表示復元では呼び出さない。画像の拡大、連絡先の操作、QR の押下などは `observeInteractions.ts` で対象と操作の成立条件を確認する。名刺を差し替える時は、拡大を開く画像の `data-card-side` と `notonza:image-open` の対応を維持する。
 
 検証は静的出力を使う。本番オリジンの条件を模擬する場合も、最初のリクエストから外部通信を遮断し、タグをスタブに置き換えて `dataLayer` のコマンドを確認する。
 

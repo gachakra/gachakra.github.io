@@ -40,17 +40,21 @@ scrolling, a second pointer, cancellation or losing visibility cancels the
 press.
 
 The static HTML includes both the artwork link and the home text link.
-As soon as the browser parses the artwork, a small inline script requests
-the QR interaction script independently of hydration. Only taps on the
-artwork are suppressed while that request is pending. Mouse and keyboard
-navigation on desktop and the separate home text link remain available.
+An inline guard prevents taps on the artwork from navigating while React
+hydrates. Mouse and keyboard navigation on desktop and the separate home
+text link remain available. Once `QRArtworkLink` binds the input handlers,
+it signals `notonza:qr-ready` to remove the guard. Only a fine primary
+pointer with hover keeps the artwork link. Touch activation is suppressed
+even on hybrid devices.
 
-If the request fails, the temporary tap guard is removed and the artwork
-links home on all devices. With scripting disabled, the native link also
-works. After a successful load, the artwork keeps its link only for a
-fine primary pointer with hover. Touch activation is also suppressed on
-hybrid devices. Reduced motion keeps the QR still. Scan the resting code. Scanning during dispersion is unreliable.
-Browser and device gesture testing remains open.
+With scripting disabled the artwork is a native link. To leave that link
+usable if hydration fails, the guard also ends on page hide or one second
+after the window load event. If hydration takes longer, a tap can follow
+the native link until the handlers attach.
+
+Reduced motion keeps the QR still. Scan the resting code. Scanning during
+dispersion is unreliable. Check touch gestures and scanning on real devices
+as well as in browser emulation.
 
 On the QR page the sticky header has no backdrop, so particles remain
 visible behind the lettering up to the top edge. The home page uses the

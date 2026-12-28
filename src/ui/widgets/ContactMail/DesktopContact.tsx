@@ -1,16 +1,37 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import { activateContactMail } from './activateContactMail'
+import { bindDesktopContact } from './bindDesktopContact'
+
 /**
  * 封筒・紙飛行機・アドレスを一つのリンクに収め、図柄から文字へ移っても操作を継続できるようにする。
- * 初期状態では宛先を置かず、リンクの配置と mailto の設定は `contact-mail.js` に委ねる。
+ * 初期状態では宛先を置かず、リンクの配置と mailto の設定は {@link bindDesktopContact} に委ねる。
  */
 export function DesktopContact() {
+  const linkRef = useRef<HTMLAnchorElement>(null)
+  const addressRef = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    const link = linkRef.current
+    const address = addressRef.current
+    if (link && address) {
+      return bindDesktopContact(link, address)
+    }
+  }, [])
+
   return (
       <a className="contact-mail"
+         ref={linkRef}
          role="link"
          tabIndex={0}
          aria-label="Email / メール"
          aria-describedby="contact-mail-address"
+         onClick={activateContactMail}
+         onKeyDown={activateContactMail}
       >
         <span className="contact-mail-address"
+              ref={addressRef}
               id="contact-mail-address"
               lang="en"
         />

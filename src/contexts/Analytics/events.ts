@@ -1,11 +1,7 @@
+import type { Language } from '@/stores/language/Language'
 import type { Artwork } from '@/content/artworks/artworks'
 import type { samples } from '@/content/software-projects/samples'
 import type { Theme } from '@/stores/theme/Theme'
-
-/**
- * 言語切替の前後で比較する文書の言語。ボタン上の表記と異なり、日本語は ja とする。
- */
-export type Language = 'ja' | 'en'
 
 /**
  * 拡大した名刺の面を識別する data-card-side の値。

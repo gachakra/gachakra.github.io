@@ -1,6 +1,7 @@
+import type { Language } from '@/stores/language/Language'
 import type { Theme } from '@/stores/theme/Theme'
 import type {
-  ArtworkId, CardSide, ContactControl, Language, PlaybackAction, ProjectId, SampleId, SectionId,
+  ArtworkId, CardSide, ContactControl, PlaybackAction, ProjectId, SampleId, SectionId,
 } from './events'
 import { currentTrackingSignal, sendEvent } from './googleAnalytics'
 
@@ -15,7 +16,7 @@ export function trackThemeChange({ from, to }: { from: Theme; to: Theme }) {
 }
 
 /**
- * 言語切替の通知が示す変更前の言語と、文書に反映された言語が異なる場合だけ記録する。
+ * ボタンで選んだ言語が、直前の選択と異なる場合だけ記録する。
  */
 export function trackLanguageChange({ from, to }: { from: Language; to: Language }) {
   if (from !== to) {

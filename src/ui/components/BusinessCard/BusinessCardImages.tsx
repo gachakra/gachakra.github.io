@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { ImageViewer } from '@/ui/widgets/ImageViewer/ImageViewer'
 import { cardTimeline, paintCardTyping } from './businessCardTyping'
 import { desktopCardQuery, mobileStartDistance } from './cardScroll'
 import { createCardPlaybackProgress } from './cardPlaybackProgress'
@@ -585,6 +586,7 @@ export function BusinessCardImages() {
                       height={mask?.height ?? height} aria-hidden="true"/>
             </span>
         ))}
+        <ImageViewer container={container} kind="card"/>
       </div>
   )
 }

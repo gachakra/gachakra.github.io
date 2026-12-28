@@ -1,13 +1,23 @@
+'use client'
+
+import { activateContactMail } from './activateContactMail'
+import { useMobileContact } from './useMobileContact'
+
 /**
  * モバイルの封筒と同じ宛先を開く紙飛行機。
  * 浮遊する図柄の位置で表示判定や操作範囲が変わらないよう、リンクと SVG を分ける。
  */
 export function MobilePlane() {
+  const { linkRef, active } = useMobileContact('plane')
+
   return (
-      <a className="contact-mail-mobile contact-mail-mobile--plane"
+      <a className={`contact-mail-mobile contact-mail-mobile--plane${active ? ' is-in-view' : ''}`}
+         ref={linkRef}
          role="link"
          tabIndex={0}
          aria-label="Email / メール"
+         onClick={activateContactMail}
+         onKeyDown={activateContactMail}
       >
         <svg focusable="false"
              xmlns="http://www.w3.org/2000/svg"
