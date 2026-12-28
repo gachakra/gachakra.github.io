@@ -4,6 +4,7 @@
 
 - 現行実装・正式文書と Owner の最新の明示指示に従う。設計の相談と実装、Commit / PR、Merge / Release の許可範囲を区別する。
 - [Coding Rules](docs/coding-rules.md) と `.editorconfig` に従う。Architecture の移行状況は [Next.js migration](docs/react-migration.md) を参照する。
+- 新規作成・変更時は [JSDoc とコメントの規約](docs/coding-rules.md#jsdoc) に従い、公開する機能の責務と、内部処理の判断に必要な条件・理由を実装と一緒に更新する。
 - 既存 Visual Identity、和欧混植、Optical Alignment、Theme、日英の意味、原画・QR の形状、Interaction と Accessibility を保持する。Formatting だけで表示・挙動を変えない。
 - Context / Content / Store / UI の責務を保ち、NuNe 固有の Architecture や Agent 運用を自動導入しない。
 - 最新 develop を起点とする作業 Branch と Draft PR を基本とする。Owner の明示承認なしに Merge / Release / 公開設定変更を行わない。Squash / Force Push は行わない。
