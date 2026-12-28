@@ -32,22 +32,29 @@ export function observeSectionViews(signal: AbortSignal) {
     timers.delete(target)
   }
 
-  // IntersectionObserver の交差範囲には、ピンチ拡大で画面外になった部分も含まれる。
-  function isHalfVisible(target: Element) {
-    if (!viewport) {
-      return true
+  // 交差範囲から、ピンチ拡大で画面外になった部分と現在のヘッダー下端までを除く。
+  function visibleBounds() {
+    const left = viewport?.offsetLeft ?? 0
+    const top = viewport?.offsetTop ?? 0
+    return {
+      left,
+      top: Math.max(top, Math.ceil(header?.getBoundingClientRect().bottom ?? 0)),
+      right: left + (viewport?.width ?? document.documentElement.clientWidth),
+      bottom: top + (viewport?.height ?? document.documentElement.clientHeight),
     }
+  }
+
+  function isHalfVisible(target: Element, bounds = visibleBounds()) {
     const rect = target.getBoundingClientRect()
-    const top = Math.max(viewport.offsetTop, Math.ceil(header?.getBoundingClientRect().bottom ?? 0))
-    const width = Math.min(rect.right, viewport.offsetLeft + viewport.width) - Math.max(rect.left, viewport.offsetLeft)
-    const height = Math.min(rect.bottom, viewport.offsetTop + viewport.height) - Math.max(rect.top, top)
+    const width = Math.min(rect.right, bounds.right) - Math.max(rect.left, bounds.left)
+    const height = Math.min(rect.bottom, bounds.bottom) - Math.max(rect.top, bounds.top)
     return width > 0 && height > 0 && width * height >= rect.width * rect.height * 0.5
   }
 
-  function updateTimer(target: Element) {
+  function updateTimer(target: Element, bounds: ReturnType<typeof visibleBounds>) {
     const sectionId = pending.get(target)
     const source = observer
-    if (!source || !sectionId || !isHalfVisible(target)) {
+    if (!source || !sectionId || !isHalfVisible(target, bounds)) {
       cancel(target)
       return
     }
@@ -67,8 +74,16 @@ export function observeSectionViews(signal: AbortSignal) {
   }
 
   function checkViewport() {
-    candidates.forEach(updateTimer)
+    if (!candidates.size) {
+      return
+    }
+    const bounds = visibleBounds()
+    candidates.forEach(target => updateTimer(target, bounds))
   }
+
+  // 初回スクロール中は高さも交差率の判定も変わらず、ヘッダーの下端だけが動くことがある。
+  // 演出の各フレームでまとめて書かれる style と、終了時の解除をその都度反映する。
+  const headerPosition = new MutationObserver(checkViewport)
 
   function handleIntersections(entries: IntersectionObserverEntry[], source: IntersectionObserver) {
     // 再構築前の通知で、新しい監視のタイマーを取り消さない。
@@ -83,12 +98,13 @@ export function observeSectionViews(signal: AbortSignal) {
       }
       else {
         candidates.add(target)
-        updateTimer(target)
       }
     }
+    checkViewport()
   }
 
   function pause() {
+    headerPosition.disconnect()
     observer?.disconnect()
     observer?.takeRecords()
     observer = undefined
@@ -102,7 +118,6 @@ export function observeSectionViews(signal: AbortSignal) {
       return
     }
 
-    // 初回スクロール演出で動くヘッダー下端は、候補の判定時に別途確認する。
     const height = Math.ceil(header?.getBoundingClientRect().height ?? 0)
     if (observer && height === headerHeight) {
       return
@@ -116,6 +131,9 @@ export function observeSectionViews(signal: AbortSignal) {
       threshold: 0.5,
     })
     observer = next
+    if (header) {
+      headerPosition.observe(header, { attributeFilter: ['style'] })
+    }
     pending.forEach((_, target) => next.observe(target))
   }
 
