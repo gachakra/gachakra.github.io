@@ -1,3 +1,4 @@
+import { showSelectedLanguage } from '@/ui/components/LanguageSwitch/showSelectedLanguage'
 import { prepareSampleCopyTracking, trackSampleOpen } from '@/contexts/Analytics/tracking'
 import type { Sample } from '@/content/software-projects/samples'
 
@@ -95,9 +96,7 @@ export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sa
     opener = card
     title.textContent = card.dataset.sampleTitle ?? ''
     content.innerHTML = sample.html
-    content.querySelectorAll<HTMLElement>('[data-language]').forEach(element => {
-      element.hidden = element.dataset.language !== document.documentElement.lang
-    })
+    showSelectedLanguage(content)
     copy.hidden = !content.querySelector('pre code')
     status.textContent = ''
     const scrollPosition = { x: window.scrollX, y: window.scrollY }

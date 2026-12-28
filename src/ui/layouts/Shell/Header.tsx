@@ -1,9 +1,10 @@
+import { LanguageSwitch } from '@/ui/components/LanguageSwitch/LanguageSwitch'
 import { ThemeSwitch } from '@/ui/components/ThemeSwitch/ThemeSwitch'
 import { HeaderSignature } from './HeaderSignature'
 
 /**
  * サイト名と署名、表示設定、SNS への導線を全ページの先頭に置く。
- * 言語ボタンの初期化は language.js が、配色ボタンの表示と選択は ThemeSwitch が担う。
+ * 言語と配色はそれぞれの切替ボタンが初期化し、屋号と SNS のリンクは静的に出力する。
  */
 export function Header() {
   return (
@@ -30,28 +31,7 @@ export function Header() {
         </h1>
 
         <div className="site-preferences">
-          <div className="language-switch"
-               role="group"
-               aria-label="Language / 言語"
-               hidden
-          >
-            <button
-                type="button"
-                data-select-language="ja"
-                lang="ja"
-                aria-pressed="false"
-            >
-              JP
-            </button>
-            <button
-                type="button"
-                data-select-language="en"
-                lang="en"
-                aria-pressed="true"
-            >
-              EN
-            </button>
-          </div>
+          <LanguageSwitch/>
           <ThemeSwitch/>
         </div>
 

@@ -2,7 +2,7 @@ import { artworks } from '@/content/artworks/artworks'
 import type { ContactControl } from './events'
 import {
   trackArtworkOpen, trackArtworkZoom, trackBusinessCardOpen, trackContactClick, trackContactHover,
-  trackLanguageChange, trackQrInteraction, trackSignatureInteraction,
+  trackQrInteraction, trackSignatureInteraction,
 } from './tracking'
 
 /**
@@ -104,14 +104,6 @@ export function observeInteractions(observation: Observation) {
       }
     }, { signal })
   }
-
-  document.addEventListener('notonza:language-change', event => {
-    const from: unknown = event instanceof CustomEvent ? event.detail : null
-    const to = document.documentElement.lang
-    if ((from === 'ja' || from === 'en') && (to === 'ja' || to === 'en')) {
-      trackLanguageChange({ from, to })
-    }
-  }, { signal })
 
   document.querySelectorAll<HTMLElement>('[data-card-side]').forEach(image => {
     const side = image.dataset.cardSide
