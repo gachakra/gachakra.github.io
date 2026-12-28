@@ -1,3 +1,8 @@
+/**
+ * QR の粒子表現とホームへの遷移を、入力方法に応じて制御する。
+ * ホバー可能な高精度ポインターの環境ではリンクを残す。タッチはその環境でも演出専用とする。
+ * 操作状態と粒子の座標はこの文書内だけで持ち、ページを離れる際に描画を止める。
+ */
 (() => {
     const link = document.querySelector('.qr-code-link');
     const modules = link?.querySelector('.qr-code-modules');
@@ -12,8 +17,11 @@
     let touchClick = false;
     let hovered = false;
 
-    // Work in the original 37-unit viewBox. The three finder rings travel
-    // more slowly and keep their centres. Accent dots catch the breeze first.
+    /**
+     * 粒子の原点は余白を除いた 29 × 29 の図柄の中心。親要素で図柄を右と下へ 4 単位ずつずらしている。
+     * 各要素の中心を表す x, y は固定し、そこからの変位 dx, dy だけを SVG に反映する。
+     * 余白込みで 37 単位。三つの位置検出パターンは中心ごとゆっくり動かし、アクセントの粒は速く動かす。
+     */
     const particles = Array.from(modules.children, mark => {
         const finder = mark.classList.contains('qr-particle-finder');
         const rect = finder ? mark.querySelector('.qr-finder') : mark;
@@ -32,8 +40,11 @@
     let theme = '';
     let span = 0;
 
-    // Leave a square in the link while the SVG floats in viewport space.
-    // Even a particle far off screen must not enlarge the scrollable page.
+    /**
+     * 拡散・復帰中の SVG を、スクロールやリサイズ後のリンク位置に合わせる。
+     * 遠くへ飛ぶ粒子用に、画面の長辺を余白込みの viewBox と同じ単位に換算しておく。
+     * リンクの正方形を元の位置に残し、粒子が遠くに飛んでもスクロール範囲が広がらないようにする。
+     */
     function positionField() {
         if (!link.classList.contains('is-in-flight')) return;
         const { left, top, width } = link.getBoundingClientRect();
@@ -45,6 +56,10 @@
         span = Math.max(viewport.clientWidth, viewport.clientHeight) * 37 / width;
     }
 
+    /**
+     * 拡散を始めるときに一粒の軌道を決める。位置検出パターンは遠くへ飛ばさない。
+     * 復帰中の再操作やテーマ変更で位置が飛ばないよう、直前の変位も残す。
+     */
     function release(dot) {
         dot.fromX = dot.dx;
         dot.fromY = dot.dy;
@@ -62,6 +77,10 @@
         dot.mark.setAttribute('transform', `translate(${dx.toFixed(3)} ${dy.toFixed(3)})`);
     }
 
+    /**
+     * 拡散開始からの秒数でテーマごとの軌道を辿る。
+     * `blend` は前の軌道から引き継いだ変位の残り具合で、開始時の 1 から 0 へ減衰する。
+     */
     function drift(dot, seconds, blend) {
         const t = seconds * dot.speed;
         const reach = dot.far ? dot.range * span : dot.range;
@@ -97,6 +116,10 @@
         place(dot, x + dot.fromX * blend, y + dot.fromY * blend);
     }
 
+    /**
+     * 描画予約と各粒子の変換を取り除き、元の SVG の配置に戻す。
+     * 復帰が完了したときも、ページの非表示などで即時に打ち切るときも同じ静止状態になる。
+     */
     function settle() {
         cancelAnimationFrame(frame);
         frame = 0;
@@ -108,6 +131,10 @@
         }
     }
 
+    /**
+     * 拡散と復帰を一つの描画ループで進める。`returnDuration` が 0 の間は拡散し続ける。
+     * 復帰中は新しい軌道を計算せず、復帰開始時の変位に残りの割合を掛ける。
+     */
     function draw(now) {
         const elapsed = Math.max(0, now - start);
         if (returnDuration && elapsed >= returnDuration) {
@@ -126,6 +153,10 @@
         frame = requestAnimationFrame(draw);
     }
 
+    /**
+     * 通常の操作終了では、その時点の変位から短い復帰を始める。復帰中の再通知では時計を戻さない。
+     * ページ非表示時や動きを減らす設定では、次のフレームを待たず静止させる。
+     */
     function stopMotion() {
         if (!frame) return;
         if (reducedMotion.matches || document.hidden) {
@@ -141,6 +172,10 @@
         }
     }
 
+    /**
+     * 押下、キーボードなどによるフォーカス表示、ホバーのうち一つでも有効なら拡散を続ける。
+     * 同じテーマで拡散中なら軌道を保ち、テーマ変更や復帰中の再操作では軌道を選び直す。
+     */
     function syncMotion() {
         const focused = desktop.matches && !touchClick && link.matches(':focus-visible');
         if (reducedMotion.matches || document.hidden || !(press || focused || (desktop.matches && hovered))) {
@@ -180,6 +215,10 @@
         if (frame) settle();
     }
 
+    /**
+     * 履歴から同じ文書に戻ったとき、遷移前の粒子位置からゆっくり図柄を組み直す。
+     * `offsets` はクリック時点の変位を `particles` と同じ順序で持つ。
+     */
     function restoreParticles(offsets) {
         link.classList.add('is-in-flight');
         positionField();
@@ -192,6 +231,10 @@
         frame = requestAnimationFrame(draw);
     }
 
+    /**
+     * 初期化・入力環境の変化・ページ再表示のたびに、図柄自体をリンクとして使えるか判定する。
+     * 履歴キャッシュからの復元時だけ退避した変位を使い、次の入力までホバー判定を保留する。
+     */
     function syncLinkCapability(event) {
         reset();
         const offsets = departure;
@@ -260,6 +303,7 @@
         }
     }, { passive: true });
 
+    // スクロール・複数指・許容距離超過などで解除された押下は、演出を終えても完了通知を送らない。
     for (const type of ['pointerup', 'pointercancel']) {
         window.addEventListener(type, event => {
             if (!press || event.pointerId !== press.id) {
