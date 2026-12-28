@@ -65,15 +65,23 @@ const rowDuration = 150
 // The last two codes form a quick double beat. Only lift the paper mask:
 // each code appears at its final size and position in the original image.
 const codeInterval = 430
+export const finalPairWait = 530
+
+export type RevealClock = {
+  origin?: number
+  pairStart?: number
+}
+
 type CodeTiming = {
   stacked: boolean
+  clock: RevealClock
   onSecondCode: () => void
 }
 
 export function createStackReveal(
     ctx: CanvasRenderingContext2D, image: HTMLImageElement,
     frontCue: () => 'typing' | 'headings' | 'free',
-    { stacked, onSecondCode }: CodeTiming,
+    { stacked, clock, onSecondCode }: CodeTiming,
 ) {
   // スマホは従来の 610ms に 1.1 秒を足す。下段 2 枚の間隔は共通。
   const pairDelay = stacked ? 1710 : 510
@@ -96,7 +104,6 @@ export function createStackReveal(
   })
   const firstCode = Math.max(...groups.flatMap(group => group.rows.map(row => row.start))) + rowDuration + 650
   const earliestPair = firstCode + codeInterval + pairDelay
-  let pairStart: number | undefined
 
   const sx = image.naturalWidth / ctx.canvas.width
   const sy = image.naturalHeight / ctx.canvas.height
@@ -116,17 +123,17 @@ export function createStackReveal(
     ctx.drawImage(image, 360 * sx, y * sy, 12 * sx, size * sy, x, y, size, size)
   }
 
-  let origin: number | undefined
+  // 戻った文書では新しいマスクに描き直す。見出しと下段 QR の起点だけを引き継ぐ。
   let previous = -1
   return (time: number): number | 'wait' => {
     const cue = frontCue()
-    if (origin === undefined) {
+    if (clock.origin === undefined) {
       if (cue === 'typing') {
         return 'wait'
       }
-      origin = time
+      clock.origin = time
     }
-    const elapsed = time - origin
+    const elapsed = time - clock.origin
     let next = Infinity
     for (const { top, bottom, gaps, start, rows } of groups) {
       if (previous < start + headingDuration) {
@@ -167,11 +174,11 @@ export function createStackReveal(
     }
 
     // Only the final double beat waits for the front's last blink.
-    if (pairStart === undefined && elapsed >= earliestPair && cue === 'free') {
-      pairStart = previous >= earliestPair ? elapsed + 530 : elapsed
+    if (clock.pairStart === undefined && elapsed >= earliestPair && cue === 'free') {
+      clock.pairStart = previous >= earliestPair ? elapsed + finalPairWait : elapsed
     }
     for (const { x, y, size, lower, beat } of codes) {
-      const start = (lower ? pairStart ?? Infinity : firstCode) + beat
+      const start = (lower ? clock.pairStart ?? Infinity : firstCode) + beat
       if (previous >= start) {
         continue
       }
@@ -185,12 +192,12 @@ export function createStackReveal(
       }
     }
     previous = elapsed
-    if (pairStart === undefined) {
+    if (clock.pairStart === undefined) {
       if (elapsed >= earliestPair) {
         return 'wait'
       }
       next = Math.min(next, earliestPair)
     }
-    return origin + next
+    return clock.origin + next
   }
 }
