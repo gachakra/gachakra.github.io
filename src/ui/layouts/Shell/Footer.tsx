@@ -1,5 +1,9 @@
 import { pageLinks } from '@/contexts/Notonza/pageLinks'
 
+/**
+ * 全ページの末尾にプライバシーポリシーへのリンクと権利表記を置く。
+ * ホームでは権利表記の位置がフッターへの到達を測る目印にもなる。
+ */
 export function Footer() {
   return (
       <footer className="site-footer">

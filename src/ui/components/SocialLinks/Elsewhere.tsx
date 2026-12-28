@@ -1,5 +1,9 @@
 import { MobileEnvelope } from '@/ui/widgets/ContactMail/MobileEnvelope'
 
+/**
+ * SNS リンクとモバイル用の封筒をまとめ、見出しの ELSEWHERE をナビゲーションの名前に使う。
+ * 見出しは固定 ID で参照するため、一つの文書に一組だけ配置する。
+ */
 export function Elsewhere() {
   return (
       <nav className="card-social" aria-labelledby="card-social-title">

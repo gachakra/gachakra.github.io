@@ -3,9 +3,18 @@ import { createByteUnitSequence } from './createByteUnitSequence'
 import { createCombatComboSequence } from './createCombatComboSequence'
 import type { SamplePreviewKind } from './samplePreviews'
 
+/**
+ * ライブラリの例のうち、コードの行高を基準に送り量を決めるもの。
+ * 同じライブラリの概念図は図形ごとの演出で扱う。
+ */
 type LibraryCodeKind = Extract<SamplePreviewKind, 'byte-unit' | 'combat-combo' | 'uri-legacy' | 'uri-path-query'>
 
-// PHP Sample は表示領域から外れた行を読み進める際に Scroll させる。
+/**
+ * PHP の例に共通する可読行数と最終位置を測り、各例の読み方に合わせて演出を組み立てる。
+ * たとえば Legacy URIs は空行をページの区切りに使い、Path / Query は等速で送る。
+ * 一行分の表示領域や演出に必要な要素が得られない場合は null を返す。
+ * 表示領域の外に続く行を読む段階でスクロールする。
+ */
 export function createLibraryCodeSequence(
     kind: LibraryCodeKind, preview: HTMLElement, code: HTMLElement,
 ): AnimationSequence | null {

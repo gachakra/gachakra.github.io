@@ -1,9 +1,17 @@
 import { finalPairWait } from './createStackReveal'
 import type { RevealClock } from './createStackReveal'
 
-// null はまだ実行していない面。表と裏を別々に扱い、未表示の裏まで完了扱いにしない。
+/**
+ * 一面の再開位置。null は未開始、数値は再生位置（ms）、'done' は印刷面をそのまま表示する状態。
+ * 0 は再生を始めた直後を指すため、未開始と区別する。
+ * 未表示の裏まで完了扱いにしないよう、表と裏で別の値を持つ。
+ */
 export type CardPosition = number | 'done' | null
 
+/**
+ * 表裏の位置と、見出し・ルビ・下段 QR の同期を再開するための記録。
+ * 別々の時点の値を組み合わせると、表示済みの QR を表が待ち続けるおそれがある。
+ */
 export type CardPlaybackProgress = {
   front: CardPosition
   back: CardPosition
@@ -11,6 +19,10 @@ export type CardPlaybackProgress = {
   secondCodeVisible: boolean
 }
 
+/**
+ * 履歴を行き来したときに同じ回の記録を比較するため、利用可能なら開始時の履歴 ID を持たせる。
+ * revision は記録の新旧を比べる番号で、再生時間とは独立している。
+ */
 type Snapshot = CardPlaybackProgress & {
   startEntry?: string
   revision: number
@@ -36,6 +48,10 @@ function isComplete(progress: CardPlaybackProgress) {
   return progress.front === 'done' && progress.back === 'done'
 }
 
+/**
+ * 保存値を読み込む前に、未完了の裏面の時刻と QR の表示順が矛盾していないか確認する。
+ * 完了した裏面では描画の起点を復元する必要がない。
+ */
 function isSnapshot(value: unknown): value is Snapshot {
   if (!value || typeof value !== 'object') {
     return false
@@ -82,6 +98,14 @@ function writeSession(snapshot: Snapshot) {
   }
 }
 
+/**
+ * 同じタブ内でトップを離れても、各面の再生位置と完了を sessionStorage から引き継ぐ。
+ * 履歴移動時には利用できる Navigation API の履歴も照合する。トップの再読み込みや、
+ * 履歴移動以外で同じサイトの参照元を確認できない訪問は新しい回として扱う。
+ *
+ * @example
+ * 表が完了し、まだ裏を見ていない状態で QR ページを経由して戻ると、表は印刷面を保ち、裏は表示条件を待つ。
+ */
 export function createCardPlaybackProgress() {
   const tab = (window as Window & { navigation?: TabNavigation }).navigation
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
@@ -91,6 +115,9 @@ export function createCardPlaybackProgress() {
   // 再生前に離れても、最初の文書が同じ回の続きを識別できるようにする。
   const startEntry = latest?.startEntry ?? tab?.currentEntry?.id
 
+  /**
+   * 同じ回の記録を一組ずつ比較する。両面完了の記録を最優先し、途中なら新しい revision を採用する。
+   */
   function restore() {
     // Firefox では BFCache と一緒に古い sessionStorage が戻ることがある。
     // 表裏の同期を保つため、同じ回の最新の記録を丸ごと採用する。
@@ -114,6 +141,10 @@ export function createCardPlaybackProgress() {
     return latest
   }
 
+  /**
+   * 再生位置をタブに保存する。history が有効なら、他の履歴データを残して現在のエントリーにも記録を試みる。
+   * 同じ回で両面が完了した後は、遅れて届いた途中経過を受け付けない。
+   */
   function save(progress: CardPlaybackProgress, history: boolean) {
     if (latest && isComplete(latest)) {
       return
@@ -138,6 +169,9 @@ export function createCardPlaybackProgress() {
     }
   }
 
+  /**
+   * 別文書へ移る直前に履歴へ記録する機会を設ける。実際の停止は非表示や pagehide の処理に任せる。
+   */
   function onDeparture(record: () => void, signal: AbortSignal) {
     // pagehide 時点の履歴更新は遷移先から見えないことがある。遷移の中止や横取りはしない。
     tab?.addEventListener('navigate', event => {

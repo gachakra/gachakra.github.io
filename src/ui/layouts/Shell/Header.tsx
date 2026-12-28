@@ -1,6 +1,10 @@
 import { ThemeSwitch } from '@/ui/components/ThemeSwitch/ThemeSwitch'
 import { HeaderSignature } from './HeaderSignature'
 
+/**
+ * サイト名と署名、表示設定、SNS への導線を全ページの先頭に置く。
+ * 言語ボタンの初期化は language.js が、配色ボタンの表示と選択は ThemeSwitch が担う。
+ */
 export function Header() {
   return (
       <header className="site-header">

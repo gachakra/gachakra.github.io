@@ -2,8 +2,12 @@ const clearance = 28
 const holdDuration = 170
 const returnDuration = 420
 
-// 初回の下スクロールにだけ備える。スクロール位置はブラウザに任せ、
-// 画像と本文それぞれの sticky が動ける距離を変えて元の位置へ戻す。
+/**
+ * PC のページ先頭で名刺とヘッダーを一時固定し、About Me が近づいたら通常の配置へ戻す。
+ * 画像下端と見出しの間に 28 px を残す位置で 170 ms 待ち、420 ms かけて弾むように戻す。
+ * 固定する余地がなければ何もせず、準備できた場合は途中でも固定を解除できる関数を返す。
+ * 初回の下スクロールだけを対象に、画像と本文それぞれの sticky が動ける距離を変える。
+ */
 export function prepareCardHop(images: HTMLElement, header: HTMLElement | null) {
   if (!window.ResizeObserver) {
     return
@@ -64,6 +68,10 @@ export function prepareCardHop(images: HTMLElement, header: HTMLElement | null) 
     header.style.removeProperty('--card-progress')
   }
 
+  /**
+   * 待ち時間の後にも見出しが接近していれば、固定中に進んだスクロール量を本文に反映しつつ、
+   * 名刺とヘッダーの補正を解く。ブラウザのスクロール位置は書き換えない。
+   */
   const release = () => {
     timer = undefined
     if (window.scrollY < distance) {
@@ -92,6 +100,9 @@ export function prepareCardHop(images: HTMLElement, header: HTMLElement | null) 
     frame = requestAnimationFrame(step)
   }
 
+  /**
+   * 見出しが手前に戻ったら待ち時間を取り消す。先頭まで戻るか大きく読み飛ばしたら固定自体を終了する。
+   */
   const onScroll = () => {
     const y = window.scrollY
     // 先頭に戻ったときや、1画面を超えて移動したときは目的の位置を優先する。

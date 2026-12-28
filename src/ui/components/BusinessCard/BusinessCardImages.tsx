@@ -14,6 +14,10 @@ const idleDelay = 3500
 const backStartRatio = .21
 const backPauseRatio = .20
 
+/**
+ * PC 条件を満たさないとき、裏面が固定ヘッダーより下にどれだけ見えているかを画像の高さに対して測る。
+ * 開始・再開は 21%、再生中は 20% まで許容する。拡大時にも到達できるよう、必要量は表示可能な高さの 98% を上限とする。
+ */
 function canWatchBack(image: HTMLImageElement, header: Element | null, playing: boolean) {
   const rect = image.getBoundingClientRect()
   const viewport = window.visualViewport
@@ -26,6 +30,10 @@ function canWatchBack(image: HTMLImageElement, header: Element | null, playing: 
   return available > 0 && rect.height > 0 && visible >= Math.min(required, available * .98)
 }
 
+/**
+ * 印刷面の原寸と、拡大表示用の画像や演出用のマスクとの差を面ごとに持つ。
+ * 原寸は読み込み後に文字とマスクの座標が合うかを確かめる基準にも使う。
+ */
 const artwork = {
   front: {
     name: 'business-card-front-v20', width: 640, height: 1055, alt: '名刺表 / Business card front',
@@ -39,8 +47,16 @@ const artwork = {
   },
 }
 
+/**
+ * 面の再生開始からの経過時間をミリ秒で受け取り、同じ時計で次に描く時刻を返す。
+ * 'wait' は相手の合図待ち、Infinity は描画の完了を表す。
+ */
 type Painter = (elapsed: number) => number | 'wait'
 
+/**
+ * 名刺の片面に、独立して一時停止できる時計と Canvas の描画処理を持たせる。
+ * 開始位置は保存値から引き継ぎ、完了時はマスクを取り除いて元の印刷面を見せる。
+ */
 function createPlayback(
     image: HTMLImageElement,
     position: CardPosition,
@@ -70,6 +86,10 @@ function createPlayback(
     onFinish()
   }
 
+  /**
+   * 次の表示変化までタイマーを一つだけ予約する。合図待ちではタイマーを張らず、
+   * 時計は進めたまま、相手からの wake または一時停止後の再開で条件を判定し直す。
+   */
   const tick = () => {
     if (!playing || !paint) {
       return
@@ -94,6 +114,10 @@ function createPlayback(
     pausedByHover: false,
     uncoveredByClose: false,
     get started() { return !!paint || position !== null },
+
+    /**
+     * 両面を同じ時刻で記録するための読み取り。表面のルビ待ちの補正は呼び出し側が行う。
+     */
     positionAt(now: number): CardPosition {
       if (finished) {
         return 'done'
@@ -122,6 +146,10 @@ function createPlayback(
       playing = true
       tick()
     },
+
+    /**
+     * 相手の合図を待っているときだけ再判定する。ホバーなどで一時停止中なら tick は描画せずに戻る。
+     */
     wake() {
       if (waiting) {
         tick()
@@ -139,8 +167,22 @@ function createPlayback(
   }
 }
 
+/**
+ * 名刺の開始操作を受け取り、表裏の時計と履歴復元を管理する。
+ * PC で表に合わせて裏を始めるときは、次の三つの合図で描画順を保つ。
+ *
+ * - 表 → 裏。「商」と「會」の中間で裏面の見出しを始められるようにする。
+ * - 裏 → 表。上段の QR ② が遅れていれば、ルビの手前で待っている表面を起こす。
+ * - 表 → 裏。表面の完了で下段の QR ③④ を表示できるようにする。
+ *
+ * PC 条件を満たさない場合や、表より先に開始した裏面では、表の合図を待たずに進む。
+ */
 function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
   const progress = createCardPlaybackProgress()
+
+  /**
+   * 一回分の監視を組み立てる。両面が完了済みの場合や動きを抑える設定では、印刷面をそのまま残す。
+   */
   const start = (saved?: CardPlaybackProgress, restored = false) => {
     if (reduced.matches || (saved?.front === 'done' && saved.back === 'done')) {
       return
@@ -154,6 +196,15 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
     let secondCodeVisible = saved?.secondCodeVisible ?? false
     let heldSince: number | undefined
     let extraWait = 0
+
+    /**
+     * 表面の時計上で見出しの合図とルビ前の停止位置を判定する。
+     * QR ② を待った分だけ以降の描画を遅らせ、待ち時間がルビの再生時間に食い込むのを防ぐ。
+     *
+     * @example
+     * 裏面のホバーで QR ② が遅れた場合、表はルビの 220 ms 手前で待つ。
+     * QR ② の表示で待機を解き、表の再生がさらに 220 ms 進むと最初の仮名が現れる。
+     */
     const front = createPlayback(frontImage, saved?.front ?? null, ctx => {
       const { runs, shopMidpoint: cue, readingStart } = cardTimeline()
       // Keep the ruby on the front's clock. If a hover stalls the second
@@ -182,6 +233,11 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
         return waiting ? Math.min(next, readingGate) : next
       }
     }, () => onFinish(back))
+
+    /**
+     * 裏面の描画側に、表の進み具合に応じて表示できる範囲を伝える。
+     * 裏を単独で始めた場合は、後から表が始まっても途中で表待ちに切り替えない。
+     */
     const back = createPlayback(backImage, saved?.back ?? null, ctx => {
       const independent = !desktop.matches || !front.started
       return createStackReveal(ctx, backImage, () => {
@@ -201,6 +257,11 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
     const sides = [front, back]
     const events = new AbortController()
     const { signal } = events
+
+    /**
+     * 一方の完了で他方の待機条件を見直す。両面が終わったときだけ全体の完了を保存し、
+     * 監視の解除に伴うマスクの片付けは再生完了に数えない。
+     */
     function onFinish(other: ReturnType<typeof createPlayback>) {
       if (signal.aborted) {
         return
@@ -237,7 +298,11 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
       sides.forEach(side => side.pause())
     }
 
-    // navigate はキャンセルされ得る。両面の時計を止めず、同じ時刻で読み取る。
+    /**
+     * 画面を離れる時点の両面の位置と同期に必要な合図を一組で記録する。
+     * ルビの直前で待っている間に移動した場合は、その停止位置から再判定できるようにする。
+     * navigate はキャンセルされ得るため、両面の時計を止めずに同じ時刻で読み取る。
+     */
     const record = (history: boolean) => {
       if (front.finished && back.finished) {
         return
@@ -259,8 +324,11 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
       record(false)
     }
 
-    // One start signal for the pair. Each face retains its own clock for
-    // hovering, scrolling into view on a phone and resuming after zoom.
+    /**
+     * 開始の合図が届いていても、実際に表示できる面だけを進める。
+     * PC では未完了の面の画像がそろうのを待つ。スマホでは裏面が見えなくなっても完了にせず、一時停止する。
+     * 開始の合図は一度だけ共有し、ホバーや拡大表示からの再開では各面の時計を使う。
+     */
     const update = () => {
       // 履歴復元では pageshow より先に visible になる。古い時計を再開しない。
       if (departed) {
@@ -446,6 +514,11 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
   }
 
   let stop = start(progress.initial)
+
+  /**
+   * 履歴キャッシュから復帰した文書の監視を最新の保存位置で組み直す。
+   * 同じ文書内での先頭への移動や、通常の新規読み込みでは呼び直さない。
+   */
   const restore = (event: PageTransitionEvent) => {
     // 別のトップページで再生が進んだ後に古い文書へ戻っても巻き戻さない。
     if (event.persisted) {
@@ -463,6 +536,10 @@ function observeCardPlayback(cards: HTMLDivElement, reduced: MediaQueryList) {
   }
 }
 
+/**
+ * 表裏の画像を静的に出力し、ブラウザで再生の準備が整ったら初期の操作記録を引き継ぐ。
+ * 各画像の直後の Canvas だけを描き替えるため、拡大用の画像や代替テキストは再生位置に依存しない。
+ */
 export function BusinessCardImages() {
   const container = useRef<HTMLDivElement>(null)
 

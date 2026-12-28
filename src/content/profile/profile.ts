@@ -1,3 +1,7 @@
+/**
+ * 自己紹介の原稿を言語ごとに段落と行に分けて保持する。
+ * 外側の配列の一項目が一段落で、内側に複数の行があればその間に改行が入る。
+ */
 export const aboutMe = {
   "ja": [
     [
@@ -31,6 +35,10 @@ export const aboutMe = {
   ]
 }
 
+/**
+ * 実務で携わった領域を日英それぞれの掲載順に並べた一覧。
+ * 各項目の文言は、同じ言語のリスト内で React のキーにも使う。
+ */
 export const professionalExperience = {
   "ja": [
     "Webアプリケーション・業務システム開発",
@@ -54,6 +62,10 @@ export const professionalExperience = {
   ]
 }
 
+/**
+ * 日英共通の技術一覧。各組の先頭が分類名、次が掲載する技術名のまとまり。
+ * 現在取り組んでいる技術には専用の分類を設けている。
+ */
 export const technicalStack = [
   [
     "Frontend",

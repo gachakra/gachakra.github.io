@@ -1,8 +1,16 @@
 import type { AnimationSequence } from 'motion/react'
 import { flashCodeTokens } from './flashCodeTokens'
 
+/**
+ * コード先頭を原点とした、ブロックや強調箇所の上下端の位置（px）。
+ * ページ自体のスクロール位置に左右されず、演出中の表示範囲と比較できる。
+ */
 type ExecutionBounds = { element: HTMLElement, top: number, bottom: number }
 
+/**
+ * Next.js 版の例をブロックごとに開き、同じ行の変数と呼び出しを一緒に強調する。
+ * 再取得時に編集内容を残す行と作成成功の通知は、ほかの行より長く強調する。
+ */
 function createNextExecutionSequence(
     code: HTMLElement,
     blocks: ExecutionBounds[],
@@ -21,6 +29,10 @@ function createNextExecutionSequence(
   let time = .01
   let offset = 0
 
+  /**
+   * コード先頭からの表示位置を指定し、次の強調を始められる時刻まで進める。
+   * 最終ページを越えて余白が広がらない範囲で、先の行へ送る。
+   */
   function scrollTo(top: number) {
     const next = Math.min(maxOffset, top)
     if (next <= offset + .5) {
@@ -74,6 +86,12 @@ function createNextExecutionSequence(
   return sequence
 }
 
+/**
+ * Nuxt 版と Next.js 版のコード例で、フェードを除いて読める高さと強調箇所の位置を測る。
+ * Nuxt 版はページ単位、Next.js 版はブロックと行単位で表示範囲を進める。
+ *
+ * @returns 現在のレイアウトでの一巡分の演出。可読範囲を一行分も測れない場合は null。
+ */
 export function createExecutionPreviewSequence(
     kind: 'nuxt' | 'next', preview: HTMLElement, code: HTMLElement,
 ): AnimationSequence | null {

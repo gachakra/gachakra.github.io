@@ -1,8 +1,11 @@
 import { NotonzaSignature } from '@/ui/components/NotonzaSignature/NotonzaSignature'
 import { Elsewhere } from '@/ui/components/SocialLinks/Elsewhere'
 
-// Start as soon as the artwork is parsed, independently of hydration and
-// the other page scripts. A failed request leaves the native link usable.
+/**
+ * QR の操作スクリプトが届くまで、タップで意図せずホームへ遷移するのを防ぐ。
+ * 読み込みの成否にかかわらず一時的なリスナーを外し、以後の操作を引き渡す。
+ * 図柄の解析直後から hydration と並行して読み込み、失敗時は通常のリンク操作を残す。
+ */
 const qrBootstrap = `(() => {
   const link = document.querySelector('.qr-code-link');
   const script = document.createElement('script');
@@ -20,6 +23,12 @@ const qrBootstrap = `(() => {
   document.head.appendChild(script);
 })();`
 
+/**
+ * QR と「の」を重ね、ホームへのテキストリンクを別に用意する。
+ * 静止時の図柄が復元先になる。粒子の移動単位は `.qr-code-modules` の直下の各要素で、
+ * 三つの位置検出パターンはそれぞれ外枠と中心を一組で動かす。
+ * 入力環境に応じて操作スクリプトが hydration 前にもリンク属性を変更する。
+ */
 export function QRArtwork() {
   return (
       <section className="qr-page-content" aria-label="QR Code">

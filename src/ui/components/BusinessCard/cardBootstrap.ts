@@ -1,7 +1,10 @@
 import { desktopCardQuery, mobileStartDistance } from './cardScroll'
 
-// 静的 HTML の初回表示から hydration までの開始合図だけを拾う。
-// 画像の表示時刻を記録し、React の準備時間を無操作の 3.5 秒に上乗せしない。
+/**
+ * 初回の表示・スクロール・マウス操作を Performance Mark で BusinessCardImages に引き渡す。
+ * 開始操作を記録したとき、React が監視を引き継いだとき、またはページを離れるときに監視を終える。
+ * 初回表示から hydration までに経過した時間も無操作の 3.5 秒に含める。
+ */
 export const cardBootstrap = `(() => {
   const cards = document.querySelector('.business-card .images');
   const front = cards?.querySelector('img');

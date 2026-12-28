@@ -1,9 +1,19 @@
 import { bindArtworkPress } from './bindArtworkPress'
 
+/**
+ * 画面上端からの表示位置の割合、再表示を許すまでの距離（CSS px）、表示時間（ms）。
+ * 表示位置の近くでスクロールが細かく往復しても、同じ作品名を繰り返し出さない。
+ */
 const triggerPosition = .40
 const rearmDistance = 42
 const displayMs = 1100
 
+/**
+ * スクロールや拡大表示からの復帰に合わせ、作品名を一定時間表示する。
+ * 自動表示のタイマーは作品ごとに持ち、長押し中の表示は `bindArtworkPress` に委ねる。
+ *
+ * @returns 長押しを含むイベント監視、描画予約、表示タイマーを解除する関数。
+ */
 export function bindArtworkTitles(gallery: HTMLDivElement) {
   const listeners = new AbortController()
   const { signal } = listeners
@@ -15,6 +25,11 @@ export function bindArtworkTitles(gallery: HTMLDivElement) {
     ready: true,
     timer: 0,
   }))
+
+  /**
+   * 一作品分の通過判定と表示期限。`previous` は判定線からの符号付き距離で、
+   * 直前と比較できないときは null にして次の計測を起点にする。
+   */
   type Work = typeof works[number]
   let frame = 0
   let returnFrame = 0
@@ -31,6 +46,10 @@ export function bindArtworkTitles(gallery: HTMLDivElement) {
     works.forEach(clear)
   }
 
+  /**
+   * 長押し表示を優先し、自動表示同士が重なったときだけ表示期限を延ばす。
+   * 時間切れによる消去は、操作による即時解除と区別できるよう印を残す。
+   */
   function show(work: Work) {
     if (work.image.dataset.caption === 'held') {
       return
@@ -49,6 +68,10 @@ export function bindArtworkTitles(gallery: HTMLDivElement) {
         && (!window.visualViewport || window.visualViewport.scale === 1)
   }
 
+  /**
+   * 外枠の中心が判定線を横切った作品を探す。`reset` 時は通過を判定せず現在位置を新しい起点にする。
+   * ダイアログ表示中やピンチ拡大中などに計測した位置は、再開後の通過判定に使わない。
+   */
   function measure(reset = false) {
     if (!touch.matches || !canShow()) {
       for (const work of works) {
@@ -99,6 +122,10 @@ export function bindArtworkTitles(gallery: HTMLDivElement) {
     measure(true)
   }
 
+  /**
+   * 拡大表示から戻った作品を、復元されたフォーカスで特定する。
+   * タッチ主体の環境に加え、マウスも使える環境で直近の入力がタッチやペンの場合も対象にする。
+   */
   function onClose(event: Event) {
     if (!(event.target instanceof HTMLDialogElement) || !event.target.matches('.artwork-viewer')) {
       return

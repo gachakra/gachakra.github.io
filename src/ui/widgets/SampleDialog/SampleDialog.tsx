@@ -4,6 +4,11 @@ import { useLayoutEffect, useRef } from 'react'
 import type { Sample } from '@/content/software-projects/samples'
 import { bindSampleDialog } from './bindSampleDialog'
 
+/**
+ * 各プロジェクトのサンプルを一つの Dialog で開くための枠を用意する。
+ * React は枠と操作ボタンを描画し、選択したカードに応じた見出しと本文の差し替えは
+ * {@link bindSampleDialog} に委ねる。samples の更新時には以前の Listener も解除する。
+ */
 export function SampleDialog({ samples }: { samples: readonly Sample[] }) {
 
   const dialogRef = useRef<HTMLDialogElement>(null)

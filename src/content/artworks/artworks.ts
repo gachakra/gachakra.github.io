@@ -1,3 +1,7 @@
+/**
+ * ギャラリーに掲載する一作品。width と height は一覧に使う src の画像寸法を表す。
+ * 拡大用の画像を別に用意している場合だけ fullSrc を指定する。
+ */
 export type Artwork = {
   id: 'sheep' | 'monkey' | 'rabbit' | 'dragon'
   src: string
@@ -7,6 +11,10 @@ export type Artwork = {
   fullSrc?: string
 }
 
+/**
+ * 掲載順に並べた作品と配信用 WebP の対応表。
+ * 各 id は、画像を開いたときや拡大したときの計測にも使う。
+ */
 export const artworks: readonly Artwork[] = [
   {
     "id": "sheep",

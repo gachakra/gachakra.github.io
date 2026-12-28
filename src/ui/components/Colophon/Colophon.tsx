@@ -1,5 +1,9 @@
 import { pageLinks } from '@/contexts/Notonza/pageLinks'
 
+/**
+ * サイトの来歴と関連リンクをホームの奥付にまとめる。
+ * 紹介文を日英で切り替え、ソースコードと QR ページへのリンクは両言語で共用する。
+ */
 export function Colophon() {
   return (
       <section className="inner-container about-website">

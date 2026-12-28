@@ -5,10 +5,18 @@ import { themeBootstrap } from '@/stores/theme/Theme'
 import { Analytics } from '@/contexts/Analytics/Analytics'
 import { site } from '@/contexts/Notonza/site'
 
+/**
+ * ホームでは屋号をそのまま使い、個別ページではページ名の後ろに屋号を添える。
+ */
 export const metadata: Metadata = {
   title: { default: site.name, template: '%s | ' + site.name },
 }
 
+/**
+ * 全ページの文書と共通スタイルを定義し、テーマの同期と計測を文書単位で開始する。
+ * 初回描画に間に合うよう head で配色を決めるため、hydration 時の html の
+ * data-theme は、静的 HTML に出力した胡粉色と異なることがある。
+ */
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
       <html lang="en"

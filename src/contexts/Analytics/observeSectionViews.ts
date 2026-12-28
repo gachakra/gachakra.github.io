@@ -14,6 +14,10 @@ const markers: [SectionId, string][] = [
   ['footer', '.site-footer .copyright'],
 ]
 
+/**
+ * トップの各目印が半分以上見える状態を 1 秒確認したら、この監視中に一度だけ閲覧を記録する。
+ * 名刺は画像の読み込みを待つ。ページ非表示や拡大表示を挟んだ時間は通算せず、abort で監視と計時を終える。
+ */
 export function observeSectionViews(signal: AbortSignal) {
   if (!document.querySelector('.business-card') || !('IntersectionObserver' in window)) {
     return
@@ -51,6 +55,10 @@ export function observeSectionViews(signal: AbortSignal) {
     return width > 0 && height > 0 && width * height >= rect.width * rect.height * 0.5
   }
 
+  /**
+   * 候補の表示面積が足りなくなったら計時を取り消す。期限にも現在の表示範囲と監視元を確認し、
+   * ヘッダーの移動やピンチ拡大、監視の作り直しをまたいで誤って記録するのを防ぐ。
+   */
   function updateTimer(target: Element, bounds: ReturnType<typeof visibleBounds>) {
     const sectionId = pending.get(target)
     const source = observer
@@ -85,6 +93,9 @@ export function observeSectionViews(signal: AbortSignal) {
   // 演出の各フレームでまとめて書かれる style と、終了時の解除をその都度反映する。
   const headerPosition = new MutationObserver(checkViewport)
 
+  /**
+   * 交差率で再判定の候補を絞る。実際の計時には、ヘッダーや画面外を除いた面積を使う。
+   */
   function handleIntersections(entries: IntersectionObserverEntry[], source: IntersectionObserver) {
     // 再構築前の通知で、新しい監視のタイマーを取り消さない。
     if (source !== observer) {

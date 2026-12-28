@@ -1,5 +1,9 @@
 import { MobilePlane } from '@/ui/widgets/ContactMail/MobilePlane'
 
+/**
+ * 共通フッターの手前に SNS リンクとモバイル用の紙飛行機を配置する。
+ * 紙面上の EXTERNAL は装飾として扱い、領域の読み上げには用途を示すラベルを使う。
+ */
 export function External() {
   return (
       <section className="sns-icons" aria-label="External social profiles">
