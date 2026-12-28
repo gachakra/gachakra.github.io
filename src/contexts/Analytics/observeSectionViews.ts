@@ -20,7 +20,9 @@ export function observeSectionViews(signal: AbortSignal) {
   }
 
   const header = document.querySelector('.site-header')
+  const viewport = window.visualViewport
   const pending = new Map<Element, SectionId>()
+  const candidates = new Set<Element>()
   const timers = new Map<Element, number>()
   let observer: IntersectionObserver | undefined
   let headerHeight = 0
@@ -30,6 +32,44 @@ export function observeSectionViews(signal: AbortSignal) {
     timers.delete(target)
   }
 
+  // IntersectionObserver の交差範囲には、ピンチ拡大で画面外になった部分も含まれる。
+  function isHalfVisible(target: Element) {
+    if (!viewport) {
+      return true
+    }
+    const rect = target.getBoundingClientRect()
+    const top = Math.max(viewport.offsetTop, Math.ceil(header?.getBoundingClientRect().bottom ?? 0))
+    const width = Math.min(rect.right, viewport.offsetLeft + viewport.width) - Math.max(rect.left, viewport.offsetLeft)
+    const height = Math.min(rect.bottom, viewport.offsetTop + viewport.height) - Math.max(rect.top, top)
+    return width > 0 && height > 0 && width * height >= rect.width * rect.height * 0.5
+  }
+
+  function updateTimer(target: Element) {
+    const sectionId = pending.get(target)
+    const source = observer
+    if (!source || !sectionId || !isHalfVisible(target)) {
+      cancel(target)
+      return
+    }
+    if (timers.has(target)) {
+      return
+    }
+
+    timers.set(target, window.setTimeout(() => {
+      timers.delete(target)
+      if (source === observer && !document.hidden && isHalfVisible(target)) {
+        trackSectionView({ sectionId })
+        source.unobserve(target)
+        candidates.delete(target)
+        pending.delete(target)
+      }
+    }, 1000))
+  }
+
+  function checkViewport() {
+    candidates.forEach(updateTimer)
+  }
+
   function handleIntersections(entries: IntersectionObserverEntry[], source: IntersectionObserver) {
     // 再構築前の通知で、新しい監視のタイマーを取り消さない。
     if (source !== observer) {
@@ -37,19 +77,14 @@ export function observeSectionViews(signal: AbortSignal) {
     }
 
     for (const { target, intersectionRatio } of entries) {
-      cancel(target)
-      const sectionId = pending.get(target)
-      if (!sectionId || intersectionRatio < 0.5) {
-        continue
+      if (!pending.has(target) || intersectionRatio < 0.5) {
+        candidates.delete(target)
+        cancel(target)
       }
-      timers.set(target, window.setTimeout(() => {
-        timers.delete(target)
-        if (source === observer && !document.hidden) {
-          trackSectionView({ sectionId })
-          source.unobserve(target)
-          pending.delete(target)
-        }
-      }, 1000))
+      else {
+        candidates.add(target)
+        updateTimer(target)
+      }
     }
   }
 
@@ -57,6 +92,7 @@ export function observeSectionViews(signal: AbortSignal) {
     observer?.disconnect()
     observer?.takeRecords()
     observer = undefined
+    candidates.clear()
     timers.forEach((_, target) => cancel(target))
   }
 
@@ -66,7 +102,7 @@ export function observeSectionViews(signal: AbortSignal) {
       return
     }
 
-    // sticky の top は 0。ページ先頭でヘッダーの上にある余白は高さに含めない。
+    // 初回スクロール演出で動くヘッダー下端は、候補の判定時に別途確認する。
     const height = Math.ceil(header?.getBoundingClientRect().height ?? 0)
     if (observer && height === headerHeight) {
       return
@@ -85,7 +121,18 @@ export function observeSectionViews(signal: AbortSignal) {
 
   for (const [id, selector] of markers) {
     const target = document.querySelector(selector)
-    if (target) {
+    if (!target) {
+      continue
+    }
+
+    // 名刺の枠は画像の到着前や読込失敗時にも面積を持つ。表示可能になってから測る。
+    if (target instanceof HTMLImageElement && (!target.complete || !target.naturalWidth)) {
+      target.addEventListener('load', () => {
+        pending.set(target, id)
+        observer?.observe(target)
+      }, { once: true, signal })
+    }
+    else {
       pending.set(target, id)
     }
   }
@@ -106,6 +153,25 @@ export function observeSectionViews(signal: AbortSignal) {
   }
   else if (header) {
     window.addEventListener('resize', observeVisiblePage, { signal })
+  }
+
+  // 通常のスクロールは IntersectionObserver に任せる。表示範囲が狭いときだけ、
+  // ピンチ拡大後のパンと文書のスクロールの両方で候補を再判定する。
+  if (viewport) {
+    const passive = { passive: true, signal }
+    const resizeViewport = () => {
+      const root = document.documentElement
+      if (viewport.width < root.clientWidth || viewport.height < root.clientHeight) {
+        window.addEventListener('scroll', checkViewport, passive)
+      }
+      else {
+        window.removeEventListener('scroll', checkViewport)
+      }
+      checkViewport()
+    }
+    viewport.addEventListener('resize', resizeViewport, passive)
+    viewport.addEventListener('scroll', checkViewport, passive)
+    resizeViewport()
   }
 
   observeVisiblePage()
