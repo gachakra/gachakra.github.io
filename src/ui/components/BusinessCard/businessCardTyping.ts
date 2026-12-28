@@ -1,5 +1,8 @@
-// All coordinates are gaps between printed glyphs on business-card-front-v20.webp (640 × 1055).
-// A column advances in y. Decreasing x reveals the Roman letters from the right.
+/**
+ * 原画の一行・一列または罫線を、紙のマスクを外す順序で表す。
+ * stops は文字間の境界、step は一区間を進むミリ秒数。逆向きの行も配列の順に読む。
+ * 座標は business-card-front-v20.webp（640 × 1055）に合わせる。縦書きは y を増やし、右から出す欧文は x を減らす。
+ */
 type Run = {
   axis: 'x' | 'y'
   from: number
@@ -74,11 +77,25 @@ const names = [
   },
 ]
 
+/**
+ * 各境界に表面の時計上の時刻を割り当てた描画単位。end で最後の区間の表示時間も終わる。
+ */
 type TimedRun = Run & { times: number[], end: number, dark: boolean }
 
+/**
+ * 表面の各文字と罫線の出現時刻を、表面の再生開始からのミリ秒で組み立てる。
+ * 裏の見出しを解禁する shopMidpoint と、裏を待たなかった場合のルビ開始時刻 readingStart も返す。
+ *
+ * @example
+ * 「商」が 1528 ms、「會」が 1640 ms に現れるとき、shopMidpoint は 1584 ms。
+ */
 export function cardTimeline() {
   const runs: TimedRun[] = []
 
+  /**
+   * ひと続きの行を runs に追加し、末尾の行間を含む次の開始時刻を返す。
+   * 同時に始める和文と欧文には同じ start を渡し、長い方が終わるのを待って次に進む。
+   */
   function sequence(lines: Run[], start: number, gap: number, dark = false) {
     for (const line of lines) {
       const times = [start]
@@ -122,8 +139,11 @@ export function cardTimeline() {
   return { runs, shopMidpoint, readingStart }
 }
 
-// Cover just the unread portion with nearby unprinted paper from the same image.
-// This preserves both the vertical paper edge and the horizontal seam through "dev".
+/**
+ * 指定時刻の未表示部分だけを紙で覆い、次に文字・罫線・カーソルが変わる時刻を返す。
+ * 前回の描画に依存しないため、途中復帰時も同じ時刻の見た目を再現できる。最後の点滅が終わったら Infinity を返す。
+ * 同じ画像の近くにある余白を使い、紙の縦の端と「dev」を横切る継ぎ目を保つ。
+ */
 export function paintCardTyping(
     ctx: CanvasRenderingContext2D, image: HTMLImageElement, runs: TimedRun[], elapsed: number,
 ) {
