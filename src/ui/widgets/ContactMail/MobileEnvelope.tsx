@@ -1,13 +1,23 @@
+'use client'
+
+import { activateContactMail } from './activateContactMail'
+import { useMobileContact } from './useMobileContact'
+
 /**
  * 開いた封筒と閉じた封筒を同じメールリンクに重ねる。
- * `contact-mail.js` は外側のリンクとヘッダーの距離で開閉を決め、宛先は操作時に組み立てる。
+ * 外側のリンクとヘッダーの距離で開閉を決め、宛先は操作時に組み立てる。
  */
 export function MobileEnvelope() {
+  const { linkRef, active } = useMobileContact('envelope')
+
   return (
-      <a className="contact-mail-mobile contact-mail-mobile--envelope"
+      <a className={`contact-mail-mobile contact-mail-mobile--envelope${active ? ' is-envelope-open' : ''}`}
+         ref={linkRef}
          role="link"
          tabIndex={0}
          aria-label="Email / メール"
+         onClick={activateContactMail}
+         onKeyDown={activateContactMail}
       >
         <svg className="contact-mail-mobile-envelope-closed"
              aria-hidden="true"

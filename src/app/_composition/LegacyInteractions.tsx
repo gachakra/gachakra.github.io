@@ -44,7 +44,6 @@ export function LegacyInteractions({ page }: { page: Page }) {
 
     const scripts = [
       ...(page === 'home' ? ['/js/enlarge-image.js?v=2'] : []),
-      '/js/contact-mail.js?v=3',
     ]
 
     void (async () => {
