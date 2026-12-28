@@ -37,9 +37,9 @@ python3 -m http.server 8081 --bind 127.0.0.1 --directory out
 
 ## Deployment
 
-GitHub Actions builds and checks the website on pull requests targeting `develop` or `main` and on pushes to `develop`. The React version is configured for GitHub Pages deployment from `main` once the publishing source is switched to GitHub Actions.
+GitHub Actions builds and checks the website on pull requests targeting `develop` or `main` and on pushes to `develop`. The Pages workflow deploys only the static export in `out/` from `main`.
 
-See [Next.js migration](docs/react-migration.md) for the migration status and deployment details.
+See [Next.js migration](docs/react-migration.md) for deployment details and [React interactions](docs/react-interactions.md) for a walkthrough of the UI code in Japanese.
 
 ## Copyright and license
 

@@ -1,6 +1,6 @@
 # Next.js migration
 
-Status: initial migration draft; not ready for release.
+The site uses the Next.js App Router and a static export for GitHub Pages. This document describes the implementation in this revision. Production follows the last successful deployment from `main`.
 
 ## Ownership
 
@@ -8,18 +8,20 @@ Status: initial migration draft; not ready for release.
 - `src/contexts/Notonza/`: website-specific meaning and route contract.
 - `src/contexts/Analytics/`: audience measurement, separate from UI.
 - `src/content/`: authored content (initially profile, artworks, privacy text and static code samples).
-- `src/stores/`: site-wide preferences; Theme is the first React-owned state.
+- `src/stores/`: theme and language preferences, including their saved representations.
 - `src/ui/layouts/`, `components/`, `widgets/`: shared composition, concrete UI regions and independently meaningful interactions. Parts and UI Support will be introduced when concrete responsibilities exist.
 
 No CQ execution framework, repository abstractions, generic hook directory or external state library are introduced.
 
-## Initial migration boundary
+## Rendering and interactions
 
-The existing root HTML/CSS/JS/image tree remains as a temporary reference and unchanged legacy build during migration. Next pages render React components; the public CSS and assets initially reuse the existing blobs, without image conversion. The Theme switch and SampleDialog are React-lifecycle-owned; language, contact and artwork viewer interactions temporarily retain the legacy document-lifetime scripts behind a client bootstrap. QRArtwork loads its own document-lifetime script independently so touch navigation can fall back to a native link on a failed request, even if hydration never starts. This bridge requires ordinary full-document anchors, and is not the final lifecycle architecture. Do not add new feature code to the bridge. Replace each legacy interaction with its owning React component/hook and remove the corresponding copied script. Do not maintain the two versions indefinitely.
+The pages in `src/app/` compose the shared shell and authored content at build time. Assets in `public/` are copied into the export. Ordinary links between pages still load a full document. The home wordmark returns to the top of the current home document.
+
+React components now own the lifetime of the five interactions previously loaded from `public/js/`. See the [walkthrough with examples](react-interactions.md) for LanguageSwitch, ProfileAlignment, ContactMail, ImageViewer and QRArtworkLink. Layout measurements, native dialog behavior and per-frame SVG updates use browser APIs within that lifetime. Small inline scripts still handle timing-sensitive work before hydration, including the initial theme, business card and [QR tap protection](qr-code.md).
 
 The pre-paint theme script defaults to Sakura on coarse-pointer screens up to 480px wide and Gofun elsewhere. A saved theme takes precedence. The default is never written to storage.
 
-On a back/forward cache restore (`pageshow.persisted`), the theme provider and language script each read the latest saved selection. A valid value updates the page and its pressed buttons without writing to storage or emitting a change event. A missing, invalid or unreadable value leaves that preference as the browser restored it.
+On a back/forward cache restore (`pageshow.persisted`), `ThemeProvider` and `LanguageSwitch` each read the latest saved selection. A valid value updates the page and its pressed buttons without writing to storage or emitting a change event. A missing, invalid or unreadable value leaves that preference as the browser restored it.
 
 The business card uses a 640 × 1055 WebP front and a 1242 × 2048 WebP back. The viewer loads the 1242 × 2048 front and reuses the full back. Each animation masks the actual print with blank paper sampled from the same side. Check all glyph positions and paper samples when replacing either image.
 
@@ -45,7 +47,7 @@ A short tap opens the viewer. Holding still for 150ms shows the title until rele
 
 On fine-pointer hover or visible keyboard focus, all six code previews and three concept diagrams blend 45% of the theme tint into their normal background. Gofun and Sakura use a warm neutral gray and rose, while Seiji, Aitetsu and Sumi use pale green, yellow and light brown respectively. Text, diagram marks, playback controls and expanded samples retain their original colors.
 
-Published image assets are organized under `public/image/artworks/`, `public/image/business-card/`, and `public/image/brands/`. The unidentified existing `2147f5eb606cba20f0da8292934098dfc68ea68e.png` is retained at its previous location until its purpose is established. The old root image tree is unchanged; existing individual image URLs will change when the React export becomes the production site. The page URLs remain unchanged.
+Published image assets are organized under `public/image/artworks/`, `public/image/business-card/`, and `public/image/brands/`. The unidentified existing `2147f5eb606cba20f0da8292934098dfc68ea68e.png` is retained at its previous location until its purpose is established. The root `image/` tree is a historical reference. Deployed image URLs come from the files under `public/`.
 
 The sample dialog and highlighted code previews preserve authored HTML and whitespace; they contain repository-authored content only, not untrusted HTML. SampleDialog binds its native dialog lifecycle with cleanup and reads the authored sample data directly instead of depending on a separate template DOM.
 
@@ -74,14 +76,14 @@ npm run typecheck
 python3 -m http.server 8081 --bind 127.0.0.1 --directory out
 ```
 
-Stop the development server before starting the static server on the same port. Next dev serves `/qr` and `/privacy`; static export is intended to serve `/qr.html` and `/privacy.html`, plus the existing `/business-card.html` redirect. Confirm actual output and direct loads before release. The dependency lockfile is committed; build/browser verification must be recorded separately. The artwork optimizer targets the React gallery manifest and `public/image/artworks/`; original PNGs must remain outside the repository. Regeneration with the original artworks is not yet verified. See [Artwork image optimization](artwork-image-optimization.md).
+Stop the development server before starting the static server on the same port. Next dev serves `/qr` and `/privacy`; the static export serves `/qr.html` and `/privacy.html`, plus the existing `/business-card.html` redirect. Confirm actual output and direct loads before release. The dependency lockfile is committed; build/browser verification must be recorded separately. The artwork optimizer targets the React gallery manifest and `public/image/artworks/`; original PNGs must remain outside the repository. Regeneration with the original artworks is not yet verified. See [Artwork image optimization](artwork-image-optimization.md).
 
-Pages publishing settings and main remain unchanged. The deployment workflow is prepared, but the first production release and publishing-source switch require Owner approval. Verify URL compatibility, original QR matrix, fonts, layouts, five themes, languages, contact, dialog/viewer, reduced motion, keyboard/touch and production-only analytics before promotion. Analytics consent/withdrawal remains unresolved; this migration does not claim legal compliance.
+Before release, verify direct page loads, the original QR matrix, fonts, layouts, five themes, languages, contact, dialog/viewer, reduced motion, keyboard/touch and production-only analytics. Mock the analytics endpoint and tag during verification. Analytics consent/withdrawal remains unresolved. The migration does not claim legal compliance.
 
 ## CI / Pages deployment
 
 - `.github/workflows/ci.yml` runs on pull requests targeting develop or main, pushes to develop, and manual dispatch. It installs the locked dependencies, builds, typechecks, and checks required exported HTML files and icon declarations. Node.js 22 matches the current Node type dependencies. No deployment permissions are granted.
 - `.github/workflows/deploy-pages.yml` builds the same static output and uploads only `out/`. The deployment job is restricted to main, uses the github-pages environment, and receives only the necessary Pages and OIDC write permissions. It never runs on pull_request. No generated output is committed.
-- Before the first approved release, confirm the GitHub Pages environment permits main, and switch Settings → Pages → Source to GitHub Actions. Keep the existing custom domain and HTTPS settings. This workflow does not enable Pages or change those settings itself. If the source has already been switched, verify it rather than switching again.
+- Keep the existing GitHub Actions publishing source, custom domain and HTTPS settings. Changes to these settings or production releases require Owner approval.
 - To retry an approved production revision, rerun its deployment workflow or dispatch on main. For rollback, restore a reviewed known-good revision on main; if reverting to the old branch-based publishing mechanism, coordinate the Pages source switch separately. Do not force-push history.
 - The site icon uses the original QR signature SVG path in `src/app/icon.svg`. Its fixed Gofun accent and square transparent viewport are independent of the page theme. Check actual browser tab rendering and exported icon URL before release.
