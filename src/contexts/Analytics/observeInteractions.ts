@@ -5,9 +5,17 @@ import {
   trackLanguageChange, trackQrInteraction, trackSignatureInteraction,
 } from './tracking'
 
+/**
+ * 一度の計測開始に紐づく監視条件。再開前から続く操作を除外するため、初回と再開を区別する。
+ */
 type Observation = { signal: AbortSignal; resumed: boolean }
 
-// 内部の SVG や連動する装飾には反応せず、固定の操作領域に留まった時だけ数える。
+/**
+ * タッチ以外の主ポインターが領域内で動いてから 500ms 後に、表示状態を含む selector を確認する。
+ * 条件が揃えば領域を離れるまで一度だけ通知し、スクロールやページの非表示で待機を取り消す。
+ * 監視の終了時はリスナーと待機中のタイマーをともに解除する。
+ * 動く SVG や装飾の境界をまたいでも、固定した操作領域の中にいる限り同じホバーとして扱う。
+ */
 function observeHover(
     element: Element,
     { signal, resumed }: Observation,
@@ -51,6 +59,11 @@ function observeHover(
   signal.addEventListener('abort', cancel, { once: true })
 }
 
+/**
+ * 計測開始時に文書にある操作部を監視し、UI 固有の通知を計測用のイベントに変換する。
+ * DOM から受け取った識別子や操作の方向は既知の値に絞り、本文や連絡先を渡さない。
+ * 呼び出し元がシグナルを中断すると、この期間の監視がまとめて終了する。
+ */
 export function observeInteractions(observation: Observation) {
   const { signal } = observation
   const signature = document.querySelector('.header-signature')
