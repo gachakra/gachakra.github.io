@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { artworks } from '@/content/artworks/artworks'
+import { ImageViewer } from '@/ui/widgets/ImageViewer/ImageViewer'
 import { bindArtworkTitles } from './bindArtworkTitles'
 
 /**
@@ -33,7 +34,7 @@ function entranceFrames(rise: number) {
 
 /**
  * 作品一覧を描画し、作品名の表示と初回の浮き上がりを別々に管理する。
- * 拡大表示は `enlarge-image.js` が受け持つため、プレビューに高解像度版の参照先を添える。
+ * 拡大操作はこの一覧に結び付けた ImageViewer が受け持つ。
  * 登場演出を使えない環境でも作品名の操作は独立して利用できる。
  */
 export function ArtworkGallery() {
@@ -190,6 +191,7 @@ export function ArtworkGallery() {
                 </span>
               </div>
           ))}
+          <ImageViewer container={columns} kind="artwork"/>
         </div>
 
       </section>
