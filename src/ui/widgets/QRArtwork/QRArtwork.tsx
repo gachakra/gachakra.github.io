@@ -1,43 +1,51 @@
 import { NotonzaSignature } from '@/ui/components/NotonzaSignature/NotonzaSignature'
 import { Elsewhere } from '@/ui/components/SocialLinks/Elsewhere'
+import { QRArtworkLink } from './QRArtworkLink'
 
 /**
- * QR の操作スクリプトが届くまで、タップで意図せずホームへ遷移するのを防ぐ。
- * 読み込みの成否にかかわらず一時的なリスナーを外し、以後の操作を引き渡す。
- * 図柄の解析直後から hydration と並行して読み込み、失敗時は通常のリンク操作を残す。
+ * HTML の解析直後から QRArtworkLink が操作を引き継ぐまで、図柄へのタップだけを抑止する。
+ * hydration 中に文書側で伝播が止まっても判定できるよう、window の capture で対象を絞る。
+ * チャンク取得失敗などで hydration されない場合は、load から 1 秒待って通常のリンクに戻す。
+ * 初期化が遅れても href 自体は変えず、マウス・キーボードや別のテキストリンクは常に使える。
  */
-const qrBootstrap = `(() => {
+const qrTapGuard = `(() => {
   const link = document.querySelector('.qr-code-link');
-  const script = document.createElement('script');
   const desktop = matchMedia('(hover: hover) and (pointer: fine)');
+  const listeners = new AbortController();
+  const { signal } = listeners;
+  let fallback;
 
-  function preventPendingTap(event) {
+  function stop() {
+    clearTimeout(fallback);
+    listeners.abort();
+  }
+
+  window.addEventListener('click', event => {
+    if (!link.contains(event.target)) {
+      return;
+    }
     if (event.pointerType === 'touch' || (event.detail > 0 && !desktop.matches)) {
       event.preventDefault();
     }
-  }
-
-  link.addEventListener('click', preventPendingTap);
-  script.src = '/js/qr-interaction.js?v=7';
-  script.onload = script.onerror = () => link.removeEventListener('click', preventPendingTap);
-  document.head.appendChild(script);
+  }, { signal, capture: true });
+  link.addEventListener('notonza:qr-ready', stop, { signal });
+  window.addEventListener('pagehide', stop, { signal });
+  window.addEventListener('load', () => {
+    fallback = setTimeout(stop, 1000);
+  }, { signal });
 })();`
 
 /**
- * QR と「の」を重ね、ホームへのテキストリンクを別に用意する。
+ * QR と「の」をサーバーで描画し、操作は図柄を囲む QRArtworkLink に委ねる。
  * 静止時の図柄が復元先になる。粒子の移動単位は `.qr-code-modules` の直下の各要素で、
  * 三つの位置検出パターンはそれぞれ外枠と中心を一組で動かす。
- * 入力環境に応じて操作スクリプトが hydration 前にもリンク属性を変更する。
+ * 図柄で遷移しない入力環境でもホームへ移動できるよう、テキストリンクを別に用意する。
  */
 export function QRArtwork() {
   return (
       <section className="qr-page-content" aria-label="QR Code">
         <div className="centered-image">
-          <a className="qr-code-link"
-             href="/"
-             aria-label="Visit notonza.dev"
-             suppressHydrationWarning
-          >
+          <QRArtworkLink>
             {/* QR version 3, error correction H. Transparent four-module quiet zone. */}
             <svg className="qr-code-img"
                  xmlns="http://www.w3.org/2000/svg"
@@ -379,9 +387,9 @@ export function QRArtwork() {
               </g>
             </svg>
             <NotonzaSignature variant="qr"/>
-          </a>
+          </QRArtworkLink>
         </div>
-        <script dangerouslySetInnerHTML={{ __html: qrBootstrap }}/>
+        <script dangerouslySetInnerHTML={{ __html: qrTapGuard }}/>
         <p style={{ textAlign: 'center' }}
            lang="en"
            data-language="en"
