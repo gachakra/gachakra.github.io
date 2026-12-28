@@ -2,8 +2,18 @@ import type { AnimationSequence } from 'motion/react'
 import type { combatComboSections } from '@/content/software-projects/enumSamples'
 import { flashCodeTokens } from './flashCodeTokens'
 
+/**
+ * 同時に見せる行のまとまりと、次のまとまりを出すまでの秒数。
+ * 発光が終わる前に次の行を見せられるよう、間隔は各演出の長さから独立させる。
+ */
 type Beat = [rows: HTMLElement | HTMLElement[], interval: number]
 
+/**
+ * 技の宣言、判定の分岐、同じ入力に対する三つの得点を順にたどる。
+ * Preview のセクション名と行の区切りを使って読み進める単位を決める。
+ * 表示枠の寸法はスクロール量に使う。発光する case と得点はコードの意味から選び、枠内に見えるかで絞らない。
+ * 起点の Enum 宣言が見つからない場合は null を返す。
+ */
 export function createCombatComboSequence(
     code: HTMLElement, lineHeight: number, readableHeight: number, maxOffset: number,
 ): AnimationSequence | null {
@@ -45,6 +55,10 @@ export function createCombatComboSequence(
       Array.from(code.querySelectorAll<HTMLElement>(`[data-combat-section="${name}"] > .sample-code-line`))
   const bottom = (line: HTMLElement) => line.getBoundingClientRect().bottom - top
 
+  /**
+   * 現在の時刻にコードの送りを予約する。次の表示を送りに重ねるか、
+   * 着地まで待つかを呼び出し側で選べるよう、時刻は進めない。
+   */
   function scrollTo(target: number, duration: number) {
     if (target <= offset) {
       return
@@ -53,7 +67,11 @@ export function createCombatComboSequence(
     offset = target
   }
 
-  // 表示の一拍とスクロールを分け、項目を送る間に一行ごとの加減速を挟まない。
+  /**
+   * 一拍分の行に含まれる分岐、技、得点を強調する。
+   * 複数行にまたがる分岐も同じ起点から演出し、次の拍までの間隔だけ時刻を進める。
+   * 各行に加減速を挟まないよう、この処理からスクロールは行わない。
+   */
   function reveal(group: HTMLElement | HTMLElement[], interval: number, duration = .16) {
     const rows = Array.isArray(group) ? group : [group]
     const tokens = (selector: string) => rows.flatMap(row => Array.from(row.querySelectorAll<HTMLElement>(selector)))
@@ -70,7 +88,11 @@ export function createCombatComboSequence(
     time += interval
   }
 
-  // 一行ずつ出すときは送りに重ねる。複数行を一度に出すときは下端がフェードを抜けるまで待つ。
+  /**
+   * ひと続きの拍を一度の送りにまとめる。
+   * 最後の拍の末尾から送り量を測るため、表示順に並んだ空でない行グループを渡す。
+   * 一行なら送りながら表示し、複数行なら下端がフェードを抜けるのを待つ。
+   */
   function play(...beats: Beat[]) {
     const last = beats[beats.length - 1][0]
     const end = Array.isArray(last) ? last[last.length - 1] : last
@@ -85,7 +107,11 @@ export function createCombatComboSequence(
     }
   }
 
-  // 各メソッドは宣言と match で始まり、末尾の二行で両方を閉じる。
+  /**
+   * 判定メソッドの共通部分と、メソッドごとに見せ方の異なる分岐を切り分ける。
+   * 分岐の境界に使う空行は arms に残す。
+   * 各メソッドの先頭は宣言と match、末尾は両方を閉じる二行を想定する。
+   */
   function method(name: 'sequenceBonus' | 'combinationBonus' | 'bonus') {
     const [signature, match, ...body] = section(name)
     return { signature, match, arms: body.slice(0, -2), closing: body.slice(-2) }

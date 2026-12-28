@@ -1,5 +1,10 @@
 import { AnimatedSamplePreview } from './AnimatedSamplePreview'
 
+/**
+ * 研究とライブラリの紹介文、公開先、サンプルの掲載順をまとめる。
+ * 各ギャラリーでは再生する例を kind で指定し、カードごとの再生制御は
+ * {@link AnimatedSamplePreview} に、選択後の詳細表示は共通の SampleDialog に任せる。
+ */
 export function SoftwareProjects() {
   return (
       <section className="software-projects inner-container" aria-labelledby="software-projects-title">

@@ -7,7 +7,11 @@ import {
 } from '@/content/software-projects/enumSamples'
 import { uriCompositionMarkup, uriLegacyMarkup, uriPathQueryMarkup } from '@/content/software-projects/uriSamples'
 
-// Preview の行単位の演出に限って Span を追加する。Dialog のコードと Copy 内容は変更しない。
+/**
+ * 強調用の HTML を改行で分け、空行も含めて一行ずつ参照できるようにする。
+ * 各行の中でタグが閉じていることを前提とする。
+ * 行単位の span は Preview だけに追加し、Dialog のコードとコピー内容を保つ。
+ */
 function codeLines(markup: string) {
   return markup.split('\n').map(line => '<span class="sample-code-line">' + line + '</span>').join('')
 }
@@ -18,8 +22,11 @@ const byteUnitLines = byteUnitPreviewLines.map(parts => {
   return '<span class="sample-code-line byte-line">' + content + '</span>'
 }).join('')
 
-// Preview だけで技名を単位に発光させ、元の字間・改行は維持する。
-// 末尾の実行結果はコメント内の数字だけを光らせる。
+/**
+ * CombatCombo の構文色分けから、技の参照と得点の範囲を取り出して演出用の目印を付ける。
+ * 対象は掲載例の Attack・Skill と結果コメントの表記に限る。
+ * Preview 内で字間と改行を保ったまま技名を単位に光らせ、末尾の結果はコメント内の数字だけを光らせる。
+ */
 function combatLines(markup: string) {
   return codeLines(markup
       .replace(/^ +/gm, '<span class="combat-indent">$&</span>')
@@ -28,6 +35,10 @@ function combatLines(markup: string) {
       .replace(/(\/\/ +)([\d_]+)(?=<\/span>)/g, '$1<span class="combat-score">$2</span>'))
 }
 
+/**
+ * CombatCombo の掲載順に沿って、クラスの各部分、Policy、得点を個別に参照できるようにする。
+ * セクション名は演出側が対象行を特定する data-combat-section の値にもなる。
+ */
 const combatComboLines = [
   '<span class="combat-enums">' + combatLines(combatEnumPreviewMarkup) + '</span>',
   ...Object.entries(combatComboSections).map(([name, markup]) =>
@@ -36,7 +47,11 @@ const combatComboLines = [
   codeLines('') + '<span class="combat-results">' + combatLines(combatComboResults) + '</span>',
 ].join(codeLines(''))
 
-// 各 HTML Object は再生 Control の再描画でも同じ参照を保持する。
+/**
+ * カードの表示内容と、開くサンプルの ID を対応付ける。
+ * html はサイト内で作成した図か、演出用に加工したコード例。Dialog の本文は同じ ID で samples から引く。
+ * 再生ボタンの再描画でも、各 HTML オブジェクトの参照を保つ。
+ */
 export const samplePreviews = {
   concept: {
     id: 'sample-architecture', title: 'Architecture Concept', kicker: 'Concept diagram',
@@ -76,4 +91,8 @@ export const samplePreviews = {
   },
 } as const
 
+/**
+ * カードの内容と再生する演出を一緒に選ぶためのキー。
+ * たとえば concept は、Dialog で sample-architecture を開くカードを指す。
+ */
 export type SamplePreviewKind = keyof typeof samplePreviews

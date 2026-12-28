@@ -1,6 +1,10 @@
 import type { AnimationSequence } from 'motion/react'
 
-// Case は単体、Collection は同じ型の集合、Composite は異なる型を含む構造。
+/**
+ * EnumEx の三つの抽象化を、名前に続いて図形が一つずつ現れる順序で見せる。
+ * enumAbstractionsMarkup の並びに合わせ、最初の組は一個、残りの二組は三個ずつ表示する。
+ * Case は単体、Collection は同じ型の集合、Composite は異なる型を含む構造を表す。
+ */
 export function createEnumAbstractionsSequence(): AnimationSequence {
   return [
     ['.enum-abstractions > span', { opacity: [0, 0] }, { at: 0, duration: .01 }],
@@ -19,7 +23,10 @@ export function createEnumAbstractionsSequence(): AnimationSequence {
   ]
 }
 
-// 一つの URI の構成要素を順に見せ、選択された構成へ展開する。
+/**
+ * URI の各部分と凡例を同時に表示し、Origin・Authority・Path_Query の例へつなげる。
+ * 同じ位置の子要素を対にするので、元の URI と凡例は七つの要素を同じ順で並べる。
+ */
 export function createUriCompositionSequence(): AnimationSequence {
   const sequence: AnimationSequence = [
     ['.uri-example > span, .uri-legend > span, .uri-composition-arrow, .uri-composition-group:last-child',
