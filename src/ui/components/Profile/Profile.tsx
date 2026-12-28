@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import { aboutMe, professionalExperience, technicalStack } from '@/content/profile/profile'
 import { languages } from '@/stores/language/Language'
+import { ProfileAlignment } from './ProfileAlignment'
 
 /**
  * 自己紹介と実務経験を左列、技術一覧を右列に組む。
@@ -9,6 +10,7 @@ import { languages } from '@/stores/language/Language'
 export function Profile() {
   return (
       <>
+        <ProfileAlignment/>
 
         <section className="inner-container profile-section profile-section--left about-me">
           <h2>About Me</h2>
