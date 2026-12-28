@@ -1,3 +1,7 @@
+/**
+ * 封筒・紙飛行機・アドレスを一つのリンクに収め、図柄から文字へ移っても操作を継続できるようにする。
+ * 初期状態では宛先を置かず、リンクの配置と mailto の設定は `contact-mail.js` に委ねる。
+ */
 export function DesktopContact() {
   return (
       <a className="contact-mail"

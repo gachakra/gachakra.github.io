@@ -1,3 +1,8 @@
+/**
+ * メールリンクの配置、アドレスの表示、メール作成の起動を管理する。
+ * デスクトップの位置はヘッダーとフッターの SNS リンクから測り、
+ * モバイルでは封筒と紙飛行機それぞれの表示状態をスクロールに合わせる。
+ */
 (() => {
     const contact = document.querySelector('.contact-mail');
     const address = contact?.querySelector('.contact-mail-address');
@@ -16,6 +21,11 @@
     address.classList.toggle('is-diagonal', diagonalAddress);
 
     const desktop = window.matchMedia('(min-width: 769px) and (min-height: 480px) and (hover: hover) and (pointer: fine)');
+
+    /**
+     * 操作領域の半分の高さ、画面下端の余白、フッターに並ぶときの縦横の光学補正（CSS px）。
+     * 図柄の見た目を調整しても操作領域が画面や SNS 列に食い込まないように使い分ける。
+     */
     const halfTarget = 22;
     const bottomInset = 12;
     const footerOpticalOffset = 3;
@@ -24,6 +34,10 @@
     let footerExtension = 0;
     let clearAddressTimer = 0;
 
+    /**
+     * 表示とメール作成で使う同じ宛先を、必要になった時点で組み立てる。
+     * 断片化は単純な自動収集を避けるためのもので、公開アドレスの秘匿は意図しない。
+     */
     function getAddress() {
         return [
             'gachakra',
@@ -42,9 +56,11 @@
         address.textContent = '';
     }
 
-    // Assemble the address on interaction only. The label and icon are
-    // descendants of one anchor, so crossing the padded label gap does
-    // not end hover or remove the native mailto destination.
+    /**
+     * 配置済みのリンクでホバーかフォーカス表示が続く間、アドレスと宛先を有効にする。
+     * 解除時はリンク先を直ちに外し、文字列だけをフェードアウトの間残す。
+     * アドレスは操作時に組み立てる。アイコンとラベルの間の余白を移動しても同じリンク内なので宛先を維持する。
+     */
     function syncAddress() {
         clearTimeout(clearAddressTimer);
         if (contact.classList.contains('is-positioned') && contact.matches(':hover, :focus-visible')) {
@@ -67,9 +83,11 @@
         }
     }
 
-    // An anchor without an href still exposes a focusable link role.
-    // Normal hover/focus enables native link activation; this fallback
-    // covers direct activation before a destination has been assigned.
+    /**
+     * 宛先が設定済みならブラウザーのリンク動作に任せ、未設定のときだけ直接 mailto を開く。
+     * `notonza:contact-activate` が示すのは利用者の操作であり、メールアプリの起動成功や送信は確認しない。
+     * ホバーやフォーカスを経ずに操作されたときにも、フォーカス可能なリンクから起動できるようにする。
+     */
     function openMail(event) {
         // href がある場合の Enter はブラウザが生成する click と重複させない。
         const nativeLink = event.currentTarget.hasAttribute('href');
@@ -108,8 +126,11 @@
         else footerRow.style.setProperty('--contact-footer-extension', `${value}px`);
     }
 
-    // Use the unanimated link rectangles, not the moving SVGs. The sticky
-    // masthead is the visible top edge for content passing behind it.
+    /**
+     * 封筒はヘッダーへ近づくときと離れるときで開閉の境界をずらす。
+     * 紙飛行機は操作領域の一部でもヘッダー下の画面内にあれば表示中とみなす。
+     * 動く SVG の位置に判定が引きずられないよう、静止したリンクの矩形と固定ヘッダーの下端を使う。
+     */
     function updateMobileMarks() {
         if (!mobile.matches) {
             mobileEnvelope?.classList.remove('is-envelope-open');
@@ -135,6 +156,11 @@
         }
     }
 
+    /**
+     * ヘッダーの X と同じ縦軸にメールリンクを置き、画面下端からフッターの列へ合流させる。
+     * 操作領域を確保できなければ配置を解除する。アドレスだけが収まらない場合は
+     * `has-address-space` を外し、リンクの位置と操作は維持する。
+     */
     function updatePosition() {
         frame = 0;
         updateMobileMarks();
