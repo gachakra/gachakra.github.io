@@ -3,6 +3,10 @@ import { aboutMe, professionalExperience, technicalStack } from '@/content/profi
 
 const languages = ['ja', 'en'] as const
 
+/**
+ * 自己紹介と実務経験を左列、技術一覧を右列に組む。
+ * 前者は日英両方の原稿を出力して英語を初期表示し、技術一覧は言語を切り替えても共用する。
+ */
 export function Profile() {
   return (
       <>

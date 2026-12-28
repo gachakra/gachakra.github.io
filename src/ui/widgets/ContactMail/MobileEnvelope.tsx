@@ -1,3 +1,7 @@
+/**
+ * 開いた封筒と閉じた封筒を同じメールリンクに重ねる。
+ * `contact-mail.js` は外側のリンクとヘッダーの距離で開閉を決め、宛先は操作時に組み立てる。
+ */
 export function MobileEnvelope() {
   return (
       <a className="contact-mail-mobile contact-mail-mobile--envelope"

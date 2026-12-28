@@ -9,6 +9,10 @@ type Page = 'home' | 'qr' | 'privacy'
 // each interaction is replaced with lifecycle-owned React code.
 let started = false
 
+/**
+ * 指定したスクリプトを文書に追加し、次の読み込みに進める時点を呼び出し元に伝える。
+ * 読み込みに失敗した場合は、対象の URL を含むエラーで Promise を拒否する。
+ */
 function loadScript(src: string): Promise<void> {
 
   return new Promise((resolve, reject) => {
@@ -22,6 +26,13 @@ function loadScript(src: string): Promise<void> {
   })
 }
 
+/**
+ * ページの DOM が揃ってから、そのページに必要な既存スクリプトを指定順に一度だけ読み込む。
+ * 一つの読み込みが失敗しても、後続の機能は初期化を試みる。
+ *
+ * リスナーは文書が破棄されるまで残るため、Effect の再実行では登録し直さない。
+ * ページを移るときは文書ごと読み替えることを前提とする。
+ */
 export function LegacyInteractions({ page }: { page: Page }) {
 
   useEffect(() => {

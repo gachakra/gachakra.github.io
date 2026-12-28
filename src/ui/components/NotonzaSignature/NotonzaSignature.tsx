@@ -1,5 +1,9 @@
 import { useId } from 'react'
 
+/**
+ * ヘッダーと QR に同じ手描きの「の」を置く。字形を共有し、表示位置と添え字だけを切り替える。
+ * SVG 自体は装飾として扱い、操作の意味やリンク名は外側の要素に委ねる。
+ */
 export function NotonzaSignature({ variant }: { variant: 'header' | 'qr' }) {
   // Only the header centres the curve on the gallery edge. The QR keeps its original viewport.
   const header = variant === 'header'
@@ -20,7 +24,11 @@ export function NotonzaSignature({ variant }: { variant: 'header' | 'qr' }) {
   )
 }
 
-// The small 13% suffix extends past the right edge without shifting the centre of の.
+/**
+ * ヘッダー用の「rz」は画像の不透明度をマスクに使い、色を「の」と同じ currentColor から取る。
+ * 同じ文書内で別のマスクを参照しないよう、インスタンスごとに固有の ID を使う。
+ * 「の」の中心をずらさず、13% に縮めた「rz」を右端から張り出させる。
+ */
 function Rz() {
   const maskId = useId()
 

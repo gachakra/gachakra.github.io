@@ -1,8 +1,12 @@
 import type { AnalyticsEvents } from './events'
 import { isOptedOut } from './observeAnalyticsPreference'
 
+/**
+ * Google タグの設定と、この計測先だけを停止するブラウザー上のフラグに使う ID。
+ */
 const measurementId = 'G-CQ7MP0P18W'
 const disableKey = `ga-disable-${measurementId}` as const
+// タグは文書ごとに一度だけ用意し、操作の監視は停止と再開のたびに張り替える。
 let initialized = false
 let pausedBySite = false
 let tracking: AbortController | undefined
@@ -10,11 +14,23 @@ const seen = new Set<keyof AnalyticsEvents>()
 
 type AnalyticsWindow = Window & { [disableKey]?: boolean; dataLayer?: unknown[] }
 
+/**
+ * Google タグの読み込み前から命令を順に受け付けられるよう、初期化済みの dataLayer に積む。
+ * タグが受け取る形式に合わせ、引数は arguments のまま渡す。
+ */
 function gtag(..._args: unknown[]) {
   const target = window as AnalyticsWindow
   target.dataLayer!.push(arguments)
 }
 
+/**
+ * サイトの計測設定をタグと操作の監視に反映する。
+ * 停止時は監視を中断し、再開時に解除するのはサイト自身が立てた停止フラグに限る。
+ *
+ * @param enabled サイトの設定で計測が有効かどうか。ブラウザー側の停止指定を優先する。
+ * @param restored BFCache からの復元時は操作の初回判定をリセットする。
+ * @returns 新たな監視を開始するときだけ、その監視の終了を知らせる AbortSignal。
+ */
 export function setAnalyticsEnabled(enabled: boolean, restored = false) {
 
   // 読み込み済みのタグには、同じページでの変更や別タブからの停止も反映する。
@@ -54,6 +70,10 @@ export function setAnalyticsEnabled(enabled: boolean, restored = false) {
   return tracking.signal
 }
 
+/**
+ * 広告関連の同意を拒否し、Google シグナルと広告のパーソナライズを無効にした設定を
+ * キューに積んでから、タグの非同期読み込みを開始する。読み込み完了までは待たない。
+ */
 function initializeTag(browser: AnalyticsWindow) {
   browser.dataLayer ??= []
 
@@ -85,13 +105,20 @@ function initializeTag(browser: AnalyticsWindow) {
   document.head.appendChild(tag)
 }
 
+/**
+ * 現在の監視と、その期間に開始した非同期操作の計測を無効にし、初回判定を破棄する。
+ * タグの停止フラグや利用者の保存設定には触れない。
+ */
 export function stopTracking() {
   tracking?.abort()
   tracking = undefined
   seen.clear()
 }
 
-// 非同期操作は開始時点の有効期間にだけ帰属させる。停止を挟んだら送らない。
+/**
+ * ブラウザーの停止フラグとサイトの停止設定を再確認し、計測できる間だけ現在のシグナルを返す。
+ * 非同期処理では開始時のシグナルを保持すると、完了までに一度でも監視が終了したかを判別できる。
+ */
 export function currentTrackingSignal() {
   if (!tracking || tracking.signal.aborted || (window as AnalyticsWindow)[disableKey] || isOptedOut()) {
     return
@@ -99,6 +126,11 @@ export function currentTrackingSignal() {
   return tracking.signal
 }
 
+/**
+ * 送信直前に計測の可否を確認し、対象のイベントを Google タグのキューに積む。
+ * 操作は対象の作品やサンプルを問わずイベント名単位で初回と反復を区別する。
+ * セクションの到達にはこの区別を付けない。
+ */
 export function sendEvent<K extends keyof AnalyticsEvents>(name: K, params: AnalyticsEvents[K]) {
   if (!currentTrackingSignal()) {
     return

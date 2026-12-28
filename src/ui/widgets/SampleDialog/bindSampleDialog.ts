@@ -2,6 +2,11 @@ import { prepareSampleCopyTracking, trackSampleOpen } from '@/contexts/Analytics
 import type { Sample } from '@/content/software-projects/samples'
 
 type ScrollPosition = { x: number; y: number }
+
+/**
+ * 押下から click まで持ち越す、Dialog を閉じる操作の候補。
+ * pointerup まで届いた操作でも、途中でスクロールや複数指の操作があれば候補から外す。
+ */
 type Tap = {
   id: number
   x: number
@@ -13,7 +18,13 @@ type Tap = {
   completed: boolean
 }
 
-// SampleDialog の mount/unmount に合わせて、Native Dialog の操作を所有する。
+/**
+ * ギャラリー内のボタンを起点に、対応するサンプルの表示・コピー・終了処理を結び付ける。
+ * 本文はそのまま DOM に挿入するため、samples にはサイト内で作成した HTML だけを渡す。
+ * 監視期間は SampleDialog のマウントからアンマウントまで。
+ *
+ * @returns すべての Listener を解除し、表示中なら Dialog を閉じてページの操作を元に戻す関数。
+ */
 export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sample[]): () => void {
 
   const title = dialog.querySelector<HTMLElement>('#sample-dialog-title')!
@@ -30,7 +41,11 @@ export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sa
   const tapToClose = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)')
   const interactiveSelector = 'a, button, input, select, textarea, [contenteditable], [role="button"]'
 
-  // Touch Browser で root overflow の切替による Viewport の変動を避ける。
+  /**
+   * 背景を固定する。タッチ主体の環境では、showModal によるフォーカス移動より前の
+   * スクロール位置を使い、body の固定中も同じ場所が見えるようにする。
+   * タッチ環境でルートの overflow 切り替えによる表示領域の変動を避ける。
+   */
   function lockPageScroll(scrollPosition: ScrollPosition) {
     if (touchFirst.matches) {
       frozenScroll = scrollPosition
@@ -44,6 +59,10 @@ export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sa
     }
   }
 
+  /**
+   * 画面の回転や入力機器の変更を挟んでも、開いたときの固定方法に合わせて解除する。
+   * 座標を保存した場合だけ、body の固定を外してから元の位置へ戻す。
+   */
   function unlockPageScroll() {
     document.documentElement.classList.remove('sample-dialog-open')
     document.body.classList.remove('sample-dialog-open')
@@ -91,6 +110,10 @@ export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sa
 
   close.addEventListener('click', () => dialog.close(), { signal })
 
+  /**
+   * Dialog 自身がイベントの対象になる余白と背後の領域を、枠の内外で区別する。
+   * 押下と click の両方が枠外にあるときに限り、背景を押した操作として扱える。
+   */
   function isBackdrop(event: MouseEvent) {
     if (event.target !== dialog) {
       return false
@@ -175,6 +198,10 @@ export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sa
     }
   }, { signal })
 
+  /**
+   * 通常の close と解除処理で共用する後始末。
+   * 復帰先のカードが残っていれば、復元したスクロール位置を保ったままフォーカスを返す。
+   */
   function clearDialog() {
     unlockPageScroll()
     tap = null
@@ -200,6 +227,7 @@ export function bindSampleDialog(dialog: HTMLDialogElement, samples: readonly Sa
     }
     const trackSampleCopy = prepareSampleCopyTracking({ sampleId: opener?.dataset.sample })
     const ja = document.documentElement.lang === 'ja'
+    // コピーの成否は操作時のサンプルに属する。完了を待つ間に開き直した Dialog には通知しない。
     try {
       await navigator.clipboard.writeText(code.textContent ?? '')
       trackSampleCopy()

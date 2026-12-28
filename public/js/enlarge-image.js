@@ -1,3 +1,8 @@
+/**
+ * 拡大対象の画像に操作を割り当てる。作品一覧ではキーボードからも開ける拡大・移動用の
+ * ダイアログを使い、その他の画像ではクリックで閉じる簡易表示を使う。
+ * どちらも開いた時点で元画像に通知し、高解像度版の読み込み完了は待たない。
+ */
 (() => {
     const zoomableImages = document.querySelectorAll('.zoomable');
 
@@ -24,6 +29,10 @@
         }
     });
 
+    /**
+     * ブラウザーが選んだプレビューを先に表示し、デコードできた高解像度版と差し替える。
+     * 閉じる操作は表示した要素自身が受け持ち、読み込みが後から完了しても再表示しない。
+     */
     function toggleImageZoom(image) {
         const enlargedContainer = document.createElement('div');
         enlargedContainer.classList.add('enlarged-img');
@@ -55,6 +64,7 @@
             });
         }
     }
+
     /**
      * A minimal image lightbox with fit-relative magnification, Shift-click
      * to shrink and drag/scroll panning. The full-resolution variant
@@ -69,6 +79,11 @@
 
         const toolbar = document.createElement('div');
         toolbar.className = 'artwork-viewer-toolbar';
+
+        /**
+         * 開いた時点の言語で操作名を付け、ツールバーにボタンを追加する。
+         * `path` は SVG に直接埋め込むため、このファイルで定義する固定の図形だけを渡す。
+         */
         function iconButton(name, path) {
             const button = document.createElement('button');
             button.type = 'button';
@@ -126,7 +141,11 @@
             return { x: rect.left + viewport.clientWidth / 2, y: rect.top + viewport.clientHeight / 2 };
         }
 
-        // 初期表示・高解像度版の読込・Resize による再計算とは区別する。
+        /**
+         * 利用者の操作で実際に倍率が変わったときだけ、元画像に拡大・縮小の方向を通知する。
+         * 上限や下限に達した後の同じ操作では通知しない。
+         * 初期表示・高解像度版の読み込み・リサイズによる再計算は通知に含めない。
+         */
         function applyZoom(requested, point) {
             const previous = zoom;
             renderZoom(requested, point);
@@ -137,6 +156,11 @@
             }
         }
 
+        /**
+         * 全体表示を 1 とする倍率で画像とスクロール領域を更新する。
+         * 指定点（省略時は表示領域の中心）が画像のどこに重なるかを比率で記録し、
+         * 拡縮後もその箇所が同じ画面位置に来るようスクロールを補正する。全体表示では原点に戻す。
+         */
         function renderZoom(requested, point = center()) {
             if (!fitWidth || !fitHeight) return;
             const before = image.getBoundingClientRect();
@@ -164,6 +188,10 @@
             zoomHint.hidden = zoom <= 1;
         }
 
+        /**
+         * 画像の読み込みや表示領域の変化に合わせ、余白を含めて収まる大きさを求め直す。
+         * 全体表示で元の寸法を超えないようにし、現在の相対倍率は新しい上限の範囲で引き継ぐ。
+         */
         function recalculateFit() {
             if (!image.naturalWidth || !image.naturalHeight) return;
             stageInset = 2 * (parseFloat(getComputedStyle(stage).paddingLeft) || 0);
@@ -230,6 +258,11 @@
             viewport.scrollLeft = drag.left - dx;
             viewport.scrollTop = drag.top - dy;
         });
+
+        /**
+         * ドラッグを始めたポインターの追跡を終了する。直後の click で拡大したり閉じたりしないよう、
+         * ドラッグしたという記録は次の押下まで残す。
+         */
         function finishDrag(event) {
             if (!drag || event.pointerId !== drag.id) return;
             drag = null;
@@ -269,6 +302,7 @@
         });
 
         const observer = new ResizeObserver(recalculateFit);
+        // 閉じ方によらずページの固定を解除し、スクロール位置を動かさずに操作元へフォーカスを戻す。
         dialog.addEventListener('close', () => {
             observer.disconnect();
             window.removeEventListener('blur', resetZoomOutCursor);

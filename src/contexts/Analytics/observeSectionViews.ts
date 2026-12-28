@@ -14,13 +14,19 @@ const markers: [SectionId, string][] = [
   ['footer', '.site-footer .copyright'],
 ]
 
+/**
+ * トップの各目印が半分以上見える状態を 1 秒確認したら、この監視中に一度だけ閲覧を記録する。
+ * 名刺は画像の読み込みを待つ。ページ非表示や拡大表示を挟んだ時間は通算せず、abort で監視と計時を終える。
+ */
 export function observeSectionViews(signal: AbortSignal) {
   if (!document.querySelector('.business-card') || !('IntersectionObserver' in window)) {
     return
   }
 
   const header = document.querySelector('.site-header')
+  const viewport = window.visualViewport
   const pending = new Map<Element, SectionId>()
+  const candidates = new Set<Element>()
   const timers = new Map<Element, number>()
   let observer: IntersectionObserver | undefined
   let headerHeight = 0
@@ -30,6 +36,66 @@ export function observeSectionViews(signal: AbortSignal) {
     timers.delete(target)
   }
 
+  // 交差範囲から、ピンチ拡大で画面外になった部分と現在のヘッダー下端までを除く。
+  function visibleBounds() {
+    const left = viewport?.offsetLeft ?? 0
+    const top = viewport?.offsetTop ?? 0
+    return {
+      left,
+      top: Math.max(top, Math.ceil(header?.getBoundingClientRect().bottom ?? 0)),
+      right: left + (viewport?.width ?? document.documentElement.clientWidth),
+      bottom: top + (viewport?.height ?? document.documentElement.clientHeight),
+    }
+  }
+
+  function isHalfVisible(target: Element, bounds = visibleBounds()) {
+    const rect = target.getBoundingClientRect()
+    const width = Math.min(rect.right, bounds.right) - Math.max(rect.left, bounds.left)
+    const height = Math.min(rect.bottom, bounds.bottom) - Math.max(rect.top, bounds.top)
+    return width > 0 && height > 0 && width * height >= rect.width * rect.height * 0.5
+  }
+
+  /**
+   * 候補の表示面積が足りなくなったら計時を取り消す。期限にも現在の表示範囲と監視元を確認し、
+   * ヘッダーの移動やピンチ拡大、監視の作り直しをまたいで誤って記録するのを防ぐ。
+   */
+  function updateTimer(target: Element, bounds: ReturnType<typeof visibleBounds>) {
+    const sectionId = pending.get(target)
+    const source = observer
+    if (!source || !sectionId || !isHalfVisible(target, bounds)) {
+      cancel(target)
+      return
+    }
+    if (timers.has(target)) {
+      return
+    }
+
+    timers.set(target, window.setTimeout(() => {
+      timers.delete(target)
+      if (source === observer && !document.hidden && isHalfVisible(target)) {
+        trackSectionView({ sectionId })
+        source.unobserve(target)
+        candidates.delete(target)
+        pending.delete(target)
+      }
+    }, 1000))
+  }
+
+  function checkViewport() {
+    if (!candidates.size) {
+      return
+    }
+    const bounds = visibleBounds()
+    candidates.forEach(target => updateTimer(target, bounds))
+  }
+
+  // 初回スクロール中は高さも交差率の判定も変わらず、ヘッダーの下端だけが動くことがある。
+  // 演出の各フレームでまとめて書かれる style と、終了時の解除をその都度反映する。
+  const headerPosition = new MutationObserver(checkViewport)
+
+  /**
+   * 交差率で再判定の候補を絞る。実際の計時には、ヘッダーや画面外を除いた面積を使う。
+   */
   function handleIntersections(entries: IntersectionObserverEntry[], source: IntersectionObserver) {
     // 再構築前の通知で、新しい監視のタイマーを取り消さない。
     if (source !== observer) {
@@ -37,26 +103,23 @@ export function observeSectionViews(signal: AbortSignal) {
     }
 
     for (const { target, intersectionRatio } of entries) {
-      cancel(target)
-      const sectionId = pending.get(target)
-      if (!sectionId || intersectionRatio < 0.5) {
-        continue
+      if (!pending.has(target) || intersectionRatio < 0.5) {
+        candidates.delete(target)
+        cancel(target)
       }
-      timers.set(target, window.setTimeout(() => {
-        timers.delete(target)
-        if (source === observer && !document.hidden) {
-          trackSectionView({ sectionId })
-          source.unobserve(target)
-          pending.delete(target)
-        }
-      }, 1000))
+      else {
+        candidates.add(target)
+      }
     }
+    checkViewport()
   }
 
   function pause() {
+    headerPosition.disconnect()
     observer?.disconnect()
     observer?.takeRecords()
     observer = undefined
+    candidates.clear()
     timers.forEach((_, target) => cancel(target))
   }
 
@@ -66,7 +129,6 @@ export function observeSectionViews(signal: AbortSignal) {
       return
     }
 
-    // sticky の top は 0。ページ先頭でヘッダーの上にある余白は高さに含めない。
     const height = Math.ceil(header?.getBoundingClientRect().height ?? 0)
     if (observer && height === headerHeight) {
       return
@@ -80,12 +142,26 @@ export function observeSectionViews(signal: AbortSignal) {
       threshold: 0.5,
     })
     observer = next
+    if (header) {
+      headerPosition.observe(header, { attributeFilter: ['style'] })
+    }
     pending.forEach((_, target) => next.observe(target))
   }
 
   for (const [id, selector] of markers) {
     const target = document.querySelector(selector)
-    if (target) {
+    if (!target) {
+      continue
+    }
+
+    // 名刺の枠は画像の到着前や読込失敗時にも面積を持つ。表示可能になってから測る。
+    if (target instanceof HTMLImageElement && (!target.complete || !target.naturalWidth)) {
+      target.addEventListener('load', () => {
+        pending.set(target, id)
+        observer?.observe(target)
+      }, { once: true, signal })
+    }
+    else {
       pending.set(target, id)
     }
   }
@@ -106,6 +182,25 @@ export function observeSectionViews(signal: AbortSignal) {
   }
   else if (header) {
     window.addEventListener('resize', observeVisiblePage, { signal })
+  }
+
+  // 通常のスクロールは IntersectionObserver に任せる。表示範囲が狭いときだけ、
+  // ピンチ拡大後のパンと文書のスクロールの両方で候補を再判定する。
+  if (viewport) {
+    const passive = { passive: true, signal }
+    const resizeViewport = () => {
+      const root = document.documentElement
+      if (viewport.width < root.clientWidth || viewport.height < root.clientHeight) {
+        window.addEventListener('scroll', checkViewport, passive)
+      }
+      else {
+        window.removeEventListener('scroll', checkViewport)
+      }
+      checkViewport()
+    }
+    viewport.addEventListener('resize', resizeViewport, passive)
+    viewport.addEventListener('scroll', checkViewport, passive)
+    resizeViewport()
   }
 
   observeVisiblePage()

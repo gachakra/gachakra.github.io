@@ -1,3 +1,7 @@
+/**
+ * モバイルの封筒と同じ宛先を開く紙飛行機。
+ * 浮遊する図柄の位置で表示判定や操作範囲が変わらないよう、リンクと SVG を分ける。
+ */
 export function MobilePlane() {
   return (
       <a className="contact-mail-mobile contact-mail-mobile--plane"

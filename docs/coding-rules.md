@@ -102,11 +102,39 @@ export function HeaderExample() {
 - 意味のある Named Constant Set は `as const` Object と対応する Literal Union Type を検討する。規約のためだけに抽象化や Alias を増やさない。
 - 型・評価順・Short-circuit・副作用・初期化順を Formatting で変更しない。Template Literal や文字列の内部は通常の整形対象外。
 
-### CSS / Comments（スタイルとコメント）
+### CSS（スタイル）
 
 短い CSS Rule は Compact でよい。Cascade、Specificity、Selector / Property 順、Optical Alignment の補正値を維持する。
 
-説明 Comment / JSDoc は原則日本語。処理の逐語説明より意図、責務、Invariant、例外、Browser / Lifecycle 固有の理由を記録する。既存の意味ある Comment・空行を無関係な変更で消さない。著作権・第三者 License Notice は保持する。
+## JSDoc
+
+宣言を開いた人が、その機能をどこから使い、どの条件を守れば変更できるか判断できるようにする。説明は原則日本語とし、識別子と API 名はコードと同じ表記を使う。一文でも宣言の直前に複数行の `/** ... */` で書く。
+
+### 何を書くか
+
+- **公開する関数・Component・Hook・型・定数群**には役割を記す。入力の前提、戻り値の意味、副作用、呼び出し側との分担のうち、名前と型から分かりにくい点を補う。
+- **内部の関数や型**にも、独自の判定、座標変換、同期、例外処理など、変更時に判断が必要な箇所には説明を付ける。自明な代入や短い Callback の逐語説明は省く。
+- **状態を持つ処理**では、誰が状態を持ち、いつ開始・中断・再開・破棄するかを明らかにする。複数の処理が連動する場合は、何を待ち、誰がどの合図で待機を解くかを示す。画面外、別ページへの移動、履歴復元、再読み込みで扱いが変わる場合はその違いを残す。
+- **数値や特別な値**は、単位、基準座標や時刻、未開始・待機・完了などの意味を必要に応じて示す。`@param` や `@returns` で TypeScript の型を繰り返さない。
+
+### 具体例と更新
+
+呼び出し方や結果が読み取りにくい公開処理には、入力と結果が対になる短い例を添える。UI では操作と画面の変化が例になる。実装と照合できる値や条件を使う。
+
+```ts
+/**
+ * 旧版の桜色を現在のテーマ ID に読み替える。
+ * 対応しない値には undefined を返し、既定色の選択は呼び出し側に委ねる。
+ *
+ * @example
+ * normalizeTheme('sakura-a') // 'sakura'
+ * normalizeTheme('unknown') // undefined
+ */
+```
+
+実装例は [テーマの保存値の読み替え](../src/stores/theme/Theme.ts)、[名刺の表裏の待ち合わせ](../src/ui/components/BusinessCard/BusinessCardImages.tsx)、[「の」が本文に近づいたときの補正](../src/ui/layouts/Shell/HeaderSignature.tsx) を参照する。
+
+分岐の理由、ブラウザ固有の制約、見た目を整える補正の根拠は該当箇所の近くに書く。機能をまたぐ設計や検証手順は `docs/` にまとめる。仕様変更時は関連する JSDoc、例、機能文書も見直す。既存の意味ある Comment・空行を無関係な変更で消さない。著作権・第三者 License Notice は保持する。
 
 ## Formatter and verification（整形と検証）
 

@@ -1,6 +1,11 @@
 import type { AnimationSequence } from 'motion/react'
 import { flashCodeTokens } from './flashCodeTokens'
 
+/**
+ * ByteUnit の定義から同じ case を十進・十六進で表示するまでを、タイプ入力と文の表示でつなぐ。
+ * 最初の空行から .byte-selected の行までの間に Collection や Wrapper を組み立てる文が
+ * 見つからない場合は null を返し、途中までの演出を始めない。
+ */
 export function createByteUnitSequence(
     code: HTMLElement, lines: HTMLElement[], lineHeight: number, readableHeight: number, maxOffset: number,
 ): AnimationSequence | null {
@@ -19,6 +24,10 @@ export function createByteUnitSequence(
   let offset = 0
   const top = code.getBoundingClientRect().top
 
+  /**
+   * 次の断片の下端が可読範囲に入るまでコードを送り、その後に入力を始められるようにする。
+   * 折り返しを含む実際の位置を使い、すでに読める断片では再生時刻を進めない。
+   */
   function scrollIntoView(element: HTMLElement) {
     const next = Math.min(maxOffset, element.getBoundingClientRect().bottom - top - readableHeight)
     if (next > offset + .5) {
@@ -29,6 +38,10 @@ export function createByteUnitSequence(
     }
   }
 
+  /**
+   * 組版済みの行を断片ごとに一文字ずつ見せ、入力が終わった箇所に強調を重ねる。
+   * 文字列を逐次書き換えず、表示幅とカーソルを CSS 変数で動かす。
+   */
   function typeLine(line: HTMLElement) {
     for (const part of line.querySelectorAll<HTMLElement>('.byte-part')) {
       const text = part.textContent ?? ''

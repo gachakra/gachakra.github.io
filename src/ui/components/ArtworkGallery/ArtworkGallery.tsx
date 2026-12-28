@@ -4,11 +4,19 @@ import { useEffect, useRef } from 'react'
 import { artworks } from '@/content/artworks/artworks'
 import { bindArtworkTitles } from './bindArtworkTitles'
 
+/**
+ * 作品の外枠が画面に入ったと判定する面積の割合。
+ * モバイルでは作品ごとに判定し、デスクトップでは一作が条件を満たすと全作品の待ち時間を数え始める。
+ */
 const mobileThreshold = .15
 const desktopThreshold = .40
 // 生成される画像一覧の順（羊、猿、兎、龍）。両端の羊と龍を一緒に浮かせる。
 const desktopDelaysMs = [120, 540, 800, 120] as const
 
+/**
+ * 開始位置を本来の位置より `rise` px 下げ、透明な状態から浮き上がる軌跡を作る。
+ * 時間や開始の遅れは作品ごとに決められるよう、ここでは進行割合だけを使う。
+ */
 function entranceFrames(rise: number) {
   const smooth = (t: number) => t * t * (3 - 2 * t)
 
@@ -23,6 +31,11 @@ function entranceFrames(rise: number) {
   })
 }
 
+/**
+ * 作品一覧を描画し、作品名の表示と初回の浮き上がりを別々に管理する。
+ * 拡大表示は `enlarge-image.js` が受け持つため、プレビューに高解像度版の参照先を添える。
+ * 登場演出を使えない環境でも作品名の操作は独立して利用できる。
+ */
 export function ArtworkGallery() {
   const columns = useRef<HTMLDivElement>(null)
 
@@ -47,6 +60,9 @@ export function ArtworkGallery() {
     const remaining = new Set(gallery.querySelectorAll('.mm-columns__item'))
     const animations = new Map<Element, Animation>()
 
+    /**
+     * 一度登場を始めた作品は、スクロールで画面外に出ても次の登場を予約しない。
+     */
     function reveal(item: Element) {
       observer.unobserve(item)
       remaining.delete(item)
@@ -74,6 +90,10 @@ export function ArtworkGallery() {
       }
     }, { threshold: [0, mobileThreshold, desktopThreshold] })
 
+    /**
+     * フォーカスを受けた作品は、登場待ちでも再生中でも直ちに通常表示に戻す。
+     * 見えていない画像に対してキーボード操作が始まるのを防ぐ。
+     */
     function showFocusedArtwork(event: FocusEvent) {
       const item = event.target instanceof HTMLImageElement && event.target.closest('.mm-columns__item')
       if (item) {
@@ -90,6 +110,10 @@ export function ArtworkGallery() {
       animations.clear()
     }
 
+    /**
+     * 画面幅・入力環境・動きの設定に合わせ、まだ登場していない作品だけを予約し直す。
+     * 監視とアニメーションを解除しても、登場済みの作品は `remaining` に戻さない。
+     */
     const sync = () => {
       clear()
       if (!mobile.matches && !desktop.matches) {

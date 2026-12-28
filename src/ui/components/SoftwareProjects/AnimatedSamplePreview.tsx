@@ -10,8 +10,16 @@ import { createExecutionPreviewSequence } from './createExecutionPreviewSequence
 import { createEnumAbstractionsSequence, createUriCompositionSequence } from './createLibraryDiagramSequence'
 import { createLibraryCodeSequence } from './createLibraryCodeSequence'
 
+/**
+ * 再生ボタンが次に受け付ける操作を決める状態。
+ * 画面外や Hover で一時停止していても、自動で再開できる間は playing のままにする。
+ */
 type PlaybackMode = 'playing' | 'paused' | 'finished'
 
+/**
+ * UseCase から UI へ至る流れを上から順にたどり、最後にエラーと値に関する注記を同時に見せる。
+ * ノードと矢印を交互に置く architectureConceptMarkup の子要素順を前提とする。
+ */
 function createConceptSequence(): AnimationSequence {
   const enter = { opacity: [0, 1], y: [4, 0] }
 
@@ -26,6 +34,10 @@ function createConceptSequence(): AnimationSequence {
   ]
 }
 
+/**
+ * 図はカード内のセレクター、コード例は現在の表示寸法を使って一巡分の演出を組み立てる。
+ * 必要なコード要素や可読範囲を確保できない場合は null を返し、静止表示を保つ。
+ */
 function createPreviewSequence(kind: SamplePreviewKind, preview: HTMLElement, code: HTMLElement | null) {
   switch (kind) {
     case 'concept':
@@ -42,6 +54,11 @@ function createPreviewSequence(kind: SamplePreviewKind, preview: HTMLElement, co
   }
 }
 
+/**
+ * 一つのサンプルを、詳細を開くカードと独立した再生ボタンとして表示する。
+ * カードごとの Effect が Motion の再生と監視を引き受け、解除時に演出用のスタイルも取り除く。
+ * Dialog を開く側にはカードの data 属性でサンプルの ID と見出しを伝える。
+ */
 export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
 
   const [scope, animate] = useAnimate<HTMLButtonElement>()
@@ -67,13 +84,21 @@ export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
     let ignoreHoverUntilLeave = false
     let geometry = ''
 
-    // 手動停止の意図と Hover 等の一時停止条件を分離する。
+    /**
+     * 同じイベント内で次の再生判断に使えるよう、Effect 内の状態をその場で切り替える。
+     * React にも同じ値を渡し、ボタンの表示と読み上げ名を次の操作に合わせる。
+     * 手動停止の意図はホバーなどによる一時停止と分けて保持する。
+     */
     function changeMode(next: PlaybackMode) {
       mode = next
       setControlMode(next)
     }
 
-    // 停止・再計測時は Motion が書いた表示用 Style だけを元に戻す。
+    /**
+     * 現在の演出を無効にし、途中で隠れた文字や図形を静止表示に戻す。
+     * 再計測時に手動停止の状態を引き継げるよう、再生モードは変更しない。
+     * 表示のリセットは Motion が書き込んだスタイルに限る。
+     */
     function reset() {
       const previous = active
       active = null
@@ -91,6 +116,11 @@ export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
           })
     }
 
+    /**
+     * 再生の意図と、今このカードを動かせるかを照合する。
+     * 一時停止中は再生位置を保持し、Reduced Motion では演出を破棄して元の表示に戻す。
+     * 最後まで再生したカードは明示的な Replay を待つ。
+     */
     function syncPlayback() {
       if (reduced.matches) {
         reset()
@@ -123,6 +153,7 @@ export function AnimatedSamplePreview({ kind }: { kind: SamplePreviewKind }) {
         repeat: sample.diagram ? 2 : 1,
         repeatDelay: 2,
         onComplete: () => {
+          // 再計測などで作り直した後に、古い Timeline の完了で新しい再生を止めない。
           if (active !== timeline) {
             return
           }

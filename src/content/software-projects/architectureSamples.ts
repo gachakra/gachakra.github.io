@@ -1,4 +1,8 @@
-// The concept diagram is shared by the preview and dialog.
+/**
+ * UseCase から Execution State を経て UI に至る流れと、
+ * 各層にまたがるエラーと値の扱いを一枚にまとめた概念図。
+ * Preview と Dialog で同じ図を使う。
+ */
 export const architectureConceptMarkup = `
   <span class="architecture-concept">
     <span class="concept-flow">
@@ -21,9 +25,12 @@ export const architectureConceptMarkup = `
   </span>
 `
 
-// Both illustrations use the public Find and Create APIs. The caller mounts
-// a fresh component for each plan ID so drafts never cross plan boundaries.
-// The dialog wraps the same preview blocks with imports and a submit action.
+/**
+ * 共有するコード断片から、段落と関数名に目印を付けた Preview 用の HTML を作る。
+ * 再生側は execution-block で表示範囲を測り、execution-signal で強調する語句を探す。
+ * Nuxt と Next.js の例はいずれも公開の Find と Create を使い、プランごとにマウントし直して下書きを分ける。
+ * Dialog では同じブロックに import と送信処理を加える。
+ */
 function executionPreview(blocks: string[]) {
   return blocks.map(block => '<span class="execution-block">' + block.replace(
       /class="syntax-function">(createQueryExecution|createCommandExecution|useQueryExecution|useCommandExecution|watch|useQueryWatcher|useCommandWatcher|onDataUpdated|onSuccess)<\/span>/g,
@@ -31,11 +38,19 @@ function executionPreview(blocks: string[]) {
   ) + '</span>').join('')
 }
 
+/**
+ * Dialog に掲載する usePlanCopy のコードを組み立てる。
+ * 共有部分を関数本体の深さまで字下げし、コピー時にも段落間の空行が残るようにする。
+ */
 function executionScript(start: string, blocks: string[], end: string) {
   const body = blocks.join('\n\n').replace(/^(?=.)/gm, '  ')
   return [start, body, end].join('\n\n')
 }
 
+/**
+ * Nuxt 版のプラン複製例で、Preview と Dialog が共有する四つの段落。
+ * 再取得時も編集中の下書きを保つ処理と、新規作成の結果通知を別の段落に置く。
+ */
 const nuxtExecutionBlocks = [
   `<span class="syntax-comment">// Query / Command</span>
 <span class="syntax-keyword">const</span> findQuery = <span class="syntax-function">createQueryExecution</span>(
@@ -80,8 +95,15 @@ createCommand.<span class="syntax-function">watch</span>({
 })`,
 ]
 
+/**
+ * Nuxt 版のカードで、Query と Command の生成から結果の監視までを追うための抜粋。
+ */
 export const nuxtExecutionPreviewMarkup = executionPreview(nuxtExecutionBlocks)
 
+/**
+ * Nuxt 版の Dialog に掲載する Composable の例。
+ * 下書きを検証してから Command を実行する createPlan まで含める。
+ */
 export const nuxtExecutionScriptMarkup = executionScript(
     `<span class="syntax-keyword">import</span> { computed, ref } from <span class="syntax-string">'vue'</span>
 <span class="syntax-keyword">import</span> type { <span class="syntax-type">TravelPlanId</span> } from <span class="syntax-string">'~/contexts/TravelPlanner/kernel/TravelPlan/domain/ids/TravelPlanId'</span>
@@ -106,6 +128,10 @@ export const nuxtExecutionScriptMarkup = executionScript(
 }`,
 )
 
+/**
+ * Next.js 版のプラン複製例で、Preview と Dialog が共有する四つの段落。
+ * Nuxt 版と同じ順に、実行状態、編集用の下書き、再取得時の扱い、作成結果の通知を示す。
+ */
 const nextExecutionBlocks = [
   `<span class="syntax-comment">// Query / Command</span>
 <span class="syntax-keyword">const</span> findQuery = <span class="syntax-function">useQueryExecution</span>(
@@ -147,8 +173,11 @@ const nextExecutionBlocks = [
 })`,
 ]
 
-// 狭い Preview で右辺が見切れても、変数名から Hook の行を追えるようにする。
-// 通知は成功時の呼び出しだけを対象にし、Dialog と Copy には装飾を持ち込まない。
+/**
+ * Next.js 版のカード用抜粋。編集中の値を優先する箇所と作成成功の通知には、
+ * ほかの関数呼び出しよりも長く強調するための目印を付ける。
+ * 狭い画面で右辺が見切れても変数名から Hook を追えるようにし、Dialog とコピーには装飾を含めない。
+ */
 export const nextExecutionPreviewMarkup = executionPreview(nextExecutionBlocks)
     .replace(/(findQuery|createCommand|\[draft, setDraft\]) =/g,
         '<span class="execution-binding execution-signal">$1</span> =')
@@ -158,6 +187,10 @@ export const nextExecutionPreviewMarkup = executionPreview(nextExecutionBlocks)
     .replace('class="syntax-function">notify</span>(<span class="syntax-string">',
         'class="syntax-function execution-signal">notify</span>(<span class="syntax-string execution-signal">')
 
+/**
+ * Next.js 版の Dialog に掲載する Hook の例。
+ * Watcher が失敗を捉えられない場合に備え、実行結果から再送を許可する処理まで含める。
+ */
 export const nextExecutionScriptMarkup = executionScript(
     `<span class="syntax-string">'use client'</span>
 

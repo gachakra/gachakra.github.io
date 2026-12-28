@@ -3,6 +3,10 @@ const storageKey = 'notonza.analyticsOptOut'
 // 容量不足で書き込めない場合も、この文書では履歴からの復帰後も停止を維持する。
 let unsavedOptOut = false
 
+/**
+ * この文書で保存できなかった停止の指定を、保存済みの設定に優先して判定する。
+ * ストレージを読めず以前の選択が分からない場合も停止として扱う。
+ */
 export function isOptedOut() {
   try {
     return unsavedOptOut || localStorage.getItem(storageKey) === '1'
@@ -13,8 +17,19 @@ export function isOptedOut() {
   }
 }
 
+/**
+ * 現在の URL と保存設定をすぐに確認し、以後の変更を計測側に通知する。
+ * 他タブからは停止だけを反映し、BFCache から復元されたときは再開の可否も判定し直す。
+ *
+ * @param setEnabled 計測の可否を反映する関数。履歴復元時には第 2 引数に true を渡す。
+ * @returns URL 変更、別タブでの設定変更、履歴復元の監視をまとめて解除する関数。
+ */
 export function observeAnalyticsPreference(setEnabled: (enabled: boolean, restored?: boolean) => void) {
 
+  /**
+   * #analytics-off は保存に先立って計測を止める。
+   * #analytics-on で停止を解除するには利用者の確認を要し、キャンセル時は停止を維持する。
+   */
   function applyLocation() {
     const stop = window.location.hash === '#analytics-off'
     const resume = window.location.hash === '#analytics-on'

@@ -1,3 +1,7 @@
+/**
+ * ホームへのリンク、表題、本文を日英で用意し、言語切替の対象を data-language で示す。
+ * 表題の ID は両言語で共通とし、PrivacyPolicy の main から参照できるようにする。
+ */
 export function PrivacyText() {
   return (
       <>

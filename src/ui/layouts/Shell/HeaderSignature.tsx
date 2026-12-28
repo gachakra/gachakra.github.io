@@ -4,7 +4,10 @@ import { useEffect, useRef } from 'react'
 import { pageLinks } from '@/contexts/Notonza/pageLinks'
 import { NotonzaSignature } from '@/ui/components/NotonzaSignature/NotonzaSignature'
 
-// Finish just above the envelope centre.
+/**
+ * 「の」の位置を決める余白と光学補正（CSS px）。
+ * 封筒の中心からの持ち上げ、狭い画面での下げ幅・下端の余白、本文との横の間隔に使う。
+ */
 const footerLift = 5
 const mobileDrop = 4
 const mobileGap = 16
@@ -15,13 +18,24 @@ function centreY(element: Element) {
   return rect.top + rect.height / 2
 }
 
+/**
+ * 移動区間の外では両端の値を保ち、区間に出入りする瞬間の速度をゼロにする。
+ * スクロールを逆に辿っても同じ位置で同じ補正量になる。
+ */
 function ease(progress: number) {
   const t = Math.min(1, Math.max(0, progress))
   return t * t * (3 - 2 * t)
 }
 
-// Keep the QR link inside the margin without pausing the descent. Measure the
-// untransformed box so the adjustment cannot feed back into the next frame.
+/**
+ * 画面左端から本文の手前までにリンクを収めるための横移動と縮小を求める。
+ * `progress` が 1 のときに必要な補正をすべて適用し、0 で元の軸と大きさに戻す。
+ * 縦の移動量は呼び出し側で決める。
+ * 補正が次のフレームの計測に影響しないよう、変形前の幅と位置を使う。下降は止めない。
+ *
+ * @example
+ * 本文左端が 40 px、リンク幅が 48 px のとき、4 px の余白を残すため補正完了時の倍率は 36 / 48 = 0.75。
+ */
 function fitMargin(
     link: HTMLElement,
     headerLeft: number,
@@ -37,20 +51,31 @@ function fitMargin(
   link.style.setProperty('--signature-scale', String(1 - (1 - size / width) * progress))
 }
 
-// Round the join between two limits without ever crossing either one.
-// At the turn, the heading can gently push the mark back up the page.
+/**
+ * 二つの上限の差が `blend` 未満の範囲だけ、低い方の値からさらに少し引く。
+ * 上限が入れ替わる点でも傾きがつながる。呼び出し側は正の幅を渡す。
+ * 見出しに近づくと滑らかに折り返し、どちらの上限も越えないようにする。
+ */
 function softLimit(value: number, limit: number, blend: number) {
   const overlap = Math.max(0, blend - Math.abs(value - limit))
   return Math.min(value, limit) - overlap * overlap / (4 * blend)
 }
 
+/**
+ * 端点から `ramp` までの間に、スクロール量に対する移動の割合を 0 から 1 へ上げる。
+ * 終点からの残り距離に適用すると、同じ曲線で減速できる。
+ */
 function glide(distance: number, ramp: number) {
   if (distance < ramp) return distance * distance / (2 * ramp)
   return distance - ramp / 2
 }
 
-// Use the same scroll path in both directions. Slow down only near the
-// endpoints and the turn, keeping the middle of each leg at a steady pace.
+/**
+ * モバイル配置で「の」がヘッダーから下り、再び戻るまでの縦の変位を CSS px で返す。
+ * 開始からの距離と画面下端で下降を、終了までの距離と後続要素までの空きで復帰を制限する。
+ * 区間外や空きがないときは 0。名刺と作品一覧で別々の区間を渡して使う。
+ * 往復で同じ軌道を通り、両端と折り返し付近でだけ減速する。
+ */
 function mobileTravel(
     passed: number,
     remaining: number,
@@ -73,6 +98,11 @@ function pixels(value: string, fallback: number) {
   return value.endsWith('px') ? parseFloat(value) || fallback : fallback
 }
 
+/**
+ * ヘッダーの「の」を QR ページへのリンクとして表示する。
+ * ホバーで回すのは字形のパスだけ。スクロールに追従する位置と大きさはリンク側で管理する。
+ * 動きを減らす設定では両方の演出を解除し、リンクとしての操作は残す。
+ */
 export function HeaderSignature() {
   const linkRef = useRef<HTMLAnchorElement>(null)
 
@@ -91,7 +121,10 @@ export function HeaderSignature() {
       rotation = undefined
     }
 
-    // Resume from the current angle when the pointer returns mid-turn.
+    /**
+     * ホバー中は現在の角度から一周ずつ回し、離れたら最寄りの正立位置へ戻す。
+     * 途中で方向を切り替えられるよう、直前のアニメーションを止める前に角度を読む。
+     */
     const turn = (repeat: boolean) => {
       const angle = parseFloat(getComputedStyle(curve).rotate) || 0
       const end = repeat ? angle + 360 : Math.round(angle / 360) * 360
@@ -146,6 +179,12 @@ export function HeaderSignature() {
     const ruleLabel = document.querySelector('.footer-social-title')
     let frame = 0
 
+    /**
+     * 現在のスクロール位置と各要素の実測値から、そのフレームの配置を決める。
+     * 狭い画面やタッチ主体の環境では縦の移動とヘッダー内の補正を分ける。
+     * デスクトップ配置では作品一覧が画面に入り始めると加速し、配置済みの封筒を終点の基準にする。
+     * 先頭に戻ったときはインラインの補正をすべて外し、初期配置を CSS に委ねる。
+     */
     const update = () => {
       frame = 0
       const scroll = Math.max(0, window.scrollY)
@@ -227,6 +266,7 @@ export function HeaderSignature() {
       // mark, then regain the gallery axis once the links have passed.
       if (projects) {
         const section = projects.getBoundingClientRect()
+        // 中心がセクション内なら負、外なら近い方の端までの距離。接近中から余白へ寄せる。
         const gap = Math.max(section.top - y, y - section.bottom)
         const contentLeft = section.left + parseFloat(getComputedStyle(projects).paddingLeft)
         fitMargin(link, bar.left, contentLeft, ease(1.5 - gap / link.offsetHeight))

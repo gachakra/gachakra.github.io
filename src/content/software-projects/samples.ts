@@ -2,12 +2,20 @@ import { architectureConceptMarkup, nextExecutionScriptMarkup, nuxtExecutionScri
 import { combatComboMarkup, enumAbstractionsMarkup } from './enumSamples'
 import { uriCompositionMarkup, uriLegacyDialogMarkup, uriPathQueryDialogMarkup } from './uriSamples'
 
+/**
+ * 共通の Dialog に渡すサンプル一件分の本文。カードの data-sample と id で対応付ける。
+ * html は直接 DOM に挿入するため、サイト内で作成した静的な内容に限る。
+ */
 export interface Sample {
   readonly id: string
   readonly html: string
 }
 
-// Authored static sample markup. Keep whitespace for code display and copying.
+/**
+ * 各サンプルの詳細を、出典や必要に応じた日英の補足とともに掲載する。
+ * Dialog は最初の pre code のテキストをコピーに使い、図だけの例ではコピー操作を隠す。
+ * 整形した HTML の空白はコードの表示とコピーの両方に使う。
+ */
 export const samples = [
   {
     "id": "sample-nuxt",

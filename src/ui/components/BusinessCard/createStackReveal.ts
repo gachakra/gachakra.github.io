@@ -65,8 +65,16 @@ const rowDuration = 150
 // The last two codes form a quick double beat. Only lift the paper mask:
 // each code appears at its final size and position in the original image.
 const codeInterval = 430
+
+/**
+ * 下段 QR の最短開始時刻を過ぎて表の完了を待った場合にだけ、再開時に取る間（ms）。
+ */
 export const finalPairWait = 530
 
+/**
+ * 裏面の時計で見出しを開始した時刻が origin、その起点から下段 QR ③ までの時間が pairStart（ともに ms）。
+ * 未確定の値は省く。表の完了後に間を取る場合、pairStart は保存時点より先の時刻になり得る。
+ */
 export type RevealClock = {
   origin?: number
   pairStart?: number
@@ -78,6 +86,14 @@ type CodeTiming = {
   onSecondCode: () => void
 }
 
+/**
+ * 裏面の印刷をいったん覆い、見出し・各行・QR の順にマスクを外す描画関数を作る。
+ * 最初の見出しは typing が終わるまで、下段の QR ③④ は free かつ最短開始時刻に達するまで待つ。
+ * 上段の QR ② を見せた時点で onSecondCode を呼び、表がルビの手前で待っていれば先に進める。
+ *
+ * @example
+ * スマホで中断がなければ、QR ② の 1710 ms 後に ③、その 270 ms 後に ④ が現れる。
+ */
 export function createStackReveal(
     ctx: CanvasRenderingContext2D, image: HTMLImageElement,
     frontCue: () => 'typing' | 'headings' | 'free',
